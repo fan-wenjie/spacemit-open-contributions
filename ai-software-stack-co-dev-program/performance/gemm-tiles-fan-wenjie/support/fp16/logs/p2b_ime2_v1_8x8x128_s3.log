@@ -1,0 +1,12 @@
+P2B_V1_RUN session=3 name=small_8x8x128 M=8 N=8 K=128 iters=20000 warmup=10 rounds=7 start=08:49:38
+INFO M=8 N=8 K=128 cpu=8 getcpu=8 arch=0xa064 vlen=128 ime=0x2 march=0x2018080a064 order=mi_outer variants=official,wide4,v1
+CHECK official_vs_scalar bad=0 max_abs=0
+CHECK wide4_vs_scalar bad=0 max_abs=0 | wide4_vs_official max_abs=0 exact_bits=64/64
+CHECK v1_vs_scalar bad=0 max_abs=0 | v1_vs_official max_abs=0 exact_bits=64/64
+RESULT {"variant":"official_ime2_v2","kernel":"official","order":"mi_outer","M":8,"N":8,"K":128,"dtype":"fp16","epi":"none","pass":true,"bad":0,"max_abs":0,"exact_vs_official":-1,"iters":20000,"warmup":10,"rounds":7,"median_ns":1062.173,"min_ns":1027.104,"gops":15.4250,"bytes":4224,"ai":3.8788,"pack_ns":208833.000,"macro_kc":16,"cycles_per_macro_kc":119.494,"cpu":8,"march":"0x2018080a064","per_round_ns":[1296.679,1077.023,1075.719,1062.173,1043.088,1027.125,1027.104]}
+RESULT {"variant":"self_wide4","kernel":"wide4","order":"mi_outer","M":8,"N":8,"K":128,"dtype":"fp16","epi":"none","pass":true,"bad":0,"max_abs":0,"exact_vs_official":64,"iters":20000,"warmup":10,"rounds":7,"median_ns":472.962,"min_ns":456.504,"gops":34.6412,"bytes":4224,"ai":3.8788,"pack_ns":208833.000,"macro_kc":16,"cycles_per_macro_kc":53.208,"cpu":8,"march":"0x2018080a064","per_round_ns":[537.473,508.981,472.962,473.879,456.931,456.962,456.504]}
+RESULT {"variant":"self_v1","kernel":"v1","order":"mi_outer","M":8,"N":8,"K":128,"dtype":"fp16","epi":"none","pass":true,"bad":0,"max_abs":0,"exact_vs_official":64,"iters":20000,"warmup":10,"rounds":7,"median_ns":454.531,"min_ns":411.075,"gops":36.0459,"bytes":4224,"ai":3.8788,"pack_ns":208833.000,"macro_kc":16,"cycles_per_macro_kc":51.135,"cpu":8,"march":"0x2018080a064","per_round_ns":[491.012,482.940,454.685,454.531,413.056,411.075,411.994]}
+SPEEDUP {"pair":"wide4_vs_official","M":8,"N":8,"K":128,"base_gops":15.4250,"cur_gops":34.6412,"rel_pct":124.579,"median_ratio":0.4453}
+SPEEDUP {"pair":"v1_vs_official","M":8,"N":8,"K":128,"base_gops":15.4250,"cur_gops":36.0459,"rel_pct":133.685,"median_ratio":0.4279}
+SPEEDUP {"pair":"v1_vs_wide4","M":8,"N":8,"K":128,"base_gops":34.6412,"cur_gops":36.0459,"rel_pct":4.055,"median_ratio":0.9610}
+P2B_V1_DONE name=small_8x8x128 session=3 rc=0 end=08:49:38

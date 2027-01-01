@@ -1,0 +1,122 @@
+{
+  "sessions": 3,
+  "note": "同进程 official/self 背靠背交错、轮次顺序交替；pack 计时外；fp16 输入 fp32 累加。",
+  "shapes": [
+    {
+      "M": 784,
+      "N": 512,
+      "K": 128,
+      "official_gops_per_session": [
+        95.143,
+        99.036,
+        99.168
+      ],
+      "self_gops_per_session": [
+        141.451,
+        152.066,
+        150.378
+      ],
+      "official_gops_median": 99.036,
+      "self_gops_median": 150.378,
+      "official_ns_median": 1037602.8,
+      "self_ns_median": 683345.8,
+      "rel_pct_per_session": [
+        48.67,
+        53.55,
+        51.64
+      ],
+      "rel_pct_median": 51.84,
+      "speedup_ratio": 1.5184,
+      "target_self_gops": 107.1,
+      "meets_plus10": true,
+      "meets_abs_target_median": true
+    },
+    {
+      "M": 208,
+      "N": 128,
+      "K": 1152,
+      "official_gops_per_session": [
+        165.871,
+        165.441,
+        165.604
+      ],
+      "self_gops_per_session": [
+        378.37,
+        349.365,
+        376.015
+      ],
+      "official_gops_median": 165.604,
+      "self_gops_median": 376.015,
+      "official_ns_median": 370411.1,
+      "self_ns_median": 163136.1,
+      "rel_pct_per_session": [
+        128.11,
+        111.17,
+        127.06
+      ],
+      "rel_pct_median": 127.06,
+      "speedup_ratio": 2.2706,
+      "target_self_gops": 181.9,
+      "meets_plus10": true,
+      "meets_abs_target_median": true
+    },
+    {
+      "M": 1472,
+      "N": 64,
+      "K": 256,
+      "official_gops_per_session": [
+        239.896,
+        231.924,
+        235.327
+      ],
+      "self_gops_per_session": [
+        310.909,
+        269.755,
+        276.04
+      ],
+      "official_gops_median": 235.327,
+      "self_gops_median": 276.04,
+      "official_ns_median": 204968.1,
+      "self_ns_median": 174737.5,
+      "rel_pct_per_session": [
+        29.6,
+        16.31,
+        17.3
+      ],
+      "rel_pct_median": 17.3,
+      "speedup_ratio": 1.173,
+      "target_self_gops": 273.9,
+      "meets_plus10": true,
+      "meets_abs_target_median": true
+    },
+    {
+      "M": 8,
+      "N": 8,
+      "K": 128,
+      "official_gops_per_session": [
+        17.039,
+        17.391,
+        16.229
+      ],
+      "self_gops_per_session": [
+        34.742,
+        35.563,
+        32.087
+      ],
+      "official_gops_median": 17.039,
+      "self_gops_median": 34.742,
+      "official_ns_median": 961.6,
+      "self_ns_median": 471.6,
+      "rel_pct_per_session": [
+        103.9,
+        104.49,
+        97.71
+      ],
+      "rel_pct_median": 103.9,
+      "speedup_ratio": 2.039,
+      "target_self_gops": 17.3,
+      "meets_plus10": true,
+      "meets_abs_target_median": true
+    }
+  ]
+}
