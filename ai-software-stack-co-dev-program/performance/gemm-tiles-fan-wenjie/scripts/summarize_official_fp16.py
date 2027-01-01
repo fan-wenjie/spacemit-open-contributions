@@ -24,7 +24,17 @@ from pathlib import Path
 
 SHAPES = [(8, 8, 128), (784, 512, 128), (208, 128, 1152), (1472, 64, 256)]
 EPILOGUES = ["ADD_BIAS_MINMAXCLIP", "HP_ADD_BIAS_MINMAXCLIP"]
-VARIANTS = ["official_scalar", "official_ime2", "self_m16n32_b_prefetch", "self_m16n32_b_pair", "self_m8n8_atom", "self_m16n32_shortk_tcm"]
+VARIANTS = [
+    "official_scalar",
+    "official_ime2",
+    "self_m16n32_b_prefetch",
+    "self_m16n32_b_pair",
+    "self_m8n8_atom",
+    "self_m16n32_shortk_tcm",
+    "self_m16n32_shortk_official_grid",
+    "self_m16n32_shortk_official_grid_kc16",
+    "self_m16n32_shortk_official_grid_kc16_ep",
+]
 NAME_RE = re.compile(
     r"^(?P<base>[^/]+)/M:(?P<M>\d+)/N:(?P<N>\d+)/K:(?P<K>\d+)/"
     r"MB:(?P<MB>\d+)/NB:(?P<NB>\d+)/KB:(?P<KB>\d+)/"
@@ -59,7 +69,7 @@ def decode_variant(base: str):
             return "official_ime2"
         return None
     if base.startswith("bench_mmt4d_self_"):
-        m = re.match(r"bench_mmt4d_self_(m16n32_b_prefetch|m16n32_b_pair|m8n8_atom|m16n32_shortk_tcm)(_hp)?_bias$", base)
+        m = re.match(r"bench_mmt4d_self_(m16n32_b_prefetch|m16n32_b_pair|m8n8_atom|m16n32_shortk_tcm|m16n32_shortk_official_grid_kc16_ep|m16n32_shortk_official_grid_kc16|m16n32_shortk_official_grid)(_hp)?_bias$", base)
         if not m:
             return None
         return "self_" + m.group(1)

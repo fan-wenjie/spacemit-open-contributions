@@ -1,4 +1,4 @@
-From bd61a3ec6a7165f7006e1e9e03c33cb31802e292 Mon Sep 17 00:00:00 2001
+From 5398fea41156dfd9ea5f40f2b3493881cea0fa88 Mon Sep 17 00:00:00 2001
 From: fan-wenjie <fan-wenjie@users.noreply.github.com>
 Date: Fri, 1 Jan 2027 20:05:27 +0800
 Subject: [PATCH] =?UTF-8?q?feat(fp16):=20=E5=9C=A8=E5=AE=98=E6=96=B9=20ben?=
@@ -20,14 +20,16 @@ Content-Transfer-Encoding: 8bit
  benchmarks/CMakeLists.txt                     |    9 +-
  benchmarks/bench_util.cc                      |   79 +-
  benchmarks/include/bench_util.h               |   11 +-
- benchmarks/kernels/bench_mmt4d_f16f16.cc      |  261 ++++-
+ benchmarks/kernels/bench_mmt4d_f16f16.cc      |  323 +++++-
  .../kernels/self_mmt4d_f16_m16n32_b_pair.s    |  254 ++++
  .../self_mmt4d_f16_m16n32_b_prefetch.s        |  271 +++++
+ ...f_mmt4d_f16_m16n32_shortk_official_grid.cc |  111 ++
  .../self_mmt4d_f16_m16n32_shortk_tcm.s        | 1030 +++++++++++++++++
  benchmarks/kernels/self_mmt4d_f16_m8n8_atom.s |  114 ++
- 8 files changed, 2003 insertions(+), 26 deletions(-)
+ 9 files changed, 2176 insertions(+), 26 deletions(-)
  create mode 100644 benchmarks/kernels/self_mmt4d_f16_m16n32_b_pair.s
  create mode 100644 benchmarks/kernels/self_mmt4d_f16_m16n32_b_prefetch.s
+ create mode 100644 benchmarks/kernels/self_mmt4d_f16_m16n32_shortk_official_grid.cc
  create mode 100644 benchmarks/kernels/self_mmt4d_f16_m16n32_shortk_tcm.s
  create mode 100644 benchmarks/kernels/self_mmt4d_f16_m8n8_atom.s
 
@@ -200,10 +202,10 @@ index 3d6033f..474c6c2 100644
  
  // The callback owns the warmup and timed loop. Its input pointers are valid only during the call.
 diff --git a/benchmarks/kernels/bench_mmt4d_f16f16.cc b/benchmarks/kernels/bench_mmt4d_f16f16.cc
-index 2851d0f..3840496 100644
+index 2851d0f..c705831 100644
 --- a/benchmarks/kernels/bench_mmt4d_f16f16.cc
 +++ b/benchmarks/kernels/bench_mmt4d_f16f16.cc
-@@ -5,6 +5,35 @@
+@@ -5,6 +5,51 @@
  #include "bench_util.h"
  #include "spe_kernel_cxx_v2.h"
  
@@ -216,13 +218,29 @@ index 2851d0f..3840496 100644
 +                                          size_t cs, _spe_fp16_ lo, _spe_fp16_ hi);
 +extern "C" void p2b_m16n32_shortk_tcm_hp(const void * a, const void * b, const void * bias, void * c,
 +                                         size_t cs, _spe_fp16_ lo, _spe_fp16_ hi);
++extern "C" void p2b_m16n32_shortk_official_grid_add(const void * a, const void * b, const void * bias, void * c,
++                                                      size_t cs, _spe_fp16_ lo, _spe_fp16_ hi);
++extern "C" void p2b_m16n32_shortk_official_grid_hp(const void * a, const void * b, const void * bias, void * c,
++                                                   size_t cs, _spe_fp16_ lo, _spe_fp16_ hi);
++extern "C" void p2b_m16n32_shortk_official_grid_kc16_add(const void * a, const void * b, const void * bias, void * c,
++                                                          size_t cs, _spe_fp16_ lo, _spe_fp16_ hi);
++extern "C" void p2b_m16n32_shortk_official_grid_kc16_hp(const void * a, const void * b, const void * bias, void * c,
++                                                         size_t cs, _spe_fp16_ lo, _spe_fp16_ hi);
++extern "C" void p2b_m16n32_shortk_official_grid_kc16_ep_add(const void * a, const void * b, const void * bias, void * c,
++                                                             size_t cs, _spe_fp16_ lo, _spe_fp16_ hi);
++extern "C" void p2b_m16n32_shortk_official_grid_kc16_ep_hp(const void * a, const void * b, const void * bias, void * c,
++                                                            size_t cs, _spe_fp16_ lo, _spe_fp16_ hi);
 +
 +namespace {
-+enum class SelfF16Variant { M16N32BPrefetch, M16N32BPair, M8N8Atom, M16N32ShortkTcm };
++enum class SelfF16Variant { M16N32BPrefetch, M16N32BPair, M8N8Atom, M16N32ShortkTcm,
++                            M16N32ShortkOfficialGrid, M16N32ShortkOfficialGridKc16, M16N32ShortkOfficialGridKc16Ep };
 +struct SelfM16N32BPrefetchBackend { static constexpr SelfF16Variant variant = SelfF16Variant::M16N32BPrefetch; static constexpr const char * name = "self_m16n32_b_prefetch"; };
 +struct SelfM16N32BPairBackend { static constexpr SelfF16Variant variant = SelfF16Variant::M16N32BPair; static constexpr const char * name = "self_m16n32_b_pair"; };
 +struct SelfM8N8AtomBackend { static constexpr SelfF16Variant variant = SelfF16Variant::M8N8Atom; static constexpr const char * name = "self_m8n8_atom"; };
 +struct SelfM16N32ShortkTcmBackend { static constexpr SelfF16Variant variant = SelfF16Variant::M16N32ShortkTcm; static constexpr const char * name = "self_m16n32_shortk_tcm"; };
++struct SelfM16N32ShortkOfficialGridBackend { static constexpr SelfF16Variant variant = SelfF16Variant::M16N32ShortkOfficialGrid; static constexpr const char * name = "self_m16n32_shortk_official_grid"; };
++struct SelfM16N32ShortkOfficialGridKc16Backend { static constexpr SelfF16Variant variant = SelfF16Variant::M16N32ShortkOfficialGridKc16; static constexpr const char * name = "self_m16n32_shortk_official_grid_kc16"; };
++struct SelfM16N32ShortkOfficialGridKc16EpBackend { static constexpr SelfF16Variant variant = SelfF16Variant::M16N32ShortkOfficialGridKc16Ep; static constexpr const char * name = "self_m16n32_shortk_official_grid_kc16_ep"; };
 +
 +std::string make_case_tag(int64_t M, int64_t N, int64_t K, int64_t mb, int64_t nb, int64_t kb,
 +                          bool AInTCM, bool BInTCM, const char * variant, size_t epilogue_type) {
@@ -239,7 +257,16 @@ index 2851d0f..3840496 100644
  static const std::vector<std::string> scalar_mmt4d_arg_names_tcm = {
      "M", "N", "K", "MB", "NB", "KB", "AInTCM", "BInTCM"
  };
-@@ -77,7 +106,197 @@ void bench_mmt4d(benchmark::State & state) {
+@@ -53,6 +98,8 @@ void bench_mmt4d(benchmark::State & state) {
+     epilogue.parameters.MinMaxClip.f_min_value = mlir::speir::numeric_limits_min<out_type>();
+     epilogue.parameters.MinMaxClip.f_max_value = mlir::speir::numeric_limits_max<out_type>();
+ 
++    std::fflush(stdout);
++
+     std::array<int64_t, 2> lhs_stride = { kc * mb * kb * lhs_datawidth, mb * kb * lhs_datawidth };
+     std::array<int64_t, 2> rhs_stride = { kc * nb * kb * rhs_datawidth, nb * kb * rhs_datawidth };
+     std::array<int64_t, 2> out_stride = { mb * nc * nb * out_datawidth, nc * nb * out_datawidth };
+@@ -77,7 +124,217 @@ void bench_mmt4d(benchmark::State & state) {
                        &epilogue);
          }
      };
@@ -299,6 +326,7 @@ index 2851d0f..3840496 100644
 +    epilogue.parameters.MinMaxClip.f_min_value = mlir::speir::numeric_limits_min<out_type>();
 +    epilogue.parameters.MinMaxClip.f_max_value = mlir::speir::numeric_limits_max<out_type>();
 +
++    std::fflush(stdout);
 +    std::array<int64_t, 2> lhs_stride = { kc * mb * kb * lhs_datawidth, mb * kb * lhs_datawidth };
 +    std::array<int64_t, 2> rhs_stride = { kc * nb * kb * rhs_datawidth, nb * kb * rhs_datawidth };
 +    std::array<int64_t, 2> out_stride = { mb * nc * nb * out_datawidth, nc * nb * out_datawidth };
@@ -341,8 +369,12 @@ index 2851d0f..3840496 100644
 +        const size_t cs_bytes = static_cast<size_t>(out_stride[1]);
 +        const _spe_fp16_ clip_lo = static_cast<_spe_fp16_>(epilogue.parameters.MinMaxClip.f_min_value);
 +        const _spe_fp16_ clip_hi = static_cast<_spe_fp16_>(epilogue.parameters.MinMaxClip.f_max_value);
-+        const bool use_shortk_tcm = (Backend::variant == SelfF16Variant::M16N32ShortkTcm &&
-+                                      M == 784 && N == 512 && K == 128 && mb == 16 && nb == 32 && kb == 8);
++        const bool is_784 = (M == 784 && N == 512 && K == 128 && mb == 16 && nb == 32 && kb == 8);
++        const bool use_shortk_tcm = (Backend::variant == SelfF16Variant::M16N32ShortkTcm && is_784);
++        const bool use_official_grid = (is_784 &&
++            (Backend::variant == SelfF16Variant::M16N32ShortkOfficialGrid ||
++             Backend::variant == SelfF16Variant::M16N32ShortkOfficialGridKc16 ||
++             Backend::variant == SelfF16Variant::M16N32ShortkOfficialGridKc16Ep));
 +        auto invoke_self = [&](const _spe_fp16_ * a_ptr, const _spe_fp16_ * b_ptr, _spe_fp16_ * out) {
 +            if constexpr (Backend::variant == SelfF16Variant::M8N8Atom) {
 +                p2b_m8n8_atom(8, 8, static_cast<size_t>(kc), atom_a.data(), atom_b.data(),
@@ -352,6 +384,21 @@ index 2851d0f..3840496 100644
 +                    p2b_m16n32_shortk_tcm_hp(a_ptr, b_ptr, bias.data(), out, cs_bytes, clip_lo, clip_hi);
 +                } else {
 +                    p2b_m16n32_shortk_tcm_add(a_ptr, b_ptr, bias.data(), out, cs_bytes, clip_lo, clip_hi);
++                }
++            } else if (use_official_grid) {
++                auto call = [&](auto add_fn, auto hp_fn) {
++                    if constexpr (epilogue_type == EPILOGUE_TYPE_HP_ADD_BIAS_MINMAXCLIP) {
++                        hp_fn(a_ptr, b_ptr, bias.data(), out, cs_bytes, clip_lo, clip_hi);
++                    } else {
++                        add_fn(a_ptr, b_ptr, bias.data(), out, cs_bytes, clip_lo, clip_hi);
++                    }
++                };
++                if constexpr (Backend::variant == SelfF16Variant::M16N32ShortkOfficialGridKc16Ep) {
++                    call(p2b_m16n32_shortk_official_grid_kc16_ep_add, p2b_m16n32_shortk_official_grid_kc16_ep_hp);
++                } else if constexpr (Backend::variant == SelfF16Variant::M16N32ShortkOfficialGridKc16) {
++                    call(p2b_m16n32_shortk_official_grid_kc16_add, p2b_m16n32_shortk_official_grid_kc16_hp);
++                } else {
++                    call(p2b_m16n32_shortk_official_grid_add, p2b_m16n32_shortk_official_grid_hp);
 +                }
 +            } else {
 +                for (int64_t mi = 0; mi < M; mi += mb) {
@@ -438,7 +485,7 @@ index 2851d0f..3840496 100644
      double gops = M * N * K * 2;
      state.counters["GOPS"] =
          benchmark::Counter(uint64_t(state.iterations()) * gops / 1e09, benchmark::Counter::kIsRate);
-@@ -91,6 +310,11 @@ static void scalar_mmt4d_cases(benchmark::internal::Benchmark * b) {
+@@ -91,6 +348,11 @@ static void scalar_mmt4d_cases(benchmark::internal::Benchmark * b) {
      b->Args({ 1472, 64, 256, 16, 32, 8, true, true });   // from resnet50/layer1/layer1.1/conv1/Conv_token_37
  }
  
@@ -450,7 +497,7 @@ index 2851d0f..3840496 100644
  #if defined(BENCH_REGISTER_SCALAR)
  BENCHMARK_TEMPLATE(bench_mmt4d, ScalarBackend, _spe_fp16_, _spe_fp16_, _spe_fp16_, EPILOGUE_TYPE_ADD_BIAS_MINMAXCLIP)
      ->Apply(scalar_mmt4d_cases)
-@@ -107,3 +331,38 @@ BENCHMARK_TEMPLATE(bench_mmt4d, Ime2Backend, _spe_fp16_, _spe_fp16_, _spe_fp16_,
+@@ -107,3 +369,62 @@ BENCHMARK_TEMPLATE(bench_mmt4d, Ime2Backend, _spe_fp16_, _spe_fp16_, _spe_fp16_,
      ->Apply(scalar_mmt4d_cases)
      ->UseRealTime();
  #endif  // BENCH_REGISTER_IME2
@@ -480,6 +527,24 @@ index 2851d0f..3840496 100644
 +static void bench_mmt4d_self_m16n32_shortk_tcm_hp_bias(benchmark::State & state) {
 +    bench_mmt4d_self<SelfM16N32ShortkTcmBackend, _spe_fp16_, _spe_fp16_, _spe_fp16_, EPILOGUE_TYPE_HP_ADD_BIAS_MINMAXCLIP>(state);
 +}
++static void bench_mmt4d_self_m16n32_shortk_official_grid_bias(benchmark::State & state) {
++    bench_mmt4d_self<SelfM16N32ShortkOfficialGridBackend, _spe_fp16_, _spe_fp16_, _spe_fp16_, EPILOGUE_TYPE_ADD_BIAS_MINMAXCLIP>(state);
++}
++static void bench_mmt4d_self_m16n32_shortk_official_grid_hp_bias(benchmark::State & state) {
++    bench_mmt4d_self<SelfM16N32ShortkOfficialGridBackend, _spe_fp16_, _spe_fp16_, _spe_fp16_, EPILOGUE_TYPE_HP_ADD_BIAS_MINMAXCLIP>(state);
++}
++static void bench_mmt4d_self_m16n32_shortk_official_grid_kc16_bias(benchmark::State & state) {
++    bench_mmt4d_self<SelfM16N32ShortkOfficialGridKc16Backend, _spe_fp16_, _spe_fp16_, _spe_fp16_, EPILOGUE_TYPE_ADD_BIAS_MINMAXCLIP>(state);
++}
++static void bench_mmt4d_self_m16n32_shortk_official_grid_kc16_hp_bias(benchmark::State & state) {
++    bench_mmt4d_self<SelfM16N32ShortkOfficialGridKc16Backend, _spe_fp16_, _spe_fp16_, _spe_fp16_, EPILOGUE_TYPE_HP_ADD_BIAS_MINMAXCLIP>(state);
++}
++static void bench_mmt4d_self_m16n32_shortk_official_grid_kc16_ep_bias(benchmark::State & state) {
++    bench_mmt4d_self<SelfM16N32ShortkOfficialGridKc16EpBackend, _spe_fp16_, _spe_fp16_, _spe_fp16_, EPILOGUE_TYPE_ADD_BIAS_MINMAXCLIP>(state);
++}
++static void bench_mmt4d_self_m16n32_shortk_official_grid_kc16_ep_hp_bias(benchmark::State & state) {
++    bench_mmt4d_self<SelfM16N32ShortkOfficialGridKc16EpBackend, _spe_fp16_, _spe_fp16_, _spe_fp16_, EPILOGUE_TYPE_HP_ADD_BIAS_MINMAXCLIP>(state);
++}
 +BENCHMARK(bench_mmt4d_self_m16n32_b_prefetch_bias)->Apply(scalar_mmt4d_cases)->UseRealTime();
 +BENCHMARK(bench_mmt4d_self_m16n32_b_prefetch_hp_bias)->Apply(scalar_mmt4d_cases)->UseRealTime();
 +BENCHMARK(bench_mmt4d_self_m16n32_b_pair_bias)->Apply(scalar_mmt4d_cases)->UseRealTime();
@@ -488,6 +553,12 @@ index 2851d0f..3840496 100644
 +BENCHMARK(bench_mmt4d_self_m8n8_atom_hp_bias)->Apply(self_m8n8_atom_cases)->UseRealTime();
 +BENCHMARK(bench_mmt4d_self_m16n32_shortk_tcm_bias)->Apply(scalar_mmt4d_cases)->UseRealTime();
 +BENCHMARK(bench_mmt4d_self_m16n32_shortk_tcm_hp_bias)->Apply(scalar_mmt4d_cases)->UseRealTime();
++BENCHMARK(bench_mmt4d_self_m16n32_shortk_official_grid_bias)->Apply(scalar_mmt4d_cases)->UseRealTime();
++BENCHMARK(bench_mmt4d_self_m16n32_shortk_official_grid_hp_bias)->Apply(scalar_mmt4d_cases)->UseRealTime();
++BENCHMARK(bench_mmt4d_self_m16n32_shortk_official_grid_kc16_bias)->Apply(scalar_mmt4d_cases)->UseRealTime();
++BENCHMARK(bench_mmt4d_self_m16n32_shortk_official_grid_kc16_hp_bias)->Apply(scalar_mmt4d_cases)->UseRealTime();
++BENCHMARK(bench_mmt4d_self_m16n32_shortk_official_grid_kc16_ep_bias)->Apply(scalar_mmt4d_cases)->UseRealTime();
++BENCHMARK(bench_mmt4d_self_m16n32_shortk_official_grid_kc16_ep_hp_bias)->Apply(scalar_mmt4d_cases)->UseRealTime();
 +#endif  // BENCH_REGISTER_IME2
 diff --git a/benchmarks/kernels/self_mmt4d_f16_m16n32_b_pair.s b/benchmarks/kernels/self_mmt4d_f16_m16n32_b_pair.s
 new file mode 100644
@@ -1026,6 +1097,123 @@ index 0000000..fcc335d
 +    ret
 +
 +.option pop
+diff --git a/benchmarks/kernels/self_mmt4d_f16_m16n32_shortk_official_grid.cc b/benchmarks/kernels/self_mmt4d_f16_m16n32_shortk_official_grid.cc
+new file mode 100644
+index 0000000..626538c
+--- /dev/null
++++ b/benchmarks/kernels/self_mmt4d_f16_m16n32_shortk_official_grid.cc
+@@ -0,0 +1,111 @@
++// SPDX-License-Identifier: MIT
++// Short-K / full-tile 784x512x128 fp16 IME2 candidates derived directly from
++// the official MMT4D_FP16_M16N32K8_* macros in
++// src/ime2/micro-kernel/spe_mmt4d_asm.h.
++//
++// These kernels are only valid for M=784, N=512, K=128, mb=16, nb=32, kb=8
++// (kc=16, 49x16 full tiles, out row stride 1024 bytes).
++
++#include "ime2/spe_kernel_helper.h"
++#include "ime2/micro-kernel/spe_mmt4d_asm.h"
++
++// Official macros, unrolled for fixed kc=16 (no K-tail branch).
++#define OFFGRID_COMPUTE_KC16 \
++    MMT4D_FP16_PRELOAD_M16N32 \
++    MMT4D_FP16_COMP_M16N32_M1 MMT4D_FP16_COMP_M16N32_M2 MMT4D_FP16_COMP_M16N32_M3 MMT4D_FP16_COMP_M16N32_M4 \
++    MMT4D_FP16_COMP_M16N32_M1 MMT4D_FP16_COMP_M16N32_M2 MMT4D_FP16_COMP_M16N32_M3 MMT4D_FP16_COMP_M16N32_M4 \
++    MMT4D_FP16_COMP_M16N32_M1 MMT4D_FP16_COMP_M16N32_M2 MMT4D_FP16_COMP_M16N32_M3 MMT4D_FP16_COMP_M16N32_M4 \
++    MMT4D_FP16_COMP_M16N32_M1 MMT4D_FP16_COMP_M16N32_E2 MMT4D_FP16_COMP_M16N32_E3 MMT4D_FP16_COMP_M16N32_E4
++
++#define OFFGRID_POST_ADD_V1 MMT4D_FP16_M16N32K8_POSTPROCESS_BIAS_MINMAX MMT4D_FP16_M16N32K8_STORE
++#define OFFGRID_POST_HP_V1  MMT4D_FP16_M16N32K8_POSTPROCESS_HP_BIAS_MINMAX MMT4D_FP16_M16N32K8_STORE
++
++// Same official unpack/convert/clip/store macro bodies, but drop redundant
++// vsetvli (N=32 e32,m1 has the same VL as VLMAX e32,m1) and use the full
++// M=16 store path directly.
++#define OFFGRID_POST_ADD_V3 \
++    "vsetvli t0, zero, e32, m1\n\t" \
++    MMT4D_FP16_UNPACK_M16N32 \
++    "beq %[bias], zero, OFFGRID_ADD_CLIP_%=\n\t" \
++    "vle32.v v0, (%[bias])\n\t" \
++    MMT4D_FP16_ADD_BIAS_M16N32_IMPL("%[bias]") \
++    "OFFGRID_ADD_CLIP_%=:\n\t" \
++    "vsetvli t0, %[n], e16, mf2\n\t" \
++    "srli t2, %[m], 4\n\t" \
++    MMT4D_FP16_CONVERT_M16N32 \
++    MMT4D_FP16_MINMAX_M16N32_IMPL("%[min]", "%[max]") \
++    MMT4D_FP16_SAVING_M16_IMPL("%[c]", "%[cs]")
++
++#define OFFGRID_POST_HP_V3 \
++    "vsetvli t0, zero, e32, m1\n\t" \
++    MMT4D_FP16_UNPACK_M16N32 \
++    "vsetvli t0, %[n], e16, mf2\n\t" \
++    "srli t2, %[m], 4\n\t" \
++    MMT4D_FP16_CONVERT_M16N32 \
++    "beq %[bias], zero, OFFGRID_HP_CLIP_%=\n\t" \
++    "vle16.v v0, (%[bias])\n\t" \
++    MMT4D_FP16_ADD_BIAS_M16N32_IMPL("%[bias]") \
++    "OFFGRID_HP_CLIP_%=:\n\t" \
++    MMT4D_FP16_MINMAX_M16N32_IMPL("%[min]", "%[max]") \
++    MMT4D_FP16_SAVING_M16_IMPL("%[c]", "%[cs]")
++
++#define DEFINE_OFFGRID_KERNEL(FNAME, COMPUTE_BODY, POST_BODY, BIAS_STEP, BIAS_ROW) \
++extern "C" __attribute__((noinline)) void FNAME(const void * a, const void * b, const void * bias, \
++                                                  void * c, size_t cs, _spe_fp16_ lo, _spe_fp16_ hi) { \
++    const void * a_cur = a; \
++    const void * b_cur = b; \
++    const void * bias_cur = bias; \
++    int8_t * c_cur = reinterpret_cast<int8_t *>(c); \
++    size_t m_cur = 16; \
++    asm volatile( \
++        "mv s5, %[a]\n\t" \
++        "mv s6, %[b]\n\t" \
++        "mv s9, %[b]\n\t" \
++        "mv s7, %[bias]\n\t" \
++        "mv s8, %[c]\n\t" \
++        "li s10, 16\n\t" \
++        "li s11, 49\n\t" \
++        "OFFGRID_TILE_%=:\n\t" \
++        "mv %[a], s5\n\t" \
++        "mv %[b], s6\n\t" \
++        "mv %[bias], s7\n\t" \
++        "mv %[c], s8\n\t" \
++        "li %[m], 16\n\t" \
++        MMT4D_FP16_M16N32K8_INIT \
++        COMPUTE_BODY \
++        POST_BODY \
++        "addi s8, s8, 64\n\t" \
++        "li t1, 8192\n\t" \
++        "add s6, s6, t1\n\t" \
++        "addi s7, s7, " #BIAS_STEP "\n\t" \
++        "addi s10, s10, -1\n\t" \
++        "bnez s10, OFFGRID_TILE_%=\n\t" \
++        "li t1, 15360\n\t" \
++        "add s8, s8, t1\n\t" \
++        "li t1, 4096\n\t" \
++        "add s5, s5, t1\n\t" \
++        "mv s6, s9\n\t" \
++        "li t1, " #BIAS_ROW "\n\t" \
++        "sub s7, s7, t1\n\t" \
++        "li s10, 16\n\t" \
++        "addi s11, s11, -1\n\t" \
++        "bnez s11, OFFGRID_TILE_%=\n\t" \
++        : [a] "+r"(a_cur), [b] "+r"(b_cur), [bias] "+r"(bias_cur), [c] "+r"(c_cur), [m] "+r"(m_cur) \
++        : [n] "r"(size_t(32)), [kc] "r"(size_t(16)), [cs] "r"(cs), \
++          [min] "f"(lo), [max] "f"(hi) \
++        : "memory", "cc", "t0", "t1", "t2", "a1", "a2", \
++          "s1", "s2", "s3", "s4", "s5", "s6", "s7", "s8", "s9", "s10", "s11"); \
++    (void)a_cur; (void)b_cur; (void)bias_cur; (void)c_cur; (void)m_cur; \
++}
++
++// V1: official compute-loop macro + official postprocess/store macros, fused grid.
++DEFINE_OFFGRID_KERNEL(p2b_m16n32_shortk_official_grid_add, MMT4D_FP16_M16N32K8_COMPUTE_LOOP, OFFGRID_POST_ADD_V1, 128, 2048)
++DEFINE_OFFGRID_KERNEL(p2b_m16n32_shortk_official_grid_hp,  MMT4D_FP16_M16N32K8_COMPUTE_LOOP, OFFGRID_POST_HP_V1,   64, 1024)
++
++// V2: V1 + fixed kc=16 unrolled official compute macros (no K branches).
++DEFINE_OFFGRID_KERNEL(p2b_m16n32_shortk_official_grid_kc16_add, OFFGRID_COMPUTE_KC16, OFFGRID_POST_ADD_V1, 128, 2048)
++DEFINE_OFFGRID_KERNEL(p2b_m16n32_shortk_official_grid_kc16_hp,  OFFGRID_COMPUTE_KC16, OFFGRID_POST_HP_V1,   64, 1024)
++
++// V3: V2 + minimal epilogue vsetvli + direct full-M16 store.
++DEFINE_OFFGRID_KERNEL(p2b_m16n32_shortk_official_grid_kc16_ep_add, OFFGRID_COMPUTE_KC16, OFFGRID_POST_ADD_V3, 128, 2048)
++DEFINE_OFFGRID_KERNEL(p2b_m16n32_shortk_official_grid_kc16_ep_hp,  OFFGRID_COMPUTE_KC16, OFFGRID_POST_HP_V3,   64, 1024)
 diff --git a/benchmarks/kernels/self_mmt4d_f16_m16n32_shortk_tcm.s b/benchmarks/kernels/self_mmt4d_f16_m16n32_shortk_tcm.s
 new file mode 100644
 index 0000000..3ea5ad0

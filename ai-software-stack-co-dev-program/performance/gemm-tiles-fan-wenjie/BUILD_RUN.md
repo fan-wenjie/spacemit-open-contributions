@@ -2,17 +2,17 @@
 
 本文件按最终主次组织：**1) 官方 fp16 benchmark 接入（主结果）**；**2) 独立自写 benchmark 补充（fp16 补充 + fp32 唯一来源）**。官方 benchmark 仅用于 fp16；官方 fp32 benchmark 已剔除，fp32 只使用独立自写 benchmark，官方基线为官方接口在 K3 上实际执行的 scalar/fallback 路径。
 
-候选内核统一语义化名称：`self_m16n32_b_prefetch`（16×32×8，A 4-kc 宽载入 + B 双缓冲预取）、`self_m16n32_b_pair`（16×32×8，A 4-kc 宽载入 + B 两 kc 合并载入）、`self_m8n8_atom`（8×8×8 单原子 IME2、4-kc 交替预取）、`self_m16n32_shortk_tcm`（16×32×8 短 K/大输出 TCM 持久专用；仅 784×512×128 走专用 kernel，其余形状回落 `self_m16n32_b_prefetch`）。
+候选内核统一语义化名称：`self_m16n32_b_prefetch`（16×32×8，A 4-kc 宽载入 + B 双缓冲预取）、`self_m16n32_b_pair`（16×32×8，A 4-kc 宽载入 + B 两 kc 合并载入）、`self_m8n8_atom`（8×8×8 单原子 IME2、4-kc 交替预取）、`self_m16n32_shortk_tcm`（16×32×8 短 K/大输出 TCM 持久专用）、`self_m16n32_shortk_official_grid` / `..._official_grid_kc16` / `..._official_grid_kc16_ep`（16×32×8，直接复用官方宏的 784 融合网格派生候选，负结果实验）。其中 `self_m16n32_shortk_tcm` 与 3 个 `..._official_grid*` 候选仅在 784×512×128 走专用 kernel，其余形状回落 `self_m16n32_b_prefetch`；`self_m16n32_b_prefetch`/`self_m16n32_b_pair` 覆盖 4 官方形状，`self_m8n8_atom` 仅用于 8×8×128。
 
 ## 1. 官方 fp16 benchmark 接入（主结果）
 
 ### 1.1 源与提交
 
 - 官方上游 clone：`/home/user/Doubao/chats/38462875178598402/official-spine-kernel`，`origin=https://github.com/spacemit-com/spine-kernel.git`，基线 `ca3f8b07ed1764970353993b1ae415da3ed73c4d`（2026-12-31）。
-- 当前官方分支：`gemm-tiles-fan-wenjie`，HEAD `bd61a3ec6a7165f7006e1e9e03c33cb31802e292`（`feat(fp16): 在官方 bench_mmt4d_f16f16 接入语义化自研 IME2 候选并审计 TCM 路径`），为基于上游的 fp16-only 单提交。
+- 当前官方分支：`gemm-tiles-fan-wenjie`，HEAD `5398fea41156dfd9ea5f40f2b3493881cea0fa88`（`feat(fp16): 在官方 bench_mmt4d_f16f16 接入语义化自研 IME2 候选并审计 TCM 路径`，含 784 官方宏派生候选实验文件），为基于上游的 fp16-only 单提交。
 - 官方 fork：`https://github.com/fan-wenjie/spine-kernel` 分支 `gemm-tiles-fan-wenjie`。
-- 贡献目录 patch：`patches/official_fp16_self_mmt4d.patch`（由 `git format-patch -1 --stdout HEAD` 导出，2187 行）。
-- 修改文件（8 个）：`benchmarks/bench_util.cc`、`benchmarks/include/bench_util.h`、`benchmarks/kernels/bench_mmt4d_f16f16.cc`、`benchmarks/CMakeLists.txt`，新增 `benchmarks/kernels/self_mmt4d_f16_m16n32_b_prefetch.s`、`self_mmt4d_f16_m16n32_b_pair.s`、`self_mmt4d_f16_m8n8_atom.s`、`self_mmt4d_f16_m16n32_shortk_tcm.s`；未改官方默认内核、官方根 README、官方 4 形状/16×32×8/`AInTCM/BInTCM`/epilogue 配置；不包含任何官方 fp32 benchmark 代码/归档。
+- 贡献目录 patch：`patches/official_fp16_self_mmt4d.patch`（由 `git format-patch -1 --stdout HEAD` 导出，9 个 diff 文件）。
+- 修改文件（9 个）：`benchmarks/bench_util.cc`、`benchmarks/include/bench_util.h`、`benchmarks/kernels/bench_mmt4d_f16f16.cc`、`benchmarks/CMakeLists.txt`，新增 `benchmarks/kernels/self_mmt4d_f16_m16n32_b_prefetch.s`、`self_mmt4d_f16_m16n32_b_pair.s`、`self_mmt4d_f16_m8n8_atom.s`、`self_mmt4d_f16_m16n32_shortk_tcm.s`、`self_mmt4d_f16_m16n32_shortk_official_grid.cc`；未改官方默认内核、官方根 README、官方 4 形状/16×32×8/`AInTCM/BInTCM`/epilogue 配置；不包含任何官方 fp32 benchmark 代码/归档。
 
 ### 1.2 交叉编译（VM）
 
@@ -89,6 +89,13 @@ python3 scripts/summarize_official_fp16.py --log-dir logs/official_fp16/final_3s
 - **3-session 汇总**：仅取“官方打印 Time / GOPS 各自的中位数”（3 个打印值排序后的中间原始打印值）；3 个 session 的逐条原始打印记录（含完整 `raw_result_line`）保留在 `results/official_fp16_raw.csv` 与 `logs/official_fp16/final_3s/session_*.log`。
 - 官方 harness 计时包含每次 benchmark invocation 的 spert launch/sync 开销并按 Google Benchmark 自动迭代次数摊薄，不修改官方计时语义；不与独立自写 benchmark 的纯循环计时混用。
 - `TCM_AUDIT` 的 `case_tag` 由官方 `bench_mmt4d` 与自研 `bench_mmt4d_self` 都通过 `BenchInput.case_tag` 传入 `run_with_bench_inputs` 后打印，因此可按 `M,N,K,epilogue,variant` 精确核对实际 `shared_bytes/path/fallback` 一致。
+
+### 1.6 官方宏派生 784 候选实验（负结果）
+
+- 在官方仓库新增 `benchmarks/kernels/self_mmt4d_f16_m16n32_shortk_official_grid.cc`（直接 include 官方 `spe_mmt4d_asm.h`，复用官方 `MMT4D_FP16_M16N32K8_*` 宏，6 个导出函数：`p2b_m16n32_shortk_official_grid_{add,hp}`、`..._kc16_{add,hp}`、`..._kc16_ep_{add,hp}`），并在 `bench_mmt4d_f16f16.cc` 注册 3 个新变体（仅 784 调新函数，其余形状回落 prefetch；每变体 ADD/HP 各一个 `BENCHMARK`）。构建命令与 1.2 相同，最终实验二进制 SHA256 `89497b89481ebdb955f03698829adc2f326dc634495eac01c184d5ba3d35669d`，`libspert.so.1` SHA256 `6bcfe4b5...`。
+- K3 目录 `/home/bianbu/gemm-bench/exp/official_fp16_grid_20270102`；runner `run_grid_final.sh`（与 `run_official_fp16.sh` 同规范：`flock board.lock`、`/proc/set_ai_thread` mask 8-15、`taskset -c 8`、`OMP_NUM_THREADS=1`、CPU8 1.8GHz；`--benchmark_filter='^(bench_mmt4d<Ime2Backend|bench_mmt4d_self_)'`，每 session 58 个打印用例）；3 sessions 均 `rc=0`（`set_ai.log`: `OFFICIAL_FP16_SET_AI mask=8-15 ok=1 start=2027-01-02T00:31:42`、`CPU8_FREQ_KHZ=1800000`；`progress.log` 3 sessions rc=0）。日志归档 `logs/official_fp16/experiment_official_macro_grid/final_3s/`，校验和见 `logs/official_fp16/SHA256SUMS`。
+- 解析：`python3 scripts/summarize_official_fp16.py --log-dir logs/official_fp16/experiment_official_macro_grid/final_3s --out-dir results/official_fp16_grid_experiment`；输出 174 条原始打印行、58 条汇总行、50 个唯一自研配置全 PASS、TCM 审计全部一致（784 官方与 6 自研变体均 `path=tcm shared_bytes=331776 fallback=none`）。
+- 结论：3 个官方宏派生候选在 784 ADD/HP 均未稳定优于官方 Ime2（ADD 942593–952265 ns vs 官方 778901 ns；HP 1164381–1169662 ns vs 官方 905706 ns），负结果不替换主表；主表仍来自 `logs/official_fp16/final_3s/`（原最终二进制 `eff8eee2...`）。
 
 ## 2. 独立自写 benchmark 补充（fp16 补充 + fp32 唯一来源）
 

@@ -17,6 +17,9 @@
 | `self_m16n32_b_pair` | 16×32×8 | A 4-kc 宽载入 + B 两 kc 合并载入 |
 | `self_m8n8_atom` | 8×8×8（单原子 IME2） | 4-kc 交替预取；仅 8×8×128 形状注册/使用 |
 | `self_m16n32_shortk_tcm` | 16×32×8（短 K/大输出 TCM 持久专用） | 固定 kc=16 软件流水、A 3-kc 提前 + B 1-kc 双缓冲、持久 M/N 循环、专用 ADD/HP epilogue，bias 步进 ADD 128B / HP 64B；仅 784×512×128 走专用 kernel，其余形状回落 `self_m16n32_b_prefetch` |
+| `self_m16n32_shortk_official_grid` | 16×32×8（官方宏原样复用 + 融合网格） | 直接复用官方 `MMT4D_FP16_M16N32K8_INIT/COMPUTE_LOOP/POSTPROCESS/STORE` 宏，外层融合 49×16 tile 网格循环；仅 784×512×128 走该 kernel，其余形状回落 `self_m16n32_b_prefetch`（负结果实验候选） |
+| `self_m16n32_shortk_official_grid_kc16` | 16×32×8（官方宏原样复用 + 固定 kc=16 展开） | 在前者基础上用官方 `PRELOAD_M16N32` 与 `COMP_M16N32_M1..M4/E2..E4` 宏手工展开 16 个 k，去掉 K-tail 分支；仅 784 专用（负结果实验候选） |
+| `self_m16n32_shortk_official_grid_kc16_ep` | 16×32×8（官方宏原样复用 + 固定 kc=16 + 精简 epilogue） | 在 `..._kc16` 基础上删去 epilogue 冗余 `vsetvli`、直接使用官方 `SAVING_M16` 全 M=16 写回路径；仅 784 专用（负结果实验候选） |
 
 - 旧内部代号不再出现在最终代码/脚本/结果/主表中；本轮最终原始日志按新名重新生成。
 
@@ -24,10 +27,11 @@
 
 ### 2.1 改动与官方语义保留
 
-官方 fork：`https://github.com/fan-wenjie/spine-kernel` 分支 `gemm-tiles-fan-wenjie`，基于上游 `ca3f8b0` 的 fp16-only 单提交 `bd61a3ec6a7165f7006e1e9e03c33cb31802e292`，patch 见贡献目录 `patches/official_fp16_self_mmt4d.patch`。改动文件：
+官方 fork：`https://github.com/fan-wenjie/spine-kernel` 分支 `gemm-tiles-fan-wenjie`，基于上游 `ca3f8b0` 的 fp16-only 单提交 `5398fea41156dfd9ea5f40f2b3493881cea0fa88`，patch 见贡献目录 `patches/official_fp16_self_mmt4d.patch`。改动文件（9 个）：
 
 - `benchmarks/kernels/bench_mmt4d_f16f16.cc`：新增 `SelfM16N32BPrefetchBackend`、`SelfM16N32BPairBackend`、`SelfM8N8AtomBackend`、`SelfM16N32ShortkTcmBackend` 与 `bench_mmt4d_self_*` 注册；`self_m16n32_b_prefetch`/`self_m16n32_b_pair`/`self_m16n32_shortk_tcm` 覆盖 4 官方形状 × 2 epilogue，`self_m8n8_atom` 覆盖 8×8×128 × 2 epilogue；784 时 shortk 走 `p2b_m16n32_shortk_tcm_add/hp`，其他形状 shortk 回落 `p2b_m16n32_b_prefetch_add/hp`；`invoke_self` 传入官方同款 `bias`、clip lo/hi。
 - `benchmarks/kernels/self_mmt4d_f16_m16n32_b_prefetch.s`、`self_mmt4d_f16_m16n32_b_pair.s`、`self_mmt4d_f16_m8n8_atom.s`、`self_mmt4d_f16_m16n32_shortk_tcm.s`：导出符号统一为 `p2b_m16n32_b_prefetch_add/hp`、`p2b_m16n32_b_pair_add/hp`、`p2b_m8n8_atom_add/hp`、`p2b_m16n32_shortk_tcm_add/hp`。
+- `benchmarks/kernels/self_mmt4d_f16_m16n32_shortk_official_grid.cc`：新增官方宏派生 784 候选 3 个（6 个导出函数 `p2b_m16n32_shortk_official_grid_{add,hp}`、`..._kc16_{add,hp}`、`..._kc16_ep_{add,hp}`），直接包含官方 `ime2/micro-kernel/spe_mmt4d_asm.h` 并复用官方宏；`bench_mmt4d_f16f16.cc` 新增对应 3 个 `SelfF16Variant`/Backend 与 6 个 `BENCHMARK` 注册（覆盖 4 形状 × 2 epilogue，仅 784 调新函数）。
 - `benchmarks/CMakeLists.txt`：加入自研 `.s` 编译（glob 纳入 4 个 asm）与 `-march=rv64gcv_zfh_zvfh_zba_zicbop_zihintpause -mabi=lp64d`。
 - `benchmarks/include/bench_util.h`、`benchmarks/bench_util.cc`：保留官方 `run_with_bench_inputs` 输入/TCM/计时语义，补充 TCM 路径实测审计：记录 `requested_bytes`、`lhs_requested_bytes`、`rhs_requested_bytes`、`actual_shared_bytes`、`path=none|tcm|dram_fallback`、`fallback=none|alloc_shared_failed|...`；增加 counters；`BenchInput.case_tag` 携带 `M,N,K,MB,NB,KB,AInTCM,BInTCM,epilogue,variant` 并从 `TCM_AUDIT` 行打印，用于逐 shape/epilogue/variant 核对实际 TCM/DRAM 路径。
 - 未改官方默认内核、官方根 README、官方 4 形状/16×32×8 配置/官方计时框架；官方 fp32 benchmark 未纳入最终提交。
@@ -94,6 +98,37 @@
 - 正确性：784×512×128 ADD/HP 均对官方 Ime2 `exact_bits=401408/401408, bad=0, max_abs=0, status=PASS`。
 - 自写 benchmark 纯循环口径下短 K 候选表现与官方 harness 不一致：该候选 HP 为 283.167 us / 362.896976 GOPS（明显快于官方 Ime2 550.125 us / 186.794725），但 ADD 553.834 us / 185.543769 仅与官方 Ime2 554.458 us / 185.334954 接近；自写单次耗时噪声大，且官方 harness 的 spert launch/sync 固定开销与自动迭代次数摊薄、epilogue 路径交互与纯循环不同，不能据此替换官方主证据结论。
 - **结论：`self_m16n32_shortk_tcm` 未在 784×512×128 的 ADD/HP 两种 epilogue 下稳定优于官方 Ime2 与旧候选；按规则如实报告负结果，不将其包装为胜出，不替换主表最优，784 保留官方 Ime2 最优并保留原自研最优 `self_m16n32_b_prefetch` 作为对照。** 仍保留其代码与 benchmark 接入（覆盖 4 形状 × 2 epilogue，其他形状回落 prefetch）以便复现该负结果。
+
+### 3.4 官方源码派生 784×512×128 候选实验（负结果）
+
+#### 3.4.1 官方源码对照的瓶颈拆解（静态量化）
+
+- 官方 `spe_mmt4d_v2` 模板固定 `mb=16, nb=32, kb=8`；对 784×512×128：`kc=(128+7)/8=16`、`mc=49`、`nc=16`，共 784 个全满 16×32 tile，无 tail/边界。A tile stride=4096 B、B tile stride=8192 B；输出 401408 个 fp16（802816 B），每 tile 写 1024 B，输出行跨步 `cs=1024 B`、M-tile 输出跨度 16384 B；ADD bias 步进 128 B/行跨度 2048 B，HP bias 步进 64 B/行跨度 1024 B；TCM shared requested=331776 B（lhs 200704 B + rhs 131072 B）。
+- 官方每 tile inline asm 宏顺序：`MMT4D_FP16_M16N32K8_INIT`（2 次 `vsetvli` + 2 次 `vxor` + A/B 指针初始化，`kc/4` 计算）→ `COMPUTE_LOOP`（官方 4-k 展开：`PRELOAD` + `M1..M4` 循环体 + `E2..E4` 收尾，kc=16 时每 tile 128 条 `smt.vfwmadot`、96 条 `vle16`，共 100352 条 `smt.vfwmadot`、75264 条 `vle16`）→ `POSTPROCESS`（`vsetvli e32,m1`、`UNPACK`、bias 空指针分支、bias load/add、`vsetvli N,e32/e16`、`convert`、`minmax`）→ `STORE`（`bnez` 分支选择 `M16` 或 `LT16`）。`spe_mmt4d_v2` 外层 C++ 每 tile 还要计算 `mr/nr=min(...)`、重算 A/B/C/bias 指针，并检查 epilogue 参数；`f_min_value/f_max_value` 在每 tile 传入并执行 `fcvt.h.s`。
+- 以最终实验二进制（`89497b...`）3-session 官方打印中位数 ADD 778901 ns、HP 905706 ns 计：每 tile 官方 ADD 约 993 ns（1.8 GHz 下约 1788 cycles），HP 约 1155 ns；平均每条 `smt.vfwmadot`（含全部 `vle16`、地址递增、epilogue 与写回）约 10–13 cycles。官方 Ime2 仍快的合理解释：官方宏的寄存器分配（v0–v31 全占用）与 A/B 预取顺序、`smt.vfwmadot` 与 `vle16` 的交错已高度紧凑，计算主干与 epilogue/写回路径匹配 K3 IME2 流水；每 tile C++ 层固定开销（指针/min/参数检查/fcvt）占比相对小，不是主瓶颈，把它融合进网格并不能稳定缩短总时间。
+
+#### 3.4.2 官方宏派生的 3 个候选与逐项消融
+
+- **`self_m16n32_shortk_official_grid`**：在单个 inline asm 中把官方 `MMT4D_FP16_M16N32K8_INIT` + `COMPUTE_LOOP` + `POSTPROCESS`/`POSTPROCESS_HP` + `STORE` 宏原样嵌入 49×16 tile 融合网格循环（M-outer/N-inner）；去掉每 tile C++ 函数调用、`mr/nr` min、bias/min/max 指针重算与串行重复 `vsetvli` 初始化；每 tile 用 `s5` 保存 A M-tile 基址、`s6` 当前 B N-tile 指针、`s7` bias 指针、`s8` 输出 tile 基址，N 循环按 +64 B 输出、+8192 B B、bias 步进 ADD 128 B/HP 64 B 递增，N 循环结束复位 B、回退 bias 行并推进 A/输出。bias 指针基准回归曾导致 ADD/HP 越界 FAIL，改为 N 循环末按常量 `sub` 复位后 784 ADD/HP 逐位 PASS。
+- **`self_m16n32_shortk_official_grid_kc16`**：在前者基础上固定 `kc=16`，用官方 `PRELOAD_M16N32` 与 `M1..M4/E2..E4` 宏展开 16 个 k，消除 `kc/4` 循环、`kc%4` tail 分支与 `blez/bnez` 控制流。
+- **`self_m16n32_shortk_official_grid_kc16_ep`**：在 `..._kc16` 基础上精简 epilogue：删去 ADD 路径第二个 `vsetvli N,e32,m1`（`e32,m1` 与 `VLMAX` 相同，直接复用前面的 VL）与 HP 路径第二个 `vsetvli N,e16,mf2`，并直接用官方 `MMT4D_FP16_SAVING_M16_IMPL` 全 M=16 写回（去掉 STORE 的 M16/LT16 分支）。
+- 未做项（如实说明）：tile 顺序（N-outer/M-inner、蛇形）、预计算地址增量替代每 tile `addi`、跨 tile 预取/收尾重叠未继续实现/实测；本题在 3 个候选已给出稳定负结果后停止继续扩展。
+
+#### 3.4.3 板端 3-session 结果（官方打印值，最终实验二进制 `89497b...`）
+
+- 实验目录 `/home/bianbu/gemm-bench/exp/official_fp16_grid_20270102`，3 独立 session（filter 覆盖官方 Ime2 与自研全部变体；每 session 58 个打印用例：官方 Ime2 8 + 自研 50）；`set_ai.log`：`mask=8-15 ok=1`、`CPU8_FREQ_KHZ=1800000`、`BIN_SHA256=89497b89481ebdb955f03698829adc2f326dc634495eac01c184d5ba3d35669d`、`LIB_SHA256=6bcfe4b5...`；`progress.log` 3 sessions 全 `rc=0`。
+- 日志：`logs/official_fp16/experiment_official_macro_grid/final_3s/`；解析：`python3 scripts/summarize_official_fp16.py --log-dir logs/official_fp16/experiment_official_macro_grid/final_3s --out-dir results/official_fp16_grid_experiment`；汇总口径同主表：直接取官方打印 Time（`ns`）/GOPS，3-session 仅取打印值中位数，不换算不重算；原始逐条打印值见 `results/official_fp16_grid_experiment/official_fp16_raw.csv`（174 行，每 session 58 行）。
+- 784×512×128（全部走 `path=tcm shared_bytes=331776 fallback=none`，官方 Ime2 与 6 个自研变体逐形状审计一致）：
+
+| epilogue | official_ime2 | self_m16n32_b_prefetch | self_m16n32_b_pair | self_m16n32_shortk_tcm | self_m16n32_shortk_official_grid | self_m16n32_shortk_official_grid_kc16 | self_m16n32_shortk_official_grid_kc16_ep |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| ADD_BIAS_MINMAXCLIP | 778901 ns / 131.93 | 1146551 ns / 89.6257 | 1158923 ns / 88.6689 | 946818 ns / 108.532 | 942593 ns / 109.019 | 951974 ns / 107.945 | 952265 ns / 107.912 |
+| HP_ADD_BIAS_MINMAXCLIP | 905706 ns / 113.459 | 1150959 ns / 89.2824 | 1156881 ns / 88.8254 | 1164353 ns / 88.2554 | 1164381 ns / 88.2533 | 1169662 ns / 87.8548 | 1164468 ns / 88.2467 |
+
+- 正确性：新 3 个候选 784 ADD/HP 全部对官方 Ime2 逐位 PASS（`SELF_VERIFY ... exact_bits=401408/401408 bad=0 max_abs=0 status=PASS`）；本实验日志去重后 50 个唯一自研配置全部 PASS（`results/official_fp16_grid_experiment/official_fp16_verify_summary.csv`）。
+- 消融观察：3 个候选在 ADD 上彼此相差 ≤1.0%（942593–952265 ns），HP 上相差 ≤0.5%（1164381–1169662 ns）；固定 kc=16 展开与 epilogue 精简均未带来稳定收益。3 个候选相对官方 Ime2 在 ADD 慢约 21%、HP 慢约 29%，且 HP 上仍稳定慢于 `self_m16n32_shortk_tcm`（1164353 ns）；ADD 上略快于 `self_m16n32_shortk_tcm`（946818 ns）但差距在 session 波动内，不构成稳定胜出。
+- 布局敏感性诊断（只作定位依据，不作为最终证据）：为排查问题曾在 `bench_util.cc`/`bench_mmt4d_f16f16.cc` 加入临时打印（`tcm_base`/`BUF_PTR`）重编诊断二进制；同一份 784 函数机器码和地址下，`..._kc16_ep` ADD 从约 1028 us 变为约 720 us，官方 ADD 在另一诊断二进制下出现 586 us / 175 GOPS（而 ptr 构建仍约 929–1042 us）；784 各 case 的 `tcm_base` 均为 `0x3fa1dd1000`，排除 TCM 地址差异。最终干净二进制（无调试打印）3 sessions 下官方 ADD 中位 778901 ns 与主表旧二进制 774394 ns 接近，说明该形状对函数/代码布局与运行环境高度敏感，单二进制单次结果不能作为稳定胜出依据。上述调试打印已从最终源码移除，最终源码与 patch 只保留 3 个候选与基准接入。
+- **结论：官方源码派生 3 个 784 候选未在 784×512×128 的 ADD/HP 两种 epilogue 下稳定优于官方 Ime2（HP 明显更慢）；按规则如实报告负结果，不替换主表最优，784 仍保留官方 Ime2 最优。** 新候选代码与 benchmark 注册保留在最终 fp16 分支与 patch 中以复现该实验（仅 784 调新 kernel，其余形状回落 `self_m16n32_b_prefetch`）；主表仍来自主结果日志 `logs/official_fp16/final_3s/`（旧二进制 `eff8eee2...`，不改写历史原始日志）。
 
 ## 4. 独立自写 benchmark 补充（fp16 补充；fp32 唯一来源）
 
@@ -167,6 +202,7 @@
 | 来源 | 精度 / 变体 | 唯一配置 | 原始行数 | 判定 | 结果 |
 | --- | --- | ---: | ---: | --- | --- |
 | 官方 fp16 benchmark 接入 | self_m16n32_b_prefetch/self_m16n32_b_pair/self_m8n8_atom/self_m16n32_shortk_tcm | 26 | 426（3 sessions 重复调用） | 对官方 Ime2 逐位对拍 | 26/26 PASS；`exact_bits=total, bad=0, max_abs=0` |
+| 官方 fp16 benchmark 接入（官方宏网格实验） | self_m16n32_shortk_official_grid / _kc16 / _kc16_ep（含同批已有候选） | 50 | 789（3 sessions 重复调用） | 对官方 Ime2 逐位对拍 | 50/50 PASS；`exact_bits=total, bad=0, max_abs=0` |
 | 独立自写 benchmark | fp16 自研 4 候选（含 shortk） | 26 | 78 | 对官方 Ime2 逐位对拍 | 26/26 PASS；`bad=0, max_abs=0` |
 | 独立自写 benchmark | fp16 official_scalar（额外对照） | 8 | 24 | 额外官方基线，不参与门控 | 2 PASS + 6 WARN（非零输入数值轻微差异，详见 `self_verify.csv`） |
 | 独立自写 benchmark | fp32 self_fp32 | 26 | 78 | 对官方 fallback 参考，`bad=0, tol=1e-4` | 26/26 PASS；最大 `max_abs=2.098e-05` |
@@ -179,6 +215,7 @@
   - 构建日志 `logs/official_fp16/build_spine_bench.log`；二进制 `spine_bench` SHA256 `eff8eee2c984708db8dba4fc171357d0519467ea5407826dcaea1e99a5248cb8`；`libspert.so.1` SHA256 `6bcfe4b576065790a91a5e501431041200c5709d3aaa9ee805dd8f0da3533738`。
   - K3 运行目录 `/home/bianbu/gemm-bench/exp/official_fp16_20270101`，`LOGDIR=$PWD/logs/final_3s_shortk ./run_official_fp16.sh 3`；`progress.log`：`OFFICIAL_FP16_ALL_DONE rc=0 end=2027-01-01T23:21:49`；`set_ai.log`：`mask=8-15 ok=1`、`CPU8_FREQ_KHZ=1800000`、binary/lib SHA 匹配。
   - 原始日志/JSON：`logs/official_fp16/final_3s/`；解析：`python3 scripts/summarize_official_fp16.py --log-dir logs/official_fp16/final_3s --out-dir results`；结果 `results/official_fp16_*`（`official_fp16_raw.csv` 为 126 条官方打印原始行，汇总仅取官方打印 Time/GOPS 中位数）。
+  - 官方宏派生 784 实验（负结果）：官方 fork 同一提交 `5398fea41156dfd9ea5f40f2b3493881cea0fa88`（patch 已重导出，9 个改动文件）；实验二进制 `spine_bench_grid_final` SHA256 `89497b89481ebdb955f03698829adc2f326dc634495eac01c184d5ba3d35669d`，`libspert.so.1` SHA256 同主结果；K3 目录 `/home/bianbu/gemm-bench/exp/official_fp16_grid_20270102`（runner `run_grid_final.sh`，`progress.log` 3 sessions 全 `rc=0`，`set_ai.log` mask=8-15 ok=1、CPU8 1.8GHz）；日志 `logs/official_fp16/experiment_official_macro_grid/final_3s/`；结果 `results/official_fp16_grid_experiment/`（174 条官方打印原始行、58 条汇总行、50 个唯一正确性配置全 PASS、TCM 审计全部一致）。
 - 独立自写 benchmark：
   - 构建 `scripts/build_self_bench.sh`，运行 `scripts/run_self_bench.sh 3 3 all`，解析 `scripts/summarize_self_bench.py --log-dir logs/self_bench/final_3s3r --out-dir results`；二进制 SHA256 `a8464b4737a626a0d6a4e48100d5ef600f7b4aad35e0f5e5304e097e19e42e18`；`libspert.so.1` 同上。
   - K3 运行目录 `/home/bianbu/gemm-bench/exp/self_bench_20270101`，`LOGDIR=$PWD/logs/final_3s3r_shortk ./run_self_bench.sh 3 3 all`（`set_ai.log` start=2027-01-01T23:22:03；`progress.log`：`SELF_BENCH_ALL_DONE rc=0 end=2027-01-01T23:32:59`，`mask=8-15 ok=1`、`CPU8_FREQ_KHZ=1800000`）。
@@ -189,6 +226,7 @@
 
 - 官方 fp16 主表严格使用官方 Google Benchmark 原始打印 Time/GOPS（保留打印单位与字符串，3-session 仅取打印值中位数），不做换算/重算；官方 harness 打印 Time 包含 Google Benchmark/spert invocation 固定开销并受自动迭代次数影响，不把官方 harness 数值与自写 benchmark 纯循环数值混合比较。
 - 784×512×128 的官方 harness 下旧自研候选与 shortk 的负结果/未稳定胜出如实保留；自写纯循环的短 K HP 差异仅作补充，不改变主结论。
+- 官方源码派生的 3 个 784 候选（`self_m16n32_shortk_official_grid`/`_kc16`/`_kc16_ep`）为负结果：在其干净的 3-session 实验中 ADD/HP 均未稳定优于官方 Ime2（HP 稳定慢约 29%），不替换主表；诊断构建显示该形状对二进制代码布局高度敏感，因此不采信单次/单布局的偶然快值。主表仍沿用原最终日志，实验日志与解析结果单独归档，两批原始日志均未手工修改。
 - 官方 fp16 TCM 审计证明官方 Ime2 与自研在每个 shape/epilogue 上经过完全相同代码路径与相同 requested/shared/path/fallback；因 Google Benchmark 将各 case 独立执行且 shared buffer 生命周期绑定 spert tile，不能跨 case 复用同一物理地址。
 - 208×128×1152 与 1472×64×256 在 K3 上 shared 申请失败，官方与自研均按官方语义回退 DRAM；784×512×128 实际走 TCM；8×8×128 无 TCM。
 - fp32 官方基线是官方接口在 K3 上实际执行的 scalar/fallback 路径（`vector_info=128` vs 官方 32B 注册不匹配），不是官方优化 RVV 内核；不将 66×–163× 表述为相对官方优化 RVV 内核的性能。
