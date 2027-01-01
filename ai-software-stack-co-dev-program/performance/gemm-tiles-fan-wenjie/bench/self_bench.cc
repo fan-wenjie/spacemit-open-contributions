@@ -3,7 +3,7 @@
 // Covers exactly the official SpineKernel GEMM benchmark shapes:
 //   - fp16 bench_mmt4d_f16f16.cc: 4 shapes x 2 epilogues (ADD_BIAS_MINMAXCLIP,
 //     HP_ADD_BIAS_MINMAXCLIP), 16x32x8 macro-tile, official AInTCM/BInTCM.
-//   - fp32 bench_mmt4d_transb.cc: 26 shapes, 8x16x8, blocked 8x16 output.
+//   - fp32: 26 official benchmark shapes, 8x16x8, blocked 8x16 output.
 //
 // This file does not include or modify any official benchmark source. It only
 // links against the unmodified official SpineKernel library and public headers.
