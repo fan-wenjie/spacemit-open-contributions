@@ -1,0 +1,352 @@
+FINAL_SESSION_START session=1 start=2027-01-01T19:54:15 filter=^(bench_mmt4d<|bench_mmt4d_self_|bench_mmt4d_transb_f32_m8n16k128)
+2027-01-01T19:54:15+08:00
+Running ./spine_bench
+Run on (16 X 2200 MHz CPU s)
+CPU Caches:
+  L1 Instruction 64 KiB (x16)
+  L1 Data 64 KiB (x16)
+  L2 Unified 4096 KiB (x4)
+Load Average: 2.28, 2.73, 2.98
+***WARNING*** CPU scaling is enabled, the benchmark real time measurements may be noisy and will incur extra overhead.
+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+Benchmark                                                                                                                                                                     Time             CPU   Iterations UserCounters...
+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+bench_mmt4d<ScalarBackend, _spe_fp16_, _spe_fp16_, _spe_fp16_, EPILOGUE_TYPE_ADD_BIAS_MINMAXCLIP>/M:8/N:8/K:128/MB:16/NB:32/KB:8/AInTCM:0/BInTCM:0/real_time              48358 ns        24138 ns        14537 GOPS=0.338803/s shared_bytes=0
+bench_mmt4d<ScalarBackend, _spe_fp16_, _spe_fp16_, _spe_fp16_, EPILOGUE_TYPE_ADD_BIAS_MINMAXCLIP>/M:784/N:512/K:128/MB:16/NB:32/KB:8/AInTCM:1/BInTCM:1/real_time      585179467 ns    293043410 ns            1 GOPS=0.175605/s shared_bytes=331.776k
+bench_mmt4d<ScalarBackend, _spe_fp16_, _spe_fp16_, _spe_fp16_, EPILOGUE_TYPE_ADD_BIAS_MINMAXCLIP>/M:208/N:128/K:1152/MB:16/NB:32/KB:8/AInTCM:1/BInTCM:1/real_time     191768747 ns     95760561 ns            4 GOPS=0.319873/s shared_bytes=0
+bench_mmt4d<ScalarBackend, _spe_fp16_, _spe_fp16_, _spe_fp16_, EPILOGUE_TYPE_ADD_BIAS_MINMAXCLIP>/M:1472/N:64/K:256/MB:16/NB:32/KB:8/AInTCM:1/BInTCM:1/real_time      139511632 ns     69881626 ns            5 GOPS=0.345738/s shared_bytes=0
+bench_mmt4d<ScalarBackend, _spe_fp16_, _spe_fp16_, _spe_fp16_, EPILOGUE_TYPE_HP_ADD_BIAS_MINMAXCLIP>/M:8/N:8/K:128/MB:16/NB:32/KB:8/AInTCM:0/BInTCM:0/real_time           48195 ns        24210 ns        14510 GOPS=0.339952/s shared_bytes=0
+bench_mmt4d<ScalarBackend, _spe_fp16_, _spe_fp16_, _spe_fp16_, EPILOGUE_TYPE_HP_ADD_BIAS_MINMAXCLIP>/M:784/N:512/K:128/MB:16/NB:32/KB:8/AInTCM:1/BInTCM:1/real_time   585852976 ns    293491998 ns            1 GOPS=0.175403/s shared_bytes=331.776k
+bench_mmt4d<ScalarBackend, _spe_fp16_, _spe_fp16_, _spe_fp16_, EPILOGUE_TYPE_HP_ADD_BIAS_MINMAXCLIP>/M:208/N:128/K:1152/MB:16/NB:32/KB:8/AInTCM:1/BInTCM:1/real_time  191821901 ns     95712301 ns            4 GOPS=0.319785/s shared_bytes=0
+bench_mmt4d<ScalarBackend, _spe_fp16_, _spe_fp16_, _spe_fp16_, EPILOGUE_TYPE_HP_ADD_BIAS_MINMAXCLIP>/M:1472/N:64/K:256/MB:16/NB:32/KB:8/AInTCM:1/BInTCM:1/real_time   139501332 ns     69967984 ns            5 GOPS=0.345764/s shared_bytes=0
+bench_mmt4d<Ime2Backend, _spe_fp16_, _spe_fp16_, _spe_fp16_, EPILOGUE_TYPE_ADD_BIAS_MINMAXCLIP>/M:8/N:8/K:128/MB:16/NB:32/KB:8/AInTCM:0/BInTCM:0/real_time                 2106 ns         1060 ns       320738 GOPS=7.77967/s shared_bytes=0
+bench_mmt4d<Ime2Backend, _spe_fp16_, _spe_fp16_, _spe_fp16_, EPILOGUE_TYPE_ADD_BIAS_MINMAXCLIP>/M:784/N:512/K:128/MB:16/NB:32/KB:8/AInTCM:1/BInTCM:1/real_time           854067 ns       426374 ns          888 GOPS=120.319/s shared_bytes=331.776k
+bench_mmt4d<Ime2Backend, _spe_fp16_, _spe_fp16_, _spe_fp16_, EPILOGUE_TYPE_ADD_BIAS_MINMAXCLIP>/M:208/N:128/K:1152/MB:16/NB:32/KB:8/AInTCM:1/BInTCM:1/real_time          788515 ns       395347 ns          926 GOPS=77.794/s shared_bytes=0
+bench_mmt4d<Ime2Backend, _spe_fp16_, _spe_fp16_, _spe_fp16_, EPILOGUE_TYPE_ADD_BIAS_MINMAXCLIP>/M:1472/N:64/K:256/MB:16/NB:32/KB:8/AInTCM:1/BInTCM:1/real_time           730917 ns       365764 ns          964 GOPS=65.9917/s shared_bytes=0
+bench_mmt4d<Ime2Backend, _spe_fp16_, _spe_fp16_, _spe_fp16_, EPILOGUE_TYPE_HP_ADD_BIAS_MINMAXCLIP>/M:8/N:8/K:128/MB:16/NB:32/KB:8/AInTCM:0/BInTCM:0/real_time              2110 ns         1051 ns       324868 GOPS=7.76456/s shared_bytes=0
+bench_mmt4d<Ime2Backend, _spe_fp16_, _spe_fp16_, _spe_fp16_, EPILOGUE_TYPE_HP_ADD_BIAS_MINMAXCLIP>/M:784/N:512/K:128/MB:16/NB:32/KB:8/AInTCM:1/BInTCM:1/real_time        925928 ns       463928 ns          798 GOPS=110.981/s shared_bytes=331.776k
+bench_mmt4d<Ime2Backend, _spe_fp16_, _spe_fp16_, _spe_fp16_, EPILOGUE_TYPE_HP_ADD_BIAS_MINMAXCLIP>/M:208/N:128/K:1152/MB:16/NB:32/KB:8/AInTCM:1/BInTCM:1/real_time       782586 ns       393062 ns          924 GOPS=78.3833/s shared_bytes=0
+bench_mmt4d<Ime2Backend, _spe_fp16_, _spe_fp16_, _spe_fp16_, EPILOGUE_TYPE_HP_ADD_BIAS_MINMAXCLIP>/M:1472/N:64/K:256/MB:16/NB:32/KB:8/AInTCM:1/BInTCM:1/real_time        728416 ns       364572 ns         1023 GOPS=66.2184/s shared_bytes=0
+SELF_VERIFY fp16 variant=self_wide4 M=8 N=8 K=128 epilogue=ADD_BIAS_MINMAXCLIP AInTCM=0 BInTCM=0 exact_bits=64/64 bad=0 max_abs=0 status=PASS
+SELF_VERIFY fp16 variant=self_wide4 M=8 N=8 K=128 epilogue=ADD_BIAS_MINMAXCLIP AInTCM=0 BInTCM=0 exact_bits=64/64 bad=0 max_abs=0 status=PASS
+SELF_VERIFY fp16 variant=self_wide4 M=8 N=8 K=128 epilogue=ADD_BIAS_MINMAXCLIP AInTCM=0 BInTCM=0 exact_bits=64/64 bad=0 max_abs=0 status=PASS
+SELF_VERIFY fp16 variant=self_wide4 M=8 N=8 K=128 epilogue=ADD_BIAS_MINMAXCLIP AInTCM=0 BInTCM=0 exact_bits=64/64 bad=0 max_abs=0 status=PASS
+SELF_VERIFY fp16 variant=self_wide4 M=8 N=8 K=128 epilogue=ADD_BIAS_MINMAXCLIP AInTCM=0 BInTCM=0 exact_bits=64/64 bad=0 max_abs=0 status=PASS
+SELF_VERIFY fp16 variant=self_wide4 M=8 N=8 K=128 epilogue=ADD_BIAS_MINMAXCLIP AInTCM=0 BInTCM=0 exact_bits=64/64 bad=0 max_abs=0 status=PASS
+SELF_VERIFY fp16 variant=self_wide4 M=8 N=8 K=128 epilogue=ADD_BIAS_MINMAXCLIP AInTCM=0 BInTCM=0 exact_bits=64/64 bad=0 max_abs=0 status=PASS
+bench_mmt4d_self_wide4_bias/M:8/N:8/K:128/MB:16/NB:32/KB:8/AInTCM:0/BInTCM:0/real_time                                                                                      889 ns          443 ns       797606 GOPS=18.4272/s shared_bytes=0
+SELF_VERIFY fp16 variant=self_wide4 M=784 N=512 K=128 epilogue=ADD_BIAS_MINMAXCLIP AInTCM=1 BInTCM=1 exact_bits=401408/401408 bad=0 max_abs=0 status=PASS
+SELF_VERIFY fp16 variant=self_wide4 M=784 N=512 K=128 epilogue=ADD_BIAS_MINMAXCLIP AInTCM=1 BInTCM=1 exact_bits=401408/401408 bad=0 max_abs=0 status=PASS
+SELF_VERIFY fp16 variant=self_wide4 M=784 N=512 K=128 epilogue=ADD_BIAS_MINMAXCLIP AInTCM=1 BInTCM=1 exact_bits=401408/401408 bad=0 max_abs=0 status=PASS
+SELF_VERIFY fp16 variant=self_wide4 M=784 N=512 K=128 epilogue=ADD_BIAS_MINMAXCLIP AInTCM=1 BInTCM=1 exact_bits=401408/401408 bad=0 max_abs=0 status=PASS
+bench_mmt4d_self_wide4_bias/M:784/N:512/K:128/MB:16/NB:32/KB:8/AInTCM:1/BInTCM:1/real_time                                                                              1132387 ns       561755 ns          624 GOPS=90.7467/s shared_bytes=331.776k
+SELF_VERIFY fp16 variant=self_wide4 M=208 N=128 K=1152 epilogue=ADD_BIAS_MINMAXCLIP AInTCM=1 BInTCM=1 exact_bits=26624/26624 bad=0 max_abs=0 status=PASS
+SELF_VERIFY fp16 variant=self_wide4 M=208 N=128 K=1152 epilogue=ADD_BIAS_MINMAXCLIP AInTCM=1 BInTCM=1 exact_bits=26624/26624 bad=0 max_abs=0 status=PASS
+SELF_VERIFY fp16 variant=self_wide4 M=208 N=128 K=1152 epilogue=ADD_BIAS_MINMAXCLIP AInTCM=1 BInTCM=1 exact_bits=26624/26624 bad=0 max_abs=0 status=PASS
+SELF_VERIFY fp16 variant=self_wide4 M=208 N=128 K=1152 epilogue=ADD_BIAS_MINMAXCLIP AInTCM=1 BInTCM=1 exact_bits=26624/26624 bad=0 max_abs=0 status=PASS
+SELF_VERIFY fp16 variant=self_wide4 M=208 N=128 K=1152 epilogue=ADD_BIAS_MINMAXCLIP AInTCM=1 BInTCM=1 exact_bits=26624/26624 bad=0 max_abs=0 status=PASS
+bench_mmt4d_self_wide4_bias/M:208/N:128/K:1152/MB:16/NB:32/KB:8/AInTCM:1/BInTCM:1/real_time                                                                              349718 ns       173718 ns         1954 GOPS=175.403/s shared_bytes=0
+SELF_VERIFY fp16 variant=self_wide4 M=1472 N=64 K=256 epilogue=ADD_BIAS_MINMAXCLIP AInTCM=1 BInTCM=1 exact_bits=94208/94208 bad=0 max_abs=0 status=PASS
+SELF_VERIFY fp16 variant=self_wide4 M=1472 N=64 K=256 epilogue=ADD_BIAS_MINMAXCLIP AInTCM=1 BInTCM=1 exact_bits=94208/94208 bad=0 max_abs=0 status=PASS
+SELF_VERIFY fp16 variant=self_wide4 M=1472 N=64 K=256 epilogue=ADD_BIAS_MINMAXCLIP AInTCM=1 BInTCM=1 exact_bits=94208/94208 bad=0 max_abs=0 status=PASS
+SELF_VERIFY fp16 variant=self_wide4 M=1472 N=64 K=256 epilogue=ADD_BIAS_MINMAXCLIP AInTCM=1 BInTCM=1 exact_bits=94208/94208 bad=0 max_abs=0 status=PASS
+SELF_VERIFY fp16 variant=self_wide4 M=1472 N=64 K=256 epilogue=ADD_BIAS_MINMAXCLIP AInTCM=1 BInTCM=1 exact_bits=94208/94208 bad=0 max_abs=0 status=PASS
+bench_mmt4d_self_wide4_bias/M:1472/N:64/K:256/MB:16/NB:32/KB:8/AInTCM:1/BInTCM:1/real_time                                                                               459281 ns       229348 ns         1518 GOPS=105.022/s shared_bytes=0
+SELF_VERIFY fp16 variant=self_wide4 M=8 N=8 K=128 epilogue=HP_ADD_BIAS_MINMAXCLIP AInTCM=0 BInTCM=0 exact_bits=64/64 bad=0 max_abs=0 status=PASS
+SELF_VERIFY fp16 variant=self_wide4 M=8 N=8 K=128 epilogue=HP_ADD_BIAS_MINMAXCLIP AInTCM=0 BInTCM=0 exact_bits=64/64 bad=0 max_abs=0 status=PASS
+SELF_VERIFY fp16 variant=self_wide4 M=8 N=8 K=128 epilogue=HP_ADD_BIAS_MINMAXCLIP AInTCM=0 BInTCM=0 exact_bits=64/64 bad=0 max_abs=0 status=PASS
+SELF_VERIFY fp16 variant=self_wide4 M=8 N=8 K=128 epilogue=HP_ADD_BIAS_MINMAXCLIP AInTCM=0 BInTCM=0 exact_bits=64/64 bad=0 max_abs=0 status=PASS
+SELF_VERIFY fp16 variant=self_wide4 M=8 N=8 K=128 epilogue=HP_ADD_BIAS_MINMAXCLIP AInTCM=0 BInTCM=0 exact_bits=64/64 bad=0 max_abs=0 status=PASS
+SELF_VERIFY fp16 variant=self_wide4 M=8 N=8 K=128 epilogue=HP_ADD_BIAS_MINMAXCLIP AInTCM=0 BInTCM=0 exact_bits=64/64 bad=0 max_abs=0 status=PASS
+SELF_VERIFY fp16 variant=self_wide4 M=8 N=8 K=128 epilogue=HP_ADD_BIAS_MINMAXCLIP AInTCM=0 BInTCM=0 exact_bits=64/64 bad=0 max_abs=0 status=PASS
+bench_mmt4d_self_wide4_hp_bias/M:8/N:8/K:128/MB:16/NB:32/KB:8/AInTCM:0/BInTCM:0/real_time                                                                                   873 ns          437 ns       835579 GOPS=18.7659/s shared_bytes=0
+SELF_VERIFY fp16 variant=self_wide4 M=784 N=512 K=128 epilogue=HP_ADD_BIAS_MINMAXCLIP AInTCM=1 BInTCM=1 exact_bits=401408/401408 bad=0 max_abs=0 status=PASS
+SELF_VERIFY fp16 variant=self_wide4 M=784 N=512 K=128 epilogue=HP_ADD_BIAS_MINMAXCLIP AInTCM=1 BInTCM=1 exact_bits=401408/401408 bad=0 max_abs=0 status=PASS
+SELF_VERIFY fp16 variant=self_wide4 M=784 N=512 K=128 epilogue=HP_ADD_BIAS_MINMAXCLIP AInTCM=1 BInTCM=1 exact_bits=401408/401408 bad=0 max_abs=0 status=PASS
+SELF_VERIFY fp16 variant=self_wide4 M=784 N=512 K=128 epilogue=HP_ADD_BIAS_MINMAXCLIP AInTCM=1 BInTCM=1 exact_bits=401408/401408 bad=0 max_abs=0 status=PASS
+bench_mmt4d_self_wide4_hp_bias/M:784/N:512/K:128/MB:16/NB:32/KB:8/AInTCM:1/BInTCM:1/real_time                                                                           1124976 ns       560939 ns          625 GOPS=91.3446/s shared_bytes=331.776k
+SELF_VERIFY fp16 variant=self_wide4 M=208 N=128 K=1152 epilogue=HP_ADD_BIAS_MINMAXCLIP AInTCM=1 BInTCM=1 exact_bits=26624/26624 bad=0 max_abs=0 status=PASS
+SELF_VERIFY fp16 variant=self_wide4 M=208 N=128 K=1152 epilogue=HP_ADD_BIAS_MINMAXCLIP AInTCM=1 BInTCM=1 exact_bits=26624/26624 bad=0 max_abs=0 status=PASS
+SELF_VERIFY fp16 variant=self_wide4 M=208 N=128 K=1152 epilogue=HP_ADD_BIAS_MINMAXCLIP AInTCM=1 BInTCM=1 exact_bits=26624/26624 bad=0 max_abs=0 status=PASS
+SELF_VERIFY fp16 variant=self_wide4 M=208 N=128 K=1152 epilogue=HP_ADD_BIAS_MINMAXCLIP AInTCM=1 BInTCM=1 exact_bits=26624/26624 bad=0 max_abs=0 status=PASS
+SELF_VERIFY fp16 variant=self_wide4 M=208 N=128 K=1152 epilogue=HP_ADD_BIAS_MINMAXCLIP AInTCM=1 BInTCM=1 exact_bits=26624/26624 bad=0 max_abs=0 status=PASS
+bench_mmt4d_self_wide4_hp_bias/M:208/N:128/K:1152/MB:16/NB:32/KB:8/AInTCM:1/BInTCM:1/real_time                                                                           357121 ns       178691 ns         1951 GOPS=171.767/s shared_bytes=0
+SELF_VERIFY fp16 variant=self_wide4 M=1472 N=64 K=256 epilogue=HP_ADD_BIAS_MINMAXCLIP AInTCM=1 BInTCM=1 exact_bits=94208/94208 bad=0 max_abs=0 status=PASS
+SELF_VERIFY fp16 variant=self_wide4 M=1472 N=64 K=256 epilogue=HP_ADD_BIAS_MINMAXCLIP AInTCM=1 BInTCM=1 exact_bits=94208/94208 bad=0 max_abs=0 status=PASS
+SELF_VERIFY fp16 variant=self_wide4 M=1472 N=64 K=256 epilogue=HP_ADD_BIAS_MINMAXCLIP AInTCM=1 BInTCM=1 exact_bits=94208/94208 bad=0 max_abs=0 status=PASS
+SELF_VERIFY fp16 variant=self_wide4 M=1472 N=64 K=256 epilogue=HP_ADD_BIAS_MINMAXCLIP AInTCM=1 BInTCM=1 exact_bits=94208/94208 bad=0 max_abs=0 status=PASS
+SELF_VERIFY fp16 variant=self_wide4 M=1472 N=64 K=256 epilogue=HP_ADD_BIAS_MINMAXCLIP AInTCM=1 BInTCM=1 exact_bits=94208/94208 bad=0 max_abs=0 status=PASS
+bench_mmt4d_self_wide4_hp_bias/M:1472/N:64/K:256/MB:16/NB:32/KB:8/AInTCM:1/BInTCM:1/real_time                                                                            461017 ns       229909 ns         1492 GOPS=104.626/s shared_bytes=0
+SELF_VERIFY fp16 variant=self_v1 M=8 N=8 K=128 epilogue=ADD_BIAS_MINMAXCLIP AInTCM=0 BInTCM=0 exact_bits=64/64 bad=0 max_abs=0 status=PASS
+SELF_VERIFY fp16 variant=self_v1 M=8 N=8 K=128 epilogue=ADD_BIAS_MINMAXCLIP AInTCM=0 BInTCM=0 exact_bits=64/64 bad=0 max_abs=0 status=PASS
+SELF_VERIFY fp16 variant=self_v1 M=8 N=8 K=128 epilogue=ADD_BIAS_MINMAXCLIP AInTCM=0 BInTCM=0 exact_bits=64/64 bad=0 max_abs=0 status=PASS
+SELF_VERIFY fp16 variant=self_v1 M=8 N=8 K=128 epilogue=ADD_BIAS_MINMAXCLIP AInTCM=0 BInTCM=0 exact_bits=64/64 bad=0 max_abs=0 status=PASS
+SELF_VERIFY fp16 variant=self_v1 M=8 N=8 K=128 epilogue=ADD_BIAS_MINMAXCLIP AInTCM=0 BInTCM=0 exact_bits=64/64 bad=0 max_abs=0 status=PASS
+SELF_VERIFY fp16 variant=self_v1 M=8 N=8 K=128 epilogue=ADD_BIAS_MINMAXCLIP AInTCM=0 BInTCM=0 exact_bits=64/64 bad=0 max_abs=0 status=PASS
+SELF_VERIFY fp16 variant=self_v1 M=8 N=8 K=128 epilogue=ADD_BIAS_MINMAXCLIP AInTCM=0 BInTCM=0 exact_bits=64/64 bad=0 max_abs=0 status=PASS
+bench_mmt4d_self_v1_bias/M:8/N:8/K:128/MB:16/NB:32/KB:8/AInTCM:0/BInTCM:0/real_time                                                                                         776 ns          390 ns       942093 GOPS=21.1014/s shared_bytes=0
+SELF_VERIFY fp16 variant=self_v1 M=784 N=512 K=128 epilogue=ADD_BIAS_MINMAXCLIP AInTCM=1 BInTCM=1 exact_bits=401408/401408 bad=0 max_abs=0 status=PASS
+SELF_VERIFY fp16 variant=self_v1 M=784 N=512 K=128 epilogue=ADD_BIAS_MINMAXCLIP AInTCM=1 BInTCM=1 exact_bits=401408/401408 bad=0 max_abs=0 status=PASS
+SELF_VERIFY fp16 variant=self_v1 M=784 N=512 K=128 epilogue=ADD_BIAS_MINMAXCLIP AInTCM=1 BInTCM=1 exact_bits=401408/401408 bad=0 max_abs=0 status=PASS
+SELF_VERIFY fp16 variant=self_v1 M=784 N=512 K=128 epilogue=ADD_BIAS_MINMAXCLIP AInTCM=1 BInTCM=1 exact_bits=401408/401408 bad=0 max_abs=0 status=PASS
+bench_mmt4d_self_v1_bias/M:784/N:512/K:128/MB:16/NB:32/KB:8/AInTCM:1/BInTCM:1/real_time                                                                                 1122833 ns       563862 ns          623 GOPS=91.5189/s shared_bytes=331.776k
+SELF_VERIFY fp16 variant=self_v1 M=208 N=128 K=1152 epilogue=ADD_BIAS_MINMAXCLIP AInTCM=1 BInTCM=1 exact_bits=26624/26624 bad=0 max_abs=0 status=PASS
+SELF_VERIFY fp16 variant=self_v1 M=208 N=128 K=1152 epilogue=ADD_BIAS_MINMAXCLIP AInTCM=1 BInTCM=1 exact_bits=26624/26624 bad=0 max_abs=0 status=PASS
+SELF_VERIFY fp16 variant=self_v1 M=208 N=128 K=1152 epilogue=ADD_BIAS_MINMAXCLIP AInTCM=1 BInTCM=1 exact_bits=26624/26624 bad=0 max_abs=0 status=PASS
+SELF_VERIFY fp16 variant=self_v1 M=208 N=128 K=1152 epilogue=ADD_BIAS_MINMAXCLIP AInTCM=1 BInTCM=1 exact_bits=26624/26624 bad=0 max_abs=0 status=PASS
+SELF_VERIFY fp16 variant=self_v1 M=208 N=128 K=1152 epilogue=ADD_BIAS_MINMAXCLIP AInTCM=1 BInTCM=1 exact_bits=26624/26624 bad=0 max_abs=0 status=PASS
+bench_mmt4d_self_v1_bias/M:208/N:128/K:1152/MB:16/NB:32/KB:8/AInTCM:1/BInTCM:1/real_time                                                                                 287761 ns       144302 ns         2428 GOPS=213.169/s shared_bytes=0
+SELF_VERIFY fp16 variant=self_v1 M=1472 N=64 K=256 epilogue=ADD_BIAS_MINMAXCLIP AInTCM=1 BInTCM=1 exact_bits=94208/94208 bad=0 max_abs=0 status=PASS
+SELF_VERIFY fp16 variant=self_v1 M=1472 N=64 K=256 epilogue=ADD_BIAS_MINMAXCLIP AInTCM=1 BInTCM=1 exact_bits=94208/94208 bad=0 max_abs=0 status=PASS
+SELF_VERIFY fp16 variant=self_v1 M=1472 N=64 K=256 epilogue=ADD_BIAS_MINMAXCLIP AInTCM=1 BInTCM=1 exact_bits=94208/94208 bad=0 max_abs=0 status=PASS
+SELF_VERIFY fp16 variant=self_v1 M=1472 N=64 K=256 epilogue=ADD_BIAS_MINMAXCLIP AInTCM=1 BInTCM=1 exact_bits=94208/94208 bad=0 max_abs=0 status=PASS
+SELF_VERIFY fp16 variant=self_v1 M=1472 N=64 K=256 epilogue=ADD_BIAS_MINMAXCLIP AInTCM=1 BInTCM=1 exact_bits=94208/94208 bad=0 max_abs=0 status=PASS
+bench_mmt4d_self_v1_bias/M:1472/N:64/K:256/MB:16/NB:32/KB:8/AInTCM:1/BInTCM:1/real_time                                                                                  421763 ns       210897 ns         1631 GOPS=114.364/s shared_bytes=0
+SELF_VERIFY fp16 variant=self_v1 M=8 N=8 K=128 epilogue=HP_ADD_BIAS_MINMAXCLIP AInTCM=0 BInTCM=0 exact_bits=64/64 bad=0 max_abs=0 status=PASS
+SELF_VERIFY fp16 variant=self_v1 M=8 N=8 K=128 epilogue=HP_ADD_BIAS_MINMAXCLIP AInTCM=0 BInTCM=0 exact_bits=64/64 bad=0 max_abs=0 status=PASS
+SELF_VERIFY fp16 variant=self_v1 M=8 N=8 K=128 epilogue=HP_ADD_BIAS_MINMAXCLIP AInTCM=0 BInTCM=0 exact_bits=64/64 bad=0 max_abs=0 status=PASS
+SELF_VERIFY fp16 variant=self_v1 M=8 N=8 K=128 epilogue=HP_ADD_BIAS_MINMAXCLIP AInTCM=0 BInTCM=0 exact_bits=64/64 bad=0 max_abs=0 status=PASS
+SELF_VERIFY fp16 variant=self_v1 M=8 N=8 K=128 epilogue=HP_ADD_BIAS_MINMAXCLIP AInTCM=0 BInTCM=0 exact_bits=64/64 bad=0 max_abs=0 status=PASS
+SELF_VERIFY fp16 variant=self_v1 M=8 N=8 K=128 epilogue=HP_ADD_BIAS_MINMAXCLIP AInTCM=0 BInTCM=0 exact_bits=64/64 bad=0 max_abs=0 status=PASS
+SELF_VERIFY fp16 variant=self_v1 M=8 N=8 K=128 epilogue=HP_ADD_BIAS_MINMAXCLIP AInTCM=0 BInTCM=0 exact_bits=64/64 bad=0 max_abs=0 status=PASS
+bench_mmt4d_self_v1_hp_bias/M:8/N:8/K:128/MB:16/NB:32/KB:8/AInTCM:0/BInTCM:0/real_time                                                                                      766 ns          382 ns       887097 GOPS=21.396/s shared_bytes=0
+SELF_VERIFY fp16 variant=self_v1 M=784 N=512 K=128 epilogue=HP_ADD_BIAS_MINMAXCLIP AInTCM=1 BInTCM=1 exact_bits=401408/401408 bad=0 max_abs=0 status=PASS
+SELF_VERIFY fp16 variant=self_v1 M=784 N=512 K=128 epilogue=HP_ADD_BIAS_MINMAXCLIP AInTCM=1 BInTCM=1 exact_bits=401408/401408 bad=0 max_abs=0 status=PASS
+SELF_VERIFY fp16 variant=self_v1 M=784 N=512 K=128 epilogue=HP_ADD_BIAS_MINMAXCLIP AInTCM=1 BInTCM=1 exact_bits=401408/401408 bad=0 max_abs=0 status=PASS
+SELF_VERIFY fp16 variant=self_v1 M=784 N=512 K=128 epilogue=HP_ADD_BIAS_MINMAXCLIP AInTCM=1 BInTCM=1 exact_bits=401408/401408 bad=0 max_abs=0 status=PASS
+bench_mmt4d_self_v1_hp_bias/M:784/N:512/K:128/MB:16/NB:32/KB:8/AInTCM:1/BInTCM:1/real_time                                                                              1122433 ns       563964 ns          623 GOPS=91.5515/s shared_bytes=331.776k
+SELF_VERIFY fp16 variant=self_v1 M=208 N=128 K=1152 epilogue=HP_ADD_BIAS_MINMAXCLIP AInTCM=1 BInTCM=1 exact_bits=26624/26624 bad=0 max_abs=0 status=PASS
+SELF_VERIFY fp16 variant=self_v1 M=208 N=128 K=1152 epilogue=HP_ADD_BIAS_MINMAXCLIP AInTCM=1 BInTCM=1 exact_bits=26624/26624 bad=0 max_abs=0 status=PASS
+SELF_VERIFY fp16 variant=self_v1 M=208 N=128 K=1152 epilogue=HP_ADD_BIAS_MINMAXCLIP AInTCM=1 BInTCM=1 exact_bits=26624/26624 bad=0 max_abs=0 status=PASS
+SELF_VERIFY fp16 variant=self_v1 M=208 N=128 K=1152 epilogue=HP_ADD_BIAS_MINMAXCLIP AInTCM=1 BInTCM=1 exact_bits=26624/26624 bad=0 max_abs=0 status=PASS
+SELF_VERIFY fp16 variant=self_v1 M=208 N=128 K=1152 epilogue=HP_ADD_BIAS_MINMAXCLIP AInTCM=1 BInTCM=1 exact_bits=26624/26624 bad=0 max_abs=0 status=PASS
+bench_mmt4d_self_v1_hp_bias/M:208/N:128/K:1152/MB:16/NB:32/KB:8/AInTCM:1/BInTCM:1/real_time                                                                              289212 ns       144767 ns         2438 GOPS=212.099/s shared_bytes=0
+SELF_VERIFY fp16 variant=self_v1 M=1472 N=64 K=256 epilogue=HP_ADD_BIAS_MINMAXCLIP AInTCM=1 BInTCM=1 exact_bits=94208/94208 bad=0 max_abs=0 status=PASS
+SELF_VERIFY fp16 variant=self_v1 M=1472 N=64 K=256 epilogue=HP_ADD_BIAS_MINMAXCLIP AInTCM=1 BInTCM=1 exact_bits=94208/94208 bad=0 max_abs=0 status=PASS
+SELF_VERIFY fp16 variant=self_v1 M=1472 N=64 K=256 epilogue=HP_ADD_BIAS_MINMAXCLIP AInTCM=1 BInTCM=1 exact_bits=94208/94208 bad=0 max_abs=0 status=PASS
+SELF_VERIFY fp16 variant=self_v1 M=1472 N=64 K=256 epilogue=HP_ADD_BIAS_MINMAXCLIP AInTCM=1 BInTCM=1 exact_bits=94208/94208 bad=0 max_abs=0 status=PASS
+SELF_VERIFY fp16 variant=self_v1 M=1472 N=64 K=256 epilogue=HP_ADD_BIAS_MINMAXCLIP AInTCM=1 BInTCM=1 exact_bits=94208/94208 bad=0 max_abs=0 status=PASS
+bench_mmt4d_self_v1_hp_bias/M:1472/N:64/K:256/MB:16/NB:32/KB:8/AInTCM:1/BInTCM:1/real_time                                                                               432749 ns       215839 ns         1585 GOPS=111.461/s shared_bytes=0
+SELF_VERIFY fp16 variant=self_s8c4 M=8 N=8 K=128 epilogue=ADD_BIAS_MINMAXCLIP AInTCM=0 BInTCM=0 exact_bits=64/64 bad=0 max_abs=0 status=PASS
+SELF_VERIFY fp16 variant=self_s8c4 M=8 N=8 K=128 epilogue=ADD_BIAS_MINMAXCLIP AInTCM=0 BInTCM=0 exact_bits=64/64 bad=0 max_abs=0 status=PASS
+SELF_VERIFY fp16 variant=self_s8c4 M=8 N=8 K=128 epilogue=ADD_BIAS_MINMAXCLIP AInTCM=0 BInTCM=0 exact_bits=64/64 bad=0 max_abs=0 status=PASS
+SELF_VERIFY fp16 variant=self_s8c4 M=8 N=8 K=128 epilogue=ADD_BIAS_MINMAXCLIP AInTCM=0 BInTCM=0 exact_bits=64/64 bad=0 max_abs=0 status=PASS
+SELF_VERIFY fp16 variant=self_s8c4 M=8 N=8 K=128 epilogue=ADD_BIAS_MINMAXCLIP AInTCM=0 BInTCM=0 exact_bits=64/64 bad=0 max_abs=0 status=PASS
+SELF_VERIFY fp16 variant=self_s8c4 M=8 N=8 K=128 epilogue=ADD_BIAS_MINMAXCLIP AInTCM=0 BInTCM=0 exact_bits=64/64 bad=0 max_abs=0 status=PASS
+SELF_VERIFY fp16 variant=self_s8c4 M=8 N=8 K=128 epilogue=ADD_BIAS_MINMAXCLIP AInTCM=0 BInTCM=0 exact_bits=64/64 bad=0 max_abs=0 status=PASS
+SELF_VERIFY fp16 variant=self_s8c4 M=8 N=8 K=128 epilogue=ADD_BIAS_MINMAXCLIP AInTCM=0 BInTCM=0 exact_bits=64/64 bad=0 max_abs=0 status=PASS
+bench_mmt4d_self_s8c4_bias/M:8/N:8/K:128/MB:16/NB:32/KB:8/AInTCM:0/BInTCM:0/real_time                                                                                       402 ns          202 ns      1783045 GOPS=40.7981/s shared_bytes=0
+SELF_VERIFY fp16 variant=self_s8c4 M=8 N=8 K=128 epilogue=HP_ADD_BIAS_MINMAXCLIP AInTCM=0 BInTCM=0 exact_bits=64/64 bad=0 max_abs=0 status=PASS
+SELF_VERIFY fp16 variant=self_s8c4 M=8 N=8 K=128 epilogue=HP_ADD_BIAS_MINMAXCLIP AInTCM=0 BInTCM=0 exact_bits=64/64 bad=0 max_abs=0 status=PASS
+SELF_VERIFY fp16 variant=self_s8c4 M=8 N=8 K=128 epilogue=HP_ADD_BIAS_MINMAXCLIP AInTCM=0 BInTCM=0 exact_bits=64/64 bad=0 max_abs=0 status=PASS
+SELF_VERIFY fp16 variant=self_s8c4 M=8 N=8 K=128 epilogue=HP_ADD_BIAS_MINMAXCLIP AInTCM=0 BInTCM=0 exact_bits=64/64 bad=0 max_abs=0 status=PASS
+SELF_VERIFY fp16 variant=self_s8c4 M=8 N=8 K=128 epilogue=HP_ADD_BIAS_MINMAXCLIP AInTCM=0 BInTCM=0 exact_bits=64/64 bad=0 max_abs=0 status=PASS
+SELF_VERIFY fp16 variant=self_s8c4 M=8 N=8 K=128 epilogue=HP_ADD_BIAS_MINMAXCLIP AInTCM=0 BInTCM=0 exact_bits=64/64 bad=0 max_abs=0 status=PASS
+SELF_VERIFY fp16 variant=self_s8c4 M=8 N=8 K=128 epilogue=HP_ADD_BIAS_MINMAXCLIP AInTCM=0 BInTCM=0 exact_bits=64/64 bad=0 max_abs=0 status=PASS
+SELF_VERIFY fp16 variant=self_s8c4 M=8 N=8 K=128 epilogue=HP_ADD_BIAS_MINMAXCLIP AInTCM=0 BInTCM=0 exact_bits=64/64 bad=0 max_abs=0 status=PASS
+bench_mmt4d_self_s8c4_hp_bias/M:8/N:8/K:128/MB:16/NB:32/KB:8/AInTCM:0/BInTCM:0/real_time                                                                                    392 ns          197 ns      1780652 GOPS=41.7936/s shared_bytes=0
+bench_mmt4d_transb_f32_m8n16k128<ScalarBackend>/M:8/N:16/K:128/real_time                                                                                                 122286 ns       122185 ns         5723 GOPS=0.267962/s
+bench_mmt4d_transb_f32_m8n16k128<ScalarBackend>/M:8/N:16/K:256/real_time                                                                                                 243069 ns       242835 ns         2879 GOPS=0.269619/s
+bench_mmt4d_transb_f32_m8n16k128<ScalarBackend>/M:8/N:16/K:384/real_time                                                                                                 452077 ns       451757 ns         1548 GOPS=0.21745/s
+bench_mmt4d_transb_f32_m8n16k128<ScalarBackend>/M:8/N:16/K:512/real_time                                                                                                 584543 ns       584026 ns         1196 GOPS=0.22423/s
+bench_mmt4d_transb_f32_m8n16k128<ScalarBackend>/M:8/N:128/K:128/real_time                                                                                                982628 ns       982000 ns          712 GOPS=0.266778/s
+bench_mmt4d_transb_f32_m8n16k128<ScalarBackend>/M:8/N:256/K:128/real_time                                                                                               1964765 ns      1963211 ns          356 GOPS=0.266845/s
+bench_mmt4d_transb_f32_m8n16k128<ScalarBackend>/M:8/N:384/K:128/real_time                                                                                               2947318 ns      2945424 ns          238 GOPS=0.26683/s
+bench_mmt4d_transb_f32_m8n16k128<ScalarBackend>/M:8/N:512/K:128/real_time                                                                                               3930626 ns      3926913 ns          178 GOPS=0.266771/s
+bench_mmt4d_transb_f32_m8n16k128<ScalarBackend>/M:8/N:640/K:128/real_time                                                                                               4912425 ns      4908845 ns          143 GOPS=0.266817/s
+bench_mmt4d_transb_f32_m8n16k128<ScalarBackend>/M:8/N:768/K:128/real_time                                                                                               5895724 ns      5890032 ns          119 GOPS=0.26678/s
+bench_mmt4d_transb_f32_m8n16k128<ScalarBackend>/M:8/N:896/K:128/real_time                                                                                               6875972 ns      6870414 ns          102 GOPS=0.266873/s
+bench_mmt4d_transb_f32_m8n16k128<ScalarBackend>/M:8/N:1024/K:128/real_time                                                                                              7862295 ns      7856053 ns           89 GOPS=0.266735/s
+bench_mmt4d_transb_f32_m8n16k128<ScalarBackend>/M:8/N:64/K:256/real_time                                                                                                 979526 ns       978671 ns          715 GOPS=0.267623/s
+bench_mmt4d_transb_f32_m8n16k128<ScalarBackend>/M:8/N:128/K:256/real_time                                                                                               1956081 ns      1954762 ns          358 GOPS=0.26803/s
+bench_mmt4d_transb_f32_m8n16k128<ScalarBackend>/M:8/N:256/K:256/real_time                                                                                               3913065 ns      3909973 ns          179 GOPS=0.267968/s
+bench_mmt4d_transb_f32_m8n16k128<ScalarBackend>/M:8/N:384/K:256/real_time                                                                                               5869268 ns      5865284 ns          119 GOPS=0.267983/s
+bench_mmt4d_transb_f32_m8n16k128<ScalarBackend>/M:8/N:512/K:256/real_time                                                                                               7819494 ns      7810687 ns           90 GOPS=0.268195/s
+bench_mmt4d_transb_f32_m8n16k128<ScalarBackend>/M:1024/N:1024/K:128/real_time                                                                                        1006636163 ns   1005566496 ns            1 GOPS=0.266666/s
+bench_mmt4d_transb_f32_m8n16k128<ScalarBackend>/M:1024/N:1024/K:256/real_time                                                                                        2007521185 ns   2005276949 ns            1 GOPS=0.26743/s
+bench_mmt4d_transb_f32_m8n16k128<ScalarBackend>/M:1024/N:1024/K:512/real_time                                                                                        5030285955 ns   5024123952 ns            1 GOPS=0.213455/s
+bench_mmt4d_transb_f32_m8n16k128<ScalarBackend>/M:1024/N:1024/K:1024/real_time                                                                                       9763351379 ns   9747984498 ns            1 GOPS=-0.219954/s
+bench_mmt4d_transb_f32_m8n16k128<ScalarBackend>/M:512/N:2048/K:128/real_time                                                                                         1007136389 ns   1006068076 ns            1 GOPS=0.266533/s
+bench_mmt4d_transb_f32_m8n16k128<ScalarBackend>/M:512/N:2048/K:256/real_time                                                                                         2008176821 ns   2005833117 ns            1 GOPS=0.267342/s
+bench_mmt4d_transb_f32_m8n16k128<ScalarBackend>/M:512/N:2048/K:512/real_time                                                                                         5030425699 ns   5024184182 ns            1 GOPS=0.213449/s
+bench_mmt4d_transb_f32_m8n16k128<ScalarBackend>/M:512/N:2048/K:1024/real_time                                                                                        8556200669 ns   8545359469 ns            1 GOPS=-0.250986/s
+bench_mmt4d_transb_f32_m8n16k128<ScalarBackend>/M:256/N:2048/K:2048/real_time                                                                                        8246238206 ns   8235219675 ns            1 GOPS=-0.26042/s
+bench_mmt4d_transb_f32_m8n16k128<RvvBackend>/M:8/N:16/K:128/real_time                                                                                                    122253 ns       122182 ns         5718 GOPS=0.268035/s
+bench_mmt4d_transb_f32_m8n16k128<RvvBackend>/M:8/N:16/K:256/real_time                                                                                                    243030 ns       242835 ns         2879 GOPS=0.269662/s
+bench_mmt4d_transb_f32_m8n16k128<RvvBackend>/M:8/N:16/K:384/real_time                                                                                                    452205 ns       451765 ns         1549 GOPS=0.217388/s
+bench_mmt4d_transb_f32_m8n16k128<RvvBackend>/M:8/N:16/K:512/real_time                                                                                                    590225 ns       589551 ns         1190 GOPS=0.222071/s
+bench_mmt4d_transb_f32_m8n16k128<RvvBackend>/M:8/N:128/K:128/real_time                                                                                                   983033 ns       982239 ns          712 GOPS=0.266669/s
+bench_mmt4d_transb_f32_m8n16k128<RvvBackend>/M:8/N:256/K:128/real_time                                                                                                  1966006 ns      1963819 ns          356 GOPS=0.266677/s
+bench_mmt4d_transb_f32_m8n16k128<RvvBackend>/M:8/N:384/K:128/real_time                                                                                                  2948459 ns      2946057 ns          238 GOPS=0.266726/s
+bench_mmt4d_transb_f32_m8n16k128<RvvBackend>/M:8/N:512/K:128/real_time                                                                                                  3931607 ns      3927778 ns          178 GOPS=0.266704/s
+bench_mmt4d_transb_f32_m8n16k128<RvvBackend>/M:8/N:640/K:128/real_time                                                                                                  4911324 ns      4908254 ns          142 GOPS=0.266877/s
+bench_mmt4d_transb_f32_m8n16k128<RvvBackend>/M:8/N:768/K:128/real_time                                                                                                  5895913 ns      5890700 ns          118 GOPS=0.266772/s
+bench_mmt4d_transb_f32_m8n16k128<RvvBackend>/M:8/N:896/K:128/real_time                                                                                                  6875080 ns      6870802 ns          102 GOPS=0.266907/s
+bench_mmt4d_transb_f32_m8n16k128<RvvBackend>/M:8/N:1024/K:128/real_time                                                                                                 7863598 ns      7857032 ns           89 GOPS=0.266691/s
+bench_mmt4d_transb_f32_m8n16k128<RvvBackend>/M:8/N:64/K:256/real_time                                                                                                    979083 ns       978515 ns          715 GOPS=0.267745/s
+bench_mmt4d_transb_f32_m8n16k128<RvvBackend>/M:8/N:128/K:256/real_time                                                                                                  1956125 ns      1954555 ns          358 GOPS=0.268024/s
+bench_mmt4d_transb_f32_m8n16k128<RvvBackend>/M:8/N:256/K:256/real_time                                                                                                  3911586 ns      3909071 ns          179 GOPS=0.268069/s
+bench_mmt4d_transb_f32_m8n16k128<RvvBackend>/M:8/N:384/K:256/real_time                                                                                                  5871439 ns      5865979 ns          119 GOPS=0.267884/s
+bench_mmt4d_transb_f32_m8n16k128<RvvBackend>/M:8/N:512/K:256/real_time                                                                                                  7819892 ns      7812818 ns           90 GOPS=0.268182/s
+bench_mmt4d_transb_f32_m8n16k128<RvvBackend>/M:1024/N:1024/K:128/real_time                                                                                           1006698535 ns   1005574497 ns            1 GOPS=0.266649/s
+bench_mmt4d_transb_f32_m8n16k128<RvvBackend>/M:1024/N:1024/K:256/real_time                                                                                           2007437565 ns   2005360405 ns            1 GOPS=0.267441/s
+bench_mmt4d_transb_f32_m8n16k128<RvvBackend>/M:1024/N:1024/K:512/real_time                                                                                           5037475402 ns   5031373312 ns            1 GOPS=0.213151/s
+bench_mmt4d_transb_f32_m8n16k128<RvvBackend>/M:1024/N:1024/K:1024/real_time                                                                                          9797120800 ns   9782050504 ns            1 GOPS=-0.219195/s
+bench_mmt4d_transb_f32_m8n16k128<RvvBackend>/M:512/N:2048/K:128/real_time                                                                                            1007064559 ns   1005894284 ns            1 GOPS=0.266552/s
+bench_mmt4d_transb_f32_m8n16k128<RvvBackend>/M:512/N:2048/K:256/real_time                                                                                            2007722676 ns   2005422197 ns            1 GOPS=0.267403/s
+bench_mmt4d_transb_f32_m8n16k128<RvvBackend>/M:512/N:2048/K:512/real_time                                                                                            5036685732 ns   5030507556 ns            1 GOPS=0.213184/s
+bench_mmt4d_transb_f32_m8n16k128<RvvBackend>/M:512/N:2048/K:1024/real_time                                                                                           9796368004 ns   9781289877 ns            1 GOPS=-0.219212/s
+bench_mmt4d_transb_f32_m8n16k128<RvvBackend>/M:256/N:2048/K:2048/real_time                                                                                           8927719386 ns   8914395333 ns            1 GOPS=-0.240541/s
+SELF_VERIFY fp32 variant=f32s_small M=8 N=16 K=128 epilogue=ADD_BIAS_MINMAXCLIP exact_bits=23/128 bad=0 max_abs=7.62939453e-06 tol=1e-4 status=PASS
+SELF_VERIFY fp32 variant=f32s_small M=8 N=16 K=128 epilogue=ADD_BIAS_MINMAXCLIP exact_bits=33/128 bad=0 max_abs=7.62939453e-06 tol=1e-4 status=PASS
+SELF_VERIFY fp32 variant=f32s_small M=8 N=16 K=128 epilogue=ADD_BIAS_MINMAXCLIP exact_bits=26/128 bad=0 max_abs=7.62939453e-06 tol=1e-4 status=PASS
+SELF_VERIFY fp32 variant=f32s_small M=8 N=16 K=128 epilogue=ADD_BIAS_MINMAXCLIP exact_bits=23/128 bad=0 max_abs=9.53674316e-06 tol=1e-4 status=PASS
+SELF_VERIFY fp32 variant=f32s_small M=8 N=16 K=128 epilogue=ADD_BIAS_MINMAXCLIP exact_bits=27/128 bad=0 max_abs=9.53674316e-06 tol=1e-4 status=PASS
+SELF_VERIFY fp32 variant=f32s_small M=8 N=16 K=128 epilogue=ADD_BIAS_MINMAXCLIP exact_bits=19/128 bad=0 max_abs=1.14440918e-05 tol=1e-4 status=PASS
+SELF_VERIFY fp32 variant=f32s_small M=8 N=16 K=128 epilogue=ADD_BIAS_MINMAXCLIP exact_bits=19/128 bad=0 max_abs=5.7220459e-06 tol=1e-4 status=PASS
+bench_mmt4d_transb_f32_m8n16k128_self/M:8/N:16/K:128/real_time                                                                                                             2014 ns         2010 ns       347363 GOPS=16.2691/s
+SELF_VERIFY fp32 variant=f32s_small M=8 N=16 K=256 epilogue=ADD_BIAS_MINMAXCLIP exact_bits=21/128 bad=0 max_abs=2.67028809e-05 tol=1e-4 status=PASS
+SELF_VERIFY fp32 variant=f32s_small M=8 N=16 K=256 epilogue=ADD_BIAS_MINMAXCLIP exact_bits=20/128 bad=0 max_abs=2.28881836e-05 tol=1e-4 status=PASS
+SELF_VERIFY fp32 variant=f32s_small M=8 N=16 K=256 epilogue=ADD_BIAS_MINMAXCLIP exact_bits=24/128 bad=0 max_abs=1.90734863e-05 tol=1e-4 status=PASS
+SELF_VERIFY fp32 variant=f32s_small M=8 N=16 K=256 epilogue=ADD_BIAS_MINMAXCLIP exact_bits=16/128 bad=0 max_abs=2.67028809e-05 tol=1e-4 status=PASS
+SELF_VERIFY fp32 variant=f32s_small M=8 N=16 K=256 epilogue=ADD_BIAS_MINMAXCLIP exact_bits=24/128 bad=0 max_abs=1.90734863e-05 tol=1e-4 status=PASS
+SELF_VERIFY fp32 variant=f32s_small M=8 N=16 K=256 epilogue=ADD_BIAS_MINMAXCLIP exact_bits=21/128 bad=0 max_abs=2.28881836e-05 tol=1e-4 status=PASS
+SELF_VERIFY fp32 variant=f32s_small M=8 N=16 K=256 epilogue=ADD_BIAS_MINMAXCLIP exact_bits=31/128 bad=0 max_abs=2.28881836e-05 tol=1e-4 status=PASS
+bench_mmt4d_transb_f32_m8n16k128_self/M:8/N:16/K:256/real_time                                                                                                             3583 ns         3579 ns       193277 GOPS=18.2897/s
+SELF_VERIFY fp32 variant=f32s_small M=8 N=16 K=384 epilogue=ADD_BIAS_MINMAXCLIP exact_bits=16/128 bad=0 max_abs=3.81469727e-05 tol=1e-4 status=PASS
+SELF_VERIFY fp32 variant=f32s_small M=8 N=16 K=384 epilogue=ADD_BIAS_MINMAXCLIP exact_bits=10/128 bad=0 max_abs=4.57763672e-05 tol=1e-4 status=PASS
+SELF_VERIFY fp32 variant=f32s_small M=8 N=16 K=384 epilogue=ADD_BIAS_MINMAXCLIP exact_bits=19/128 bad=0 max_abs=6.10351562e-05 tol=1e-4 status=PASS
+SELF_VERIFY fp32 variant=f32s_small M=8 N=16 K=384 epilogue=ADD_BIAS_MINMAXCLIP exact_bits=14/128 bad=0 max_abs=3.81469727e-05 tol=1e-4 status=PASS
+SELF_VERIFY fp32 variant=f32s_small M=8 N=16 K=384 epilogue=ADD_BIAS_MINMAXCLIP exact_bits=21/128 bad=0 max_abs=3.81469727e-05 tol=1e-4 status=PASS
+SELF_VERIFY fp32 variant=f32s_small M=8 N=16 K=384 epilogue=ADD_BIAS_MINMAXCLIP exact_bits=22/128 bad=0 max_abs=4.57763672e-05 tol=1e-4 status=PASS
+SELF_VERIFY fp32 variant=f32s_small M=8 N=16 K=384 epilogue=ADD_BIAS_MINMAXCLIP exact_bits=17/128 bad=0 max_abs=4.57763672e-05 tol=1e-4 status=PASS
+bench_mmt4d_transb_f32_m8n16k128_self/M:8/N:16/K:384/real_time                                                                                                             4700 ns         4695 ns       149232 GOPS=20.9136/s
+SELF_VERIFY fp32 variant=f32s_small M=8 N=16 K=512 epilogue=ADD_BIAS_MINMAXCLIP exact_bits=14/128 bad=0 max_abs=8.39233398e-05 tol=1e-4 status=PASS
+SELF_VERIFY fp32 variant=f32s_small M=8 N=16 K=512 epilogue=ADD_BIAS_MINMAXCLIP exact_bits=16/128 bad=0 max_abs=4.57763672e-05 tol=1e-4 status=PASS
+SELF_VERIFY fp32 variant=f32s_small M=8 N=16 K=512 epilogue=ADD_BIAS_MINMAXCLIP exact_bits=13/128 bad=0 max_abs=4.57763672e-05 tol=1e-4 status=PASS
+SELF_VERIFY fp32 variant=f32s_small M=8 N=16 K=512 epilogue=ADD_BIAS_MINMAXCLIP exact_bits=14/128 bad=0 max_abs=5.34057617e-05 tol=1e-4 status=PASS
+SELF_VERIFY fp32 variant=f32s_small M=8 N=16 K=512 epilogue=ADD_BIAS_MINMAXCLIP exact_bits=11/128 bad=0 max_abs=4.57763672e-05 tol=1e-4 status=PASS
+SELF_VERIFY fp32 variant=f32s_small M=8 N=16 K=512 epilogue=ADD_BIAS_MINMAXCLIP exact_bits=16/128 bad=0 max_abs=5.34057617e-05 tol=1e-4 status=PASS
+bench_mmt4d_transb_f32_m8n16k128_self/M:8/N:16/K:512/real_time                                                                                                             6135 ns         6129 ns       109396 GOPS=21.3663/s
+SELF_VERIFY fp32 variant=lm2c M=8 N=128 K=128 epilogue=ADD_BIAS_MINMAXCLIP exact_bits=1024/1024 bad=0 max_abs=0 tol=1e-4 status=PASS
+SELF_VERIFY fp32 variant=lm2c M=8 N=128 K=128 epilogue=ADD_BIAS_MINMAXCLIP exact_bits=1024/1024 bad=0 max_abs=0 tol=1e-4 status=PASS
+SELF_VERIFY fp32 variant=lm2c M=8 N=128 K=128 epilogue=ADD_BIAS_MINMAXCLIP exact_bits=1024/1024 bad=0 max_abs=0 tol=1e-4 status=PASS
+SELF_VERIFY fp32 variant=lm2c M=8 N=128 K=128 epilogue=ADD_BIAS_MINMAXCLIP exact_bits=1024/1024 bad=0 max_abs=0 tol=1e-4 status=PASS
+SELF_VERIFY fp32 variant=lm2c M=8 N=128 K=128 epilogue=ADD_BIAS_MINMAXCLIP exact_bits=1024/1024 bad=0 max_abs=0 tol=1e-4 status=PASS
+SELF_VERIFY fp32 variant=lm2c M=8 N=128 K=128 epilogue=ADD_BIAS_MINMAXCLIP exact_bits=1024/1024 bad=0 max_abs=0 tol=1e-4 status=PASS
+bench_mmt4d_transb_f32_m8n16k128_self/M:8/N:128/K:128/real_time                                                                                                            7799 ns         7790 ns        90109 GOPS=33.6133/s
+SELF_VERIFY fp32 variant=lm2c M=8 N=256 K=128 epilogue=ADD_BIAS_MINMAXCLIP exact_bits=2048/2048 bad=0 max_abs=0 tol=1e-4 status=PASS
+SELF_VERIFY fp32 variant=lm2c M=8 N=256 K=128 epilogue=ADD_BIAS_MINMAXCLIP exact_bits=2048/2048 bad=0 max_abs=0 tol=1e-4 status=PASS
+SELF_VERIFY fp32 variant=lm2c M=8 N=256 K=128 epilogue=ADD_BIAS_MINMAXCLIP exact_bits=2048/2048 bad=0 max_abs=0 tol=1e-4 status=PASS
+SELF_VERIFY fp32 variant=lm2c M=8 N=256 K=128 epilogue=ADD_BIAS_MINMAXCLIP exact_bits=2048/2048 bad=0 max_abs=0 tol=1e-4 status=PASS
+SELF_VERIFY fp32 variant=lm2c M=8 N=256 K=128 epilogue=ADD_BIAS_MINMAXCLIP exact_bits=2048/2048 bad=0 max_abs=0 tol=1e-4 status=PASS
+SELF_VERIFY fp32 variant=lm2c M=8 N=256 K=128 epilogue=ADD_BIAS_MINMAXCLIP exact_bits=2048/2048 bad=0 max_abs=0 tol=1e-4 status=PASS
+bench_mmt4d_transb_f32_m8n16k128_self/M:8/N:256/K:128/real_time                                                                                                           15503 ns        15494 ns        45473 GOPS=33.8181/s
+SELF_VERIFY fp32 variant=lm2c M=8 N=384 K=128 epilogue=ADD_BIAS_MINMAXCLIP exact_bits=3072/3072 bad=0 max_abs=0 tol=1e-4 status=PASS
+SELF_VERIFY fp32 variant=lm2c M=8 N=384 K=128 epilogue=ADD_BIAS_MINMAXCLIP exact_bits=3072/3072 bad=0 max_abs=0 tol=1e-4 status=PASS
+SELF_VERIFY fp32 variant=lm2c M=8 N=384 K=128 epilogue=ADD_BIAS_MINMAXCLIP exact_bits=3072/3072 bad=0 max_abs=0 tol=1e-4 status=PASS
+SELF_VERIFY fp32 variant=lm2c M=8 N=384 K=128 epilogue=ADD_BIAS_MINMAXCLIP exact_bits=3072/3072 bad=0 max_abs=0 tol=1e-4 status=PASS
+SELF_VERIFY fp32 variant=lm2c M=8 N=384 K=128 epilogue=ADD_BIAS_MINMAXCLIP exact_bits=3072/3072 bad=0 max_abs=0 tol=1e-4 status=PASS
+SELF_VERIFY fp32 variant=lm2c M=8 N=384 K=128 epilogue=ADD_BIAS_MINMAXCLIP exact_bits=3072/3072 bad=0 max_abs=0 tol=1e-4 status=PASS
+bench_mmt4d_transb_f32_m8n16k128_self/M:8/N:384/K:128/real_time                                                                                                           22452 ns        22425 ns        30974 GOPS=35.0266/s
+SELF_VERIFY fp32 variant=lm2c M=8 N=512 K=128 epilogue=ADD_BIAS_MINMAXCLIP exact_bits=4096/4096 bad=0 max_abs=0 tol=1e-4 status=PASS
+SELF_VERIFY fp32 variant=lm2c M=8 N=512 K=128 epilogue=ADD_BIAS_MINMAXCLIP exact_bits=4096/4096 bad=0 max_abs=0 tol=1e-4 status=PASS
+SELF_VERIFY fp32 variant=lm2c M=8 N=512 K=128 epilogue=ADD_BIAS_MINMAXCLIP exact_bits=4096/4096 bad=0 max_abs=0 tol=1e-4 status=PASS
+SELF_VERIFY fp32 variant=lm2c M=8 N=512 K=128 epilogue=ADD_BIAS_MINMAXCLIP exact_bits=4096/4096 bad=0 max_abs=0 tol=1e-4 status=PASS
+SELF_VERIFY fp32 variant=lm2c M=8 N=512 K=128 epilogue=ADD_BIAS_MINMAXCLIP exact_bits=4096/4096 bad=0 max_abs=0 tol=1e-4 status=PASS
+SELF_VERIFY fp32 variant=lm2c M=8 N=512 K=128 epilogue=ADD_BIAS_MINMAXCLIP exact_bits=4096/4096 bad=0 max_abs=0 tol=1e-4 status=PASS
+bench_mmt4d_transb_f32_m8n16k128_self/M:8/N:512/K:128/real_time                                                                                                           30461 ns        30439 ns        22987 GOPS=34.4232/s
+SELF_VERIFY fp32 variant=lm2c M=8 N=640 K=128 epilogue=ADD_BIAS_MINMAXCLIP exact_bits=5120/5120 bad=0 max_abs=0 tol=1e-4 status=PASS
+SELF_VERIFY fp32 variant=lm2c M=8 N=640 K=128 epilogue=ADD_BIAS_MINMAXCLIP exact_bits=5120/5120 bad=0 max_abs=0 tol=1e-4 status=PASS
+SELF_VERIFY fp32 variant=lm2c M=8 N=640 K=128 epilogue=ADD_BIAS_MINMAXCLIP exact_bits=5120/5120 bad=0 max_abs=0 tol=1e-4 status=PASS
+SELF_VERIFY fp32 variant=lm2c M=8 N=640 K=128 epilogue=ADD_BIAS_MINMAXCLIP exact_bits=5120/5120 bad=0 max_abs=0 tol=1e-4 status=PASS
+SELF_VERIFY fp32 variant=lm2c M=8 N=640 K=128 epilogue=ADD_BIAS_MINMAXCLIP exact_bits=5120/5120 bad=0 max_abs=0 tol=1e-4 status=PASS
+SELF_VERIFY fp32 variant=lm2c M=8 N=640 K=128 epilogue=ADD_BIAS_MINMAXCLIP exact_bits=5120/5120 bad=0 max_abs=0 tol=1e-4 status=PASS
+bench_mmt4d_transb_f32_m8n16k128_self/M:8/N:640/K:128/real_time                                                                                                           38169 ns        38131 ns        18384 GOPS=34.3403/s
+SELF_VERIFY fp32 variant=lm2c M=8 N=768 K=128 epilogue=ADD_BIAS_MINMAXCLIP exact_bits=6144/6144 bad=0 max_abs=0 tol=1e-4 status=PASS
+SELF_VERIFY fp32 variant=lm2c M=8 N=768 K=128 epilogue=ADD_BIAS_MINMAXCLIP exact_bits=6144/6144 bad=0 max_abs=0 tol=1e-4 status=PASS
+SELF_VERIFY fp32 variant=lm2c M=8 N=768 K=128 epilogue=ADD_BIAS_MINMAXCLIP exact_bits=6144/6144 bad=0 max_abs=0 tol=1e-4 status=PASS
+SELF_VERIFY fp32 variant=lm2c M=8 N=768 K=128 epilogue=ADD_BIAS_MINMAXCLIP exact_bits=6144/6144 bad=0 max_abs=0 tol=1e-4 status=PASS
+SELF_VERIFY fp32 variant=lm2c M=8 N=768 K=128 epilogue=ADD_BIAS_MINMAXCLIP exact_bits=6144/6144 bad=0 max_abs=0 tol=1e-4 status=PASS
+SELF_VERIFY fp32 variant=lm2c M=8 N=768 K=128 epilogue=ADD_BIAS_MINMAXCLIP exact_bits=6144/6144 bad=0 max_abs=0 tol=1e-4 status=PASS
+bench_mmt4d_transb_f32_m8n16k128_self/M:8/N:768/K:128/real_time                                                                                                           45685 ns        45651 ns        15316 GOPS=34.4286/s
+SELF_VERIFY fp32 variant=lm2c M=8 N=896 K=128 epilogue=ADD_BIAS_MINMAXCLIP exact_bits=7168/7168 bad=0 max_abs=0 tol=1e-4 status=PASS
+SELF_VERIFY fp32 variant=lm2c M=8 N=896 K=128 epilogue=ADD_BIAS_MINMAXCLIP exact_bits=7168/7168 bad=0 max_abs=0 tol=1e-4 status=PASS
+SELF_VERIFY fp32 variant=lm2c M=8 N=896 K=128 epilogue=ADD_BIAS_MINMAXCLIP exact_bits=7168/7168 bad=0 max_abs=0 tol=1e-4 status=PASS
+SELF_VERIFY fp32 variant=lm2c M=8 N=896 K=128 epilogue=ADD_BIAS_MINMAXCLIP exact_bits=7168/7168 bad=0 max_abs=0 tol=1e-4 status=PASS
+SELF_VERIFY fp32 variant=lm2c M=8 N=896 K=128 epilogue=ADD_BIAS_MINMAXCLIP exact_bits=7168/7168 bad=0 max_abs=0 tol=1e-4 status=PASS
+bench_mmt4d_transb_f32_m8n16k128_self/M:8/N:896/K:128/real_time                                                                                                           52196 ns        52134 ns        13373 GOPS=35.156/s
+SELF_VERIFY fp32 variant=lm2c M=8 N=1024 K=128 epilogue=ADD_BIAS_MINMAXCLIP exact_bits=8192/8192 bad=0 max_abs=0 tol=1e-4 status=PASS
+SELF_VERIFY fp32 variant=lm2c M=8 N=1024 K=128 epilogue=ADD_BIAS_MINMAXCLIP exact_bits=8192/8192 bad=0 max_abs=0 tol=1e-4 status=PASS
+SELF_VERIFY fp32 variant=lm2c M=8 N=1024 K=128 epilogue=ADD_BIAS_MINMAXCLIP exact_bits=8192/8192 bad=0 max_abs=0 tol=1e-4 status=PASS
+SELF_VERIFY fp32 variant=lm2c M=8 N=1024 K=128 epilogue=ADD_BIAS_MINMAXCLIP exact_bits=8192/8192 bad=0 max_abs=0 tol=1e-4 status=PASS
+SELF_VERIFY fp32 variant=lm2c M=8 N=1024 K=128 epilogue=ADD_BIAS_MINMAXCLIP exact_bits=8192/8192 bad=0 max_abs=0 tol=1e-4 status=PASS
+bench_mmt4d_transb_f32_m8n16k128_self/M:8/N:1024/K:128/real_time                                                                                                          59753 ns        59711 ns        11726 GOPS=35.0969/s
+SELF_VERIFY fp32 variant=lm2c M=8 N=64 K=256 epilogue=ADD_BIAS_MINMAXCLIP exact_bits=512/512 bad=0 max_abs=0 tol=1e-4 status=PASS
+SELF_VERIFY fp32 variant=lm2c M=8 N=64 K=256 epilogue=ADD_BIAS_MINMAXCLIP exact_bits=512/512 bad=0 max_abs=0 tol=1e-4 status=PASS
+SELF_VERIFY fp32 variant=lm2c M=8 N=64 K=256 epilogue=ADD_BIAS_MINMAXCLIP exact_bits=512/512 bad=0 max_abs=0 tol=1e-4 status=PASS
+SELF_VERIFY fp32 variant=lm2c M=8 N=64 K=256 epilogue=ADD_BIAS_MINMAXCLIP exact_bits=512/512 bad=0 max_abs=0 tol=1e-4 status=PASS
+SELF_VERIFY fp32 variant=lm2c M=8 N=64 K=256 epilogue=ADD_BIAS_MINMAXCLIP exact_bits=512/512 bad=0 max_abs=0 tol=1e-4 status=PASS
+SELF_VERIFY fp32 variant=lm2c M=8 N=64 K=256 epilogue=ADD_BIAS_MINMAXCLIP exact_bits=512/512 bad=0 max_abs=0 tol=1e-4 status=PASS
+bench_mmt4d_transb_f32_m8n16k128_self/M:8/N:64/K:256/real_time                                                                                                             7002 ns         6995 ns       100000 GOPS=37.4372/s
+SELF_VERIFY fp32 variant=lm2c M=8 N=128 K=256 epilogue=ADD_BIAS_MINMAXCLIP exact_bits=1024/1024 bad=0 max_abs=0 tol=1e-4 status=PASS
+SELF_VERIFY fp32 variant=lm2c M=8 N=128 K=256 epilogue=ADD_BIAS_MINMAXCLIP exact_bits=1024/1024 bad=0 max_abs=0 tol=1e-4 status=PASS
+SELF_VERIFY fp32 variant=lm2c M=8 N=128 K=256 epilogue=ADD_BIAS_MINMAXCLIP exact_bits=1024/1024 bad=0 max_abs=0 tol=1e-4 status=PASS
+SELF_VERIFY fp32 variant=lm2c M=8 N=128 K=256 epilogue=ADD_BIAS_MINMAXCLIP exact_bits=1024/1024 bad=0 max_abs=0 tol=1e-4 status=PASS
+SELF_VERIFY fp32 variant=lm2c M=8 N=128 K=256 epilogue=ADD_BIAS_MINMAXCLIP exact_bits=1024/1024 bad=0 max_abs=0 tol=1e-4 status=PASS
+SELF_VERIFY fp32 variant=lm2c M=8 N=128 K=256 epilogue=ADD_BIAS_MINMAXCLIP exact_bits=1024/1024 bad=0 max_abs=0 tol=1e-4 status=PASS
+bench_mmt4d_transb_f32_m8n16k128_self/M:8/N:128/K:256/real_time                                                                                                           14749 ns        14740 ns        47463 GOPS=35.5466/s
+SELF_VERIFY fp32 variant=lm2c M=8 N=256 K=256 epilogue=ADD_BIAS_MINMAXCLIP exact_bits=2048/2048 bad=0 max_abs=0 tol=1e-4 status=PASS
+SELF_VERIFY fp32 variant=lm2c M=8 N=256 K=256 epilogue=ADD_BIAS_MINMAXCLIP exact_bits=2048/2048 bad=0 max_abs=0 tol=1e-4 status=PASS
+SELF_VERIFY fp32 variant=lm2c M=8 N=256 K=256 epilogue=ADD_BIAS_MINMAXCLIP exact_bits=2048/2048 bad=0 max_abs=0 tol=1e-4 status=PASS
+SELF_VERIFY fp32 variant=lm2c M=8 N=256 K=256 epilogue=ADD_BIAS_MINMAXCLIP exact_bits=2048/2048 bad=0 max_abs=0 tol=1e-4 status=PASS
+SELF_VERIFY fp32 variant=lm2c M=8 N=256 K=256 epilogue=ADD_BIAS_MINMAXCLIP exact_bits=2048/2048 bad=0 max_abs=0 tol=1e-4 status=PASS
+SELF_VERIFY fp32 variant=lm2c M=8 N=256 K=256 epilogue=ADD_BIAS_MINMAXCLIP exact_bits=2048/2048 bad=0 max_abs=0 tol=1e-4 status=PASS
+bench_mmt4d_transb_f32_m8n16k128_self/M:8/N:256/K:256/real_time                                                                                                           29941 ns        29907 ns        23281 GOPS=35.022/s
+SELF_VERIFY fp32 variant=lm2c M=8 N=384 K=256 epilogue=ADD_BIAS_MINMAXCLIP exact_bits=3072/3072 bad=0 max_abs=0 tol=1e-4 status=PASS
+SELF_VERIFY fp32 variant=lm2c M=8 N=384 K=256 epilogue=ADD_BIAS_MINMAXCLIP exact_bits=3072/3072 bad=0 max_abs=0 tol=1e-4 status=PASS
+SELF_VERIFY fp32 variant=lm2c M=8 N=384 K=256 epilogue=ADD_BIAS_MINMAXCLIP exact_bits=3072/3072 bad=0 max_abs=0 tol=1e-4 status=PASS
+SELF_VERIFY fp32 variant=lm2c M=8 N=384 K=256 epilogue=ADD_BIAS_MINMAXCLIP exact_bits=3072/3072 bad=0 max_abs=0 tol=1e-4 status=PASS
+SELF_VERIFY fp32 variant=lm2c M=8 N=384 K=256 epilogue=ADD_BIAS_MINMAXCLIP exact_bits=3072/3072 bad=0 max_abs=0 tol=1e-4 status=PASS
+SELF_VERIFY fp32 variant=lm2c M=8 N=384 K=256 epilogue=ADD_BIAS_MINMAXCLIP exact_bits=3072/3072 bad=0 max_abs=0 tol=1e-4 status=PASS
+bench_mmt4d_transb_f32_m8n16k128_self/M:8/N:384/K:256/real_time                                                                                                           43335 ns        43307 ns        16192 GOPS=36.2956/s
+SELF_VERIFY fp32 variant=lm2c M=8 N=512 K=256 epilogue=ADD_BIAS_MINMAXCLIP exact_bits=4096/4096 bad=0 max_abs=0 tol=1e-4 status=PASS
+SELF_VERIFY fp32 variant=lm2c M=8 N=512 K=256 epilogue=ADD_BIAS_MINMAXCLIP exact_bits=4096/4096 bad=0 max_abs=0 tol=1e-4 status=PASS
+SELF_VERIFY fp32 variant=lm2c M=8 N=512 K=256 epilogue=ADD_BIAS_MINMAXCLIP exact_bits=4096/4096 bad=0 max_abs=0 tol=1e-4 status=PASS
+SELF_VERIFY fp32 variant=lm2c M=8 N=512 K=256 epilogue=ADD_BIAS_MINMAXCLIP exact_bits=4096/4096 bad=0 max_abs=0 tol=1e-4 status=PASS
+SELF_VERIFY fp32 variant=lm2c M=8 N=512 K=256 epilogue=ADD_BIAS_MINMAXCLIP exact_bits=4096/4096 bad=0 max_abs=0 tol=1e-4 status=PASS
+bench_mmt4d_transb_f32_m8n16k128_self/M:8/N:512/K:256/real_time                                                                                                           56878 ns        56814 ns        12153 GOPS=36.871/s
+SELF_VERIFY fp32 variant=lm2c M=1024 N=1024 K=128 epilogue=ADD_BIAS_MINMAXCLIP exact_bits=1048576/1048576 bad=0 max_abs=0 tol=1e-4 status=PASS
+SELF_VERIFY fp32 variant=lm2c M=1024 N=1024 K=128 epilogue=ADD_BIAS_MINMAXCLIP exact_bits=1048576/1048576 bad=0 max_abs=0 tol=1e-4 status=PASS
+SELF_VERIFY fp32 variant=lm2c M=1024 N=1024 K=128 epilogue=ADD_BIAS_MINMAXCLIP exact_bits=1048576/1048576 bad=0 max_abs=0 tol=1e-4 status=PASS
+bench_mmt4d_transb_f32_m8n16k128_self/M:1024/N:1024/K:128/real_time                                                                                                     8320904 ns      8307718 ns           84 GOPS=32.2604/s
+SELF_VERIFY fp32 variant=lm2c M=1024 N=1024 K=256 epilogue=ADD_BIAS_MINMAXCLIP exact_bits=1048576/1048576 bad=0 max_abs=0 tol=1e-4 status=PASS
+SELF_VERIFY fp32 variant=lm2c M=1024 N=1024 K=256 epilogue=ADD_BIAS_MINMAXCLIP exact_bits=1048576/1048576 bad=0 max_abs=0 tol=1e-4 status=PASS
+SELF_VERIFY fp32 variant=lm2c M=1024 N=1024 K=256 epilogue=ADD_BIAS_MINMAXCLIP exact_bits=1048576/1048576 bad=0 max_abs=0 tol=1e-4 status=PASS
+bench_mmt4d_transb_f32_m8n16k128_self/M:1024/N:1024/K:256/real_time                                                                                                    15379164 ns     15355877 ns           46 GOPS=34.909/s
+SELF_VERIFY fp32 variant=lm2c M=1024 N=1024 K=512 epilogue=ADD_BIAS_MINMAXCLIP exact_bits=1048576/1048576 bad=0 max_abs=0 tol=1e-4 status=PASS
+SELF_VERIFY fp32 variant=lm2c M=1024 N=1024 K=512 epilogue=ADD_BIAS_MINMAXCLIP exact_bits=1048576/1048576 bad=0 max_abs=0 tol=1e-4 status=PASS
+SELF_VERIFY fp32 variant=lm2c M=1024 N=1024 K=512 epilogue=ADD_BIAS_MINMAXCLIP exact_bits=1048576/1048576 bad=0 max_abs=0 tol=1e-4 status=PASS
+bench_mmt4d_transb_f32_m8n16k128_self/M:1024/N:1024/K:512/real_time                                                                                                    32944949 ns     32881510 ns           21 GOPS=32.592/s
+SELF_VERIFY fp32 variant=lm2c M=1024 N=1024 K=1024 epilogue=ADD_BIAS_MINMAXCLIP exact_bits=1048576/1048576 bad=0 max_abs=0 tol=1e-4 status=PASS
+SELF_VERIFY fp32 variant=lm2c M=1024 N=1024 K=1024 epilogue=ADD_BIAS_MINMAXCLIP exact_bits=1048576/1048576 bad=0 max_abs=0 tol=1e-4 status=PASS
+bench_mmt4d_transb_f32_m8n16k128_self/M:1024/N:1024/K:1024/real_time                                                                                                   57969104 ns     57873507 ns           12 GOPS=-37.0453/s
+SELF_VERIFY fp32 variant=lm2c M=512 N=2048 K=128 epilogue=ADD_BIAS_MINMAXCLIP exact_bits=1048576/1048576 bad=0 max_abs=0 tol=1e-4 status=PASS
+SELF_VERIFY fp32 variant=lm2c M=512 N=2048 K=128 epilogue=ADD_BIAS_MINMAXCLIP exact_bits=1048576/1048576 bad=0 max_abs=0 tol=1e-4 status=PASS
+SELF_VERIFY fp32 variant=lm2c M=512 N=2048 K=128 epilogue=ADD_BIAS_MINMAXCLIP exact_bits=1048576/1048576 bad=0 max_abs=0 tol=1e-4 status=PASS
+bench_mmt4d_transb_f32_m8n16k128_self/M:512/N:2048/K:128/real_time                                                                                                      8378943 ns      8363673 ns           84 GOPS=32.0369/s
+SELF_VERIFY fp32 variant=lm2c M=512 N=2048 K=256 epilogue=ADD_BIAS_MINMAXCLIP exact_bits=1048576/1048576 bad=0 max_abs=0 tol=1e-4 status=PASS
+SELF_VERIFY fp32 variant=lm2c M=512 N=2048 K=256 epilogue=ADD_BIAS_MINMAXCLIP exact_bits=1048576/1048576 bad=0 max_abs=0 tol=1e-4 status=PASS
+SELF_VERIFY fp32 variant=lm2c M=512 N=2048 K=256 epilogue=ADD_BIAS_MINMAXCLIP exact_bits=1048576/1048576 bad=0 max_abs=0 tol=1e-4 status=PASS
+bench_mmt4d_transb_f32_m8n16k128_self/M:512/N:2048/K:256/real_time                                                                                                     15288722 ns     15270643 ns           46 GOPS=35.1155/s
+SELF_VERIFY fp32 variant=lm2c M=512 N=2048 K=512 epilogue=ADD_BIAS_MINMAXCLIP exact_bits=1048576/1048576 bad=0 max_abs=0 tol=1e-4 status=PASS
+SELF_VERIFY fp32 variant=lm2c M=512 N=2048 K=512 epilogue=ADD_BIAS_MINMAXCLIP exact_bits=1048576/1048576 bad=0 max_abs=0 tol=1e-4 status=PASS
+SELF_VERIFY fp32 variant=lm2c M=512 N=2048 K=512 epilogue=ADD_BIAS_MINMAXCLIP exact_bits=1048576/1048576 bad=0 max_abs=0 tol=1e-4 status=PASS
+bench_mmt4d_transb_f32_m8n16k128_self/M:512/N:2048/K:512/real_time                                                                                                     32118128 ns     32063718 ns           22 GOPS=33.431/s
+SELF_VERIFY fp32 variant=lm2c M=512 N=2048 K=1024 epilogue=ADD_BIAS_MINMAXCLIP exact_bits=1048576/1048576 bad=0 max_abs=0 tol=1e-4 status=PASS
+SELF_VERIFY fp32 variant=lm2c M=512 N=2048 K=1024 epilogue=ADD_BIAS_MINMAXCLIP exact_bits=1048576/1048576 bad=0 max_abs=0 tol=1e-4 status=PASS
+bench_mmt4d_transb_f32_m8n16k128_self/M:512/N:2048/K:1024/real_time                                                                                                    57832382 ns     57738257 ns           12 GOPS=-37.1329/s
+SELF_VERIFY fp32 variant=lm2c M=256 N=2048 K=2048 epilogue=ADD_BIAS_MINMAXCLIP exact_bits=524288/524288 bad=0 max_abs=0 tol=1e-4 status=PASS
+SELF_VERIFY fp32 variant=lm2c M=256 N=2048 K=2048 epilogue=ADD_BIAS_MINMAXCLIP exact_bits=524288/524288 bad=0 max_abs=0 tol=1e-4 status=PASS
+bench_mmt4d_transb_f32_m8n16k128_self/M:256/N:2048/K:2048/real_time                                                                                                    56898038 ns     56802358 ns           12 GOPS=-37.7427/s
+FINAL_SESSION_DONE session=1 rc=0 end=2027-01-01T20:00:37
