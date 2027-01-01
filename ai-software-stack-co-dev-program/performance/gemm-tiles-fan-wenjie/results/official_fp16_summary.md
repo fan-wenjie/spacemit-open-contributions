@@ -1,26 +1,27 @@
 # fp16 官方 benchmark 结果（官方 `bench_mmt4d_f16f16.cc`，4 官方形状 × 2 epilogue）
 
-来源：`logs/official_fp16/final_3s/session_*.json/.log`（3 个独立 session）；每个数值为 Google Benchmark 原始 `real_time` 的 3-session **median**；`GOPS = 2*M*N*K / real_time_ns`。
+来源：`logs/official_fp16/final_3s/session_*.log`（3 个独立 session；同目录 `session_*.json` 保留官方 JSON 输出）。
+取值口径：表中 Time 直接取官方 Google Benchmark 在会话日志中打印的 Time 字符串（保留官方打印单位与数值，本批全部为 `ns`）；GOPS 直接取官方打印的 `GOPS=<...>/s` counter（表头单位 `/s`）。3-session 汇总仅取“官方打印 Time / GOPS 各自的中位数”（3 个打印值排序后的中间原始打印值），**不做 ns/us 换算、不按 2MNK/time 重算**；3 个 session 的逐条原始打印记录保留在 `results/official_fp16_raw.csv` 与 `logs/official_fp16/final_3s/session_*.log`。
 
-官方 `bench_mmt4d`（Ime2/Scalar）与自研 `bench_mmt4d_self_*` 共用官方 `run_with_bench_inputs`、同一官方输入生成/TCM 申请与 Google Benchmark 计时循环。官方 harness 的 `real_time` 包含每次 benchmark invocation 的 spert launch/sync 固定开销并按 Google Benchmark 自动迭代次数摊薄，因此与独立自写 benchmark（仅计内核计算循环）数值不同，二者不可混用。
+官方 `bench_mmt4d`（Ime2/Scalar）与自研 `bench_mmt4d_self_*` 共用官方 `run_with_bench_inputs`、同一官方输入生成/TCM 申请与 Google Benchmark 计时循环。官方 harness 的打印 Time 包含每次 benchmark invocation 的 spert launch/sync 固定开销并按 Google Benchmark 自动迭代次数摊薄，与独立自写 benchmark 的计时口径不同，二者不可混用。
 
 ## epilogue: ADD_BIAS_MINMAXCLIP
 
-| 形状 M×N×K | A/B in TCM | official_scalar us / GOPS | official_ime2 us / GOPS | self_wide4 us / GOPS | self_v1 us / GOPS | self_s8c4 us / GOPS | wide4 / ime2 | v1 / ime2 |
-| --- | :---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| 8×8×128 | 0/0 | 48.069 / 0.341 | 1.909 / 8.581 | 0.854 / 19.188 | 0.760 / 21.565 | 0.385 / 42.566 | 2.236× | 2.513× |
-| 784×512×128 | 1/1 | 585179.259 / 0.176 | 998.099 / 102.956 | 1151.714 / 89.224 | 1160.945 / 88.514 | — / — | 0.867× | 0.860× |
-| 208×128×1152 | 1/1 | 190156.741 / 0.323 | 386.847 / 158.569 | 287.679 / 213.230 | 306.568 / 200.091 | — / — | 1.345× | 1.262× |
-| 1472×64×256 | 1/1 | 140224.322 / 0.344 | 386.284 / 124.868 | 307.733 / 156.741 | 320.446 / 150.523 | — / — | 1.255× | 1.205× |
+| 形状 M×N×K | A/B in TCM | official_scalar Time / GOPS (/s) | official_ime2 Time / GOPS (/s) | self_wide4 Time / GOPS (/s) | self_v1 Time / GOPS (/s) | self_s8c4 Time / GOPS (/s) |
+| --- | :---: | ---: | ---: | ---: | ---: | ---: |
+| 8×8×128 | 0/0 | 48069 ns / 0.340845 | 1909 ns / 8.58118 | 854 ns / 19.1883 | 760 ns / 21.565 | 385 ns / 42.5661 |
+| 784×512×128 | 1/1 | 585179259 ns / 0.175605 | 998099 ns / 102.956 | 1151714 ns / 89.224 | 1160945 ns / 88.5145 | — |
+| 208×128×1152 | 1/1 | 190156741 ns / 0.322585 | 386847 ns / 158.569 | 287679 ns / 213.23 | 306568 ns / 200.091 | — |
+| 1472×64×256 | 1/1 | 140224322 ns / 0.343981 | 386284 ns / 124.868 | 307733 ns / 156.741 | 320446 ns / 150.523 | — |
 
 ## epilogue: HP_ADD_BIAS_MINMAXCLIP
 
-| 形状 M×N×K | A/B in TCM | official_scalar us / GOPS | official_ime2 us / GOPS | self_wide4 us / GOPS | self_v1 us / GOPS | self_s8c4 us / GOPS | wide4 / ime2 | v1 / ime2 |
-| --- | :---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| 8×8×128 | 0/0 | 48.504 / 0.338 | 1.880 / 8.713 | 0.852 / 19.227 | 0.764 / 21.453 | 0.383 / 42.804 | 2.207× | 2.462× |
-| 784×512×128 | 1/1 | 585396.539 / 0.176 | 928.342 / 110.692 | 1145.514 / 89.707 | 1161.766 / 88.452 | — / — | 0.810× | 0.799× |
-| 208×128×1152 | 1/1 | 190166.668 / 0.323 | 386.555 / 158.688 | 290.272 / 211.325 | 307.311 / 199.608 | — / — | 1.332× | 1.258× |
-| 1472×64×256 | 1/1 | 140295.527 / 0.344 | 385.227 / 125.211 | 320.883 / 150.318 | 320.470 / 150.512 | — / — | 1.201× | 1.202× |
+| 形状 M×N×K | A/B in TCM | official_scalar Time / GOPS (/s) | official_ime2 Time / GOPS (/s) | self_wide4 Time / GOPS (/s) | self_v1 Time / GOPS (/s) | self_s8c4 Time / GOPS (/s) |
+| --- | :---: | ---: | ---: | ---: | ---: | ---: |
+| 8×8×128 | 0/0 | 48504 ns / 0.337783 | 1880 ns / 8.71327 | 852 ns / 19.227 | 764 ns / 21.4535 | 383 ns / 42.8044 |
+| 784×512×128 | 1/1 | 585396539 ns / 0.17554 | 928342 ns / 110.692 | 1145514 ns / 89.7068 | 1161766 ns / 88.4519 | — |
+| 208×128×1152 | 1/1 | 190166668 ns / 0.322568 | 386555 ns / 158.688 | 290272 ns / 211.325 | 307311 ns / 199.608 | — |
+| 1472×64×256 | 1/1 | 140295527 ns / 0.343806 | 385227 ns / 125.211 | 320883 ns / 150.318 | 320470 ns / 150.512 | — |
 
 ## TCM/shared-buffer 路径审计（官方 Ime2 与自研候选逐形状对照）
 
