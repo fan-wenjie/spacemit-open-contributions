@@ -7,8 +7,9 @@ bytes = 2*(MK+KN+MN)；算术强度 = 2MNK/bytes；带宽 = bytes/median_ns (GB/
 import json, os
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-ROOT = os.path.dirname(HERE)
-summ = json.load(open(os.path.join(HERE, 'p2b_summary.json')))
+ROOT = os.path.abspath(os.path.join(HERE, '..', '..', '..'))
+OUT_DIR = os.path.join(ROOT, 'results', 'fp16')
+summ = json.load(open(os.path.join(OUT_DIR, 'p2b_summary.json')))
 CLASSIC = {(784,512,128): 97.3949, (208,128,1152): 165.3372, (1472,64,256): 248.9862, (8,8,128): 15.7340}
 TARGETS = {(784,512,128): 107.1, (208,128,1152): 181.9, (1472,64,256): 273.9, (8,8,128): 17.3}
 COMPUTE_ROOF_OFFICIAL = 7500.0 / 8.0   # 937.5 GOPS/core
@@ -66,7 +67,7 @@ out = {
     'targets_from_classic': {f'{k[0]}x{k[1]}x{k[2]}': v for k, v in TARGETS.items()},
     'supplementary_shapes': [],
 }
-supp_path = os.path.join(HERE, 'fp16_supp_summary.json')
+supp_path = os.path.join(OUT_DIR, 'fp16_supp_summary.json')
 if os.path.exists(supp_path):
     supp = json.load(open(supp_path, encoding='utf-8'))
     for s in supp['shapes']:
@@ -91,7 +92,7 @@ if os.path.exists(supp_path):
         })
         out['supplementary_shapes'].extend(rows_s)
 
-v1_path = os.path.join(HERE, 'p2b_v1_summary.json')
+v1_path = os.path.join(OUT_DIR, 'p2b_v1_summary.json')
 if os.path.exists(v1_path):
     v1 = json.load(open(v1_path, encoding='utf-8'))
     out['v1_variant'] = {
@@ -101,7 +102,7 @@ if os.path.exists(v1_path):
         'shapes': v1['shapes'],
     }
 
-json.dump(out, open(os.path.join(HERE, 'fp16_final_summary.json'), 'w'), ensure_ascii=False, indent=2)
+json.dump(out, open(os.path.join(OUT_DIR, 'fp16_final_summary.json'), 'w'), ensure_ascii=False, indent=2)
 for r in rows:
     print(r['shape'], r['bytes'], r['arithmetic_intensity'], r['mem_roof_gops'], r['official_gops_median'], r['self_gops_median'],
           f"{r['rel_pct_median']:+.2f}%", f"classic {r['self_vs_classic_official_pct']:+.2f}%", r['self_eff_bw_gbs'], r['self_bw_pct_of_51_2'],

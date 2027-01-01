@@ -10,7 +10,9 @@ import statistics
 from collections import defaultdict
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parent
+ROOT = Path(__file__).resolve().parents[3]
+LOG_ROOT = ROOT / "logs" / "fp32"
+OUT_ROOT = ROOT / "results" / "fp32"
 SESSIONS = ["s1", "s2", "s3"]
 VARIANT_ORDER = ["official", "lm2c", "f32_wide4", "f32s_small"]
 SHAPE_ORDER = [
@@ -52,7 +54,7 @@ def main():
     rounds = []
     checks = []
     for session in SESSIONS:
-        path = ROOT / f"fin_{session}.log"
+        path = LOG_ROOT / f"fin_{session}.log"
         for raw in path.read_text().splitlines():
             if raw.startswith("RESULT "):
                 d = parse_json_line(raw, "RESULT ")
@@ -65,13 +67,13 @@ def main():
             elif raw.startswith("CHECK "):
                 checks.append({"session": session, "line": raw})
 
-    with (ROOT / "fin_results.jsonl").open("w") as f:
+    with (OUT_ROOT / "fin_results.jsonl").open("w") as f:
         for d in rows:
             f.write(json.dumps(d, ensure_ascii=False, sort_keys=True) + "\n")
-    with (ROOT / "fin_rounds.jsonl").open("w") as f:
+    with (OUT_ROOT / "fin_rounds.jsonl").open("w") as f:
         for d in rounds:
             f.write(json.dumps(d, ensure_ascii=False, sort_keys=True) + "\n")
-    with (ROOT / "fin_checks.jsonl").open("w") as f:
+    with (OUT_ROOT / "fin_checks.jsonl").open("w") as f:
         for d in checks:
             f.write(json.dumps(d, ensure_ascii=False, sort_keys=True) + "\n")
 
@@ -199,8 +201,8 @@ def main():
             }
         summary["shapes"].append({"M": m, "N": n, "K": k, **shape_summary})
 
-    (ROOT / "fin_summary.json").write_text(json.dumps(summary, ensure_ascii=False, indent=2) + "\n")
-    (ROOT / "fin_tables_generated.md").write_text("\n".join(markdown) + "\n")
+    (OUT_ROOT / "fin_summary.json").write_text(json.dumps(summary, ensure_ascii=False, indent=2) + "\n")
+    (OUT_ROOT / "fin_tables_generated.md").write_text("\n".join(markdown) + "\n")
 
     # Console compact verification.
     for sh in summary["shapes"]:

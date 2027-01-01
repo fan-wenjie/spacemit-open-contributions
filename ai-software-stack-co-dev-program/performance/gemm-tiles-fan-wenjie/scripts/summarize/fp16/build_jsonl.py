@@ -4,6 +4,8 @@
 import json, statistics, os
 
 HERE = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.abspath(os.path.join(HERE, '..', '..', '..'))
+OUT_DIR = os.path.join(ROOT, 'results', 'fp16')
 # 每条: (session, M,N,K, iters,warmup,rounds, pack_ns,
 #        off_med,off_min,off_gops,off_pr, self_med,self_min,self_gops,self_pr, exact)
 # s1 原始日志在板端被后续 session 覆盖，仅 median/gops 与对拍结论在会话记录中保留；
@@ -79,7 +81,7 @@ for r in ROWS:
     lines.append(json.dumps(rec(s,M,N,K,it,wu,rd,pk,"official_ime2_v2",om,omn,og,opr,-1),ensure_ascii=False))
     lines.append(json.dumps(rec(s,M,N,K,it,wu,rd,pk,"self_wide4",sm,smn,sg,spr,ex),ensure_ascii=False))
 
-with open(os.path.join(HERE,"p2b_ime2.jsonl"),"w",encoding="utf-8") as f:
+with open(os.path.join(OUT_DIR, "p2b_ime2.jsonl"),"w",encoding="utf-8") as f:
     f.write("\n".join(lines)+"\n")
 
 # pooled: 跨 session 中位（GOPS 与 ns），以及每 session 相对增益
@@ -110,7 +112,7 @@ for M,N,K in shapes:
       "meets_abs_target_median": sg>= { (784,512,128):107.1,(208,128,1152):181.9,
                            (1472,64,256):273.9,(8,8,128):17.3}[(M,N,K)],
     })
-with open(os.path.join(HERE,"p2b_summary.json"),"w",encoding="utf-8") as f:
+with open(os.path.join(OUT_DIR, "p2b_summary.json"),"w",encoding="utf-8") as f:
     json.dump({"sessions":3,"note":"同进程 official/self 背靠背交错、轮次顺序交替；pack 计时外；fp16 输入 fp32 累加。",
                "shapes":summary},f,ensure_ascii=False,indent=2)
 print(json.dumps(summary,ensure_ascii=False,indent=2))

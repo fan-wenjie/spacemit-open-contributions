@@ -4,7 +4,9 @@
 import json, os, re, statistics
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-LOG_DIR = os.path.join(HERE, "logs")
+ROOT = os.path.abspath(os.path.join(HERE, "..", "..", ".."))
+LOG_DIR = os.path.join(ROOT, "logs", "fp16")
+OUT_DIR = os.path.join(ROOT, "results", "fp16")
 SHAPES = [(784, 512, 128), (208, 128, 1152), (1472, 64, 256), (8, 8, 128), (8, 64, 64)]
 SESSIONS = (1, 2, 3)
 VARIANTS = {"official_ime2_v2": ("official", "official_ime2_v2"),
@@ -63,7 +65,7 @@ for M, N, K in SHAPES:
             session_rows[vname] = rec
         per_shape[shape]["sessions"].append(session_rows)
 
-jsonl_path = os.path.join(HERE, "p2b_ime2_v1.jsonl")
+jsonl_path = os.path.join(OUT_DIR, "p2b_ime2_v1.jsonl")
 with open(jsonl_path, "w", encoding="utf-8") as f:
     for r in records:
         f.write(json.dumps(r, ensure_ascii=False) + "\n")
@@ -127,7 +129,7 @@ out = {
     "mem_peak_gbs": MEM_PEAK,
     "shapes": summary_rows,
 }
-with open(os.path.join(HERE, "p2b_v1_summary.json"), "w", encoding="utf-8") as f:
+with open(os.path.join(OUT_DIR, "p2b_v1_summary.json"), "w", encoding="utf-8") as f:
     json.dump(out, f, ensure_ascii=False, indent=2)
 
 for r in summary_rows:

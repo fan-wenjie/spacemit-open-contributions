@@ -5,7 +5,9 @@ bytes = 2*(MK+KN+MN)；算术强度 = 2MNK/bytes；有效带宽 = bytes/median_n
 算力屋顶取官方口径整芯 7.5 TFLOPS / 8 个 A100 核 = 937.5 GOPS/核；roof = min(算力屋顶, 访存屋顶)。"""
 import json, os, re, statistics
 HERE = os.path.dirname(os.path.abspath(__file__))
-LOGS = os.path.join(HERE, 'logs')
+ROOT = os.path.abspath(os.path.join(HERE, '..', '..', '..'))
+LOGS = os.path.join(ROOT, 'logs', 'fp16')
+OUT_DIR = os.path.join(ROOT, 'results', 'fp16')
 SESSIONS = ['s1', 's2', 's3']
 COMPUTE_ROOF = 7500.0 / 8.0
 MEM_PEAK = 51.2
@@ -24,7 +26,7 @@ for ss in SESSIONS:
         elif line.startswith('SPEEDUP '):
             d = json.loads(line[len('SPEEDUP '):]); d['session'] = ss; d['type'] = 'speedup'; recs.append(d)
 
-with open(os.path.join(HERE, 'p2b_ime2_supp.jsonl'), 'w', encoding='utf-8') as f:
+with open(os.path.join(OUT_DIR, 'p2b_ime2_supp.jsonl'), 'w', encoding='utf-8') as f:
     for r in recs:
         f.write(json.dumps(r, ensure_ascii=False) + '\n')
 
@@ -103,7 +105,7 @@ out = {
     'mem_peak_gbs': MEM_PEAK,
     'shapes': rows,
 }
-json.dump(out, open(os.path.join(HERE, 'fp16_supp_summary.json'), 'w'), ensure_ascii=False, indent=2)
+json.dump(out, open(os.path.join(OUT_DIR, 'fp16_supp_summary.json'), 'w'), ensure_ascii=False, indent=2)
 for r in rows:
     print(r['shape'], r['bytes'], r['arithmetic_intensity'], r['mem_roof_gops'], r['roof_gops'],
           r['official_gops_median'], r['self_gops_median'], f"{r['rel_pct_median']:+.2f}%", r['rel_pct_per_session'],

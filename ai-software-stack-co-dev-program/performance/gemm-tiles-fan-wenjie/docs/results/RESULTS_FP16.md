@@ -189,8 +189,8 @@
 
 ```bash
 # 从性能项目根目录：
-bash support/bench/build_fp16.sh /tmp/p2b_ime2 support/bench/bench_p2b_ime2.cc support/kernels/p2b_ime2_wide4.s
-# 上传 /tmp/p2b_ime2 与 support/fp16/scripts/p2b_run_ime2.sh / p2b_run_all.sh 到板端 ~/gemm-bench/：
+bash scripts/build_fp16.sh /tmp/p2b_ime2 src/bench/bench_p2b_ime2.cc src/kernels/fp16/p2b_ime2_wide4.s
+# 上传 /tmp/p2b_ime2 与 scripts/run/fp16/p2b_run_ime2.sh / p2b_run_all.sh 到板端 ~/gemm-bench/：
 ssh k3 "cd ~/gemm-bench && sh p2b_run_all.sh"     # 内部含 flock + /proc/set_ai_thread 重试 + 掩码校验
 # 补充 6 形状（逐形状单独调用脚本，内部含 flock 与绑核；独立重复 3 个 session）：
 #   for shp in "8 64 64" "8 8 64" "8 8 256" "16 8 128" "8 16 128" "16 16 128"; do
@@ -203,9 +203,9 @@ python3 build_final_summary.py    # → fp16_final_summary.json（主形状 + su
 
 ```bash
 # V1 变体（official / wide4 / v1 同进程同轮交错，独立 3 个 session）：
-bash support/bench/build_fp16.sh /tmp/p2b_ime2_v1 \
-    support/bench/bench_p2b_ime2_v1.cc support/kernels/p2b_ime2_wide4.s support/kernels/p2b_ime2_v1.s
-# 上传 /tmp/p2b_ime2_v1 与 support/fp16/scripts/p2b_run_ime2_v1.sh 到板端 ~/gemm-bench/ 后：
+bash scripts/build_fp16.sh /tmp/p2b_ime2_v1 \
+    src/bench/bench_p2b_ime2_v1.cc src/kernels/fp16/p2b_ime2_wide4.s src/kernels/fp16/p2b_ime2_v1.s
+# 上传 /tmp/p2b_ime2_v1 与 scripts/run/fp16/p2b_run_ime2_v1.sh 到板端 ~/gemm-bench/ 后：
 for s in 1 2 3; do
   for spec in "784 512 128 30 5 5" "208 128 1152 30 5 5" "1472 64 256 30 5 5" \
               "8 8 128 20000 10 7" "8 64 64 20000 10 7"; do

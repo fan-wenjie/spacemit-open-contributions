@@ -3,7 +3,7 @@
 //
 // Policy = hard feasibility constraints first, then minimum empirical cost.
 // The constants below are calibrated against K3 A100 cpu8 (1.8 GHz) board data
-// in support/fp32/FINAL_BENCH.md and support/fp16/RESULTS.md; they depend only
+// in docs/results/FINAL_BENCH_FP32.md and docs/results/RESULTS_FP16.md; they depend only
 // on M/N/K (plus whether packed buffers are cached) and require no profiler.
 //
 // This header is diagnostic / dispatch-policy code.  The bundled benchmarks
@@ -127,7 +127,7 @@ inline Fp32Choice select_fp32(int64_t M, int64_t N, int64_t K, bool pack_cached)
 // fp16: wide4 / v1 / v2
 // ---------------------------------------------------------------------------
 // wide4 and v1 are the kernels included in this submission.  v2 is an
-// experimental 16x16 IME2 variant (not shipped in support/kernels); set
+// experimental 16x16 IME2 variant (not shipped in src/kernels); set
 // v2_available=true only in an environment that actually links that kernel.
 // The rule uses only M/N/K geometry:
 //   1) small N padding: nc16==nc32 and waste16<waste32 and K<=128 -> v2;

@@ -8,8 +8,7 @@ SpineKernel `spe_mmt4d_v2` 的 fp32 与 fp16 GEMM 微内核，完成官方汇编
 复算，并按“同板、同形状、同精度、同 harness、同进程同轮交错、先对拍后计时”的口径给出耗时、GOPS、有效带宽、
 算术强度与 roofline。
 
-报告正文见 `ai-software-stack-co-dev-program/performance/gemm-tiles-fan-wenjie/README.md`，源码/脚本/原始日志见
-同目录 `support/`。
+主报告（旧版详细报告）见 `docs/REPORT.md`，精简入口见根目录 `README.md`；完整目录说明见 `docs/README.md`。本轮破坏性探索（数据流形式化、load/footprint 拐点、ISA 探针、A2DB/ab16、24×32、global tile）定稿报告与索引见 `docs/research/`；源码在 `src/`、构建/复算脚本在 `scripts/`、原始日志与结果在 `logs/` / `results/`。
 
 ## 性能结果汇总（canonical 同轮交错，3 个独立 session 合并中位）
 
@@ -126,14 +125,14 @@ fp16：
 
 形式化：
 
-7. `support/fp32/FORMAL_MODEL.md`、`support/fp32/PIPELINE_PROOF.md`：寄存器/发射/访存约束、`lm2c` 紧约束与
+7. `docs/formal/FORMAL_MODEL_FP32.md`、`docs/formal/PIPELINE_PROOF.md`：寄存器/发射/访存约束、`lm2c` 紧约束与
    FMA 上界（57.6 GOPS/核、32.08 cyc/k）、`f32_wide4`/`f32s_small` 结构与指令账、Roofline，以及双缓冲流水
    充分/必要条件与板端实测对照。
-8. `support/fp16/FORMAL_MODEL_FP16.md`：数值语义等价与误差界（`smt.vfwmadot` 规范语义、`vpack`+
+8. `docs/formal/FORMAL_MODEL_FP16.md`：数值语义等价与误差界（`smt.vfwmadot` 规范语义、`vpack`+
    `vfncvt.f.f.w` 收尾、Higham 型界）、`p2b_ime2_wide4` 性能模型与周期下界、Roofline、板端实测对照。
-9. 内核选择策略：新增 `support/bench/kernel_select.h`（C++17 header-only），先按布局硬约束过滤候选，再最小化
+9. 内核选择策略：新增 `src/bench/kernel_select.h`（C++17 header-only），先按布局硬约束过滤候选，再最小化
    经验代价（fp32 覆盖 official/`lm2c`/`f32_wide4`/`f32s_small`，并区分 pack 是否已缓存）；fp16 提供
-   wide4/V1/V2 几何规则（V2 为未合入的实验候选，默认关闭）。README §四给出公式、资格约束、选择示例、
+   wide4/V1/V2 几何规则（V2 为未合入的实验候选，默认关闭）。`docs/REPORT.md` §四给出公式、资格约束、选择示例、
    `784×512×128` 窄经验例外说明及规则命中统计；三个 bench 打印 `POLICY` 推荐但不裁剪被测候选。
 
 ## 带宽 / Roofline
@@ -164,20 +163,31 @@ fp16：
 
 ## 验证方式
 
-- fp32 编译：`bash support/bench/build_fp32.sh /tmp/fin_bench_final support/bench/bench_final.cc support/kernels/kernels_lm8.s support/kernels/kernels_f32_wide.s support/kernels/kernels_f32_small.s`
+- fp32 编译：`bash scripts/build_fp32.sh /tmp/fin_bench_final src/bench/bench_final.cc src/kernels/fp32/kernels_lm8.s src/kernels/fp32/kernels_f32_wide.s src/kernels/fp32/kernels_f32_small.s`
   板端：`flock ~/gemm-bench/board.lock bash -c 'cd ~/gemm-bench; export LD_LIBRARY_PATH=$HOME/gemm-bench; echo $$ > /proc/set_ai_thread || exit 9; ./fin_bench_final --session s1 --cpu 8 > fin_s1.log 2>&1'`
-  （重复 s1/s2/s3）；汇总：`cd support/fp32 && python3 fin_aggregate.py`
-- fp16 编译：`bash support/bench/build_fp16.sh /tmp/p2b_ime2 support/bench/bench_p2b_ime2.cc support/kernels/p2b_ime2_wide4.s`
-  板端：`sh support/fp16/scripts/p2b_run_all.sh`（上传二进制与脚本到 `~/gemm-bench/` 后执行）；补充 6 形状逐形状
+  （重复 s1/s2/s3）；汇总：`python3 scripts/summarize/fp32/fin_aggregate.py`（读 `logs/fp32/`，写 `results/fp32/`）
+- fp16 编译：`bash scripts/build_fp16.sh /tmp/p2b_ime2 src/bench/bench_p2b_ime2.cc src/kernels/fp16/p2b_ime2_wide4.s`
+  板端：`sh scripts/run/fp16/p2b_run_all.sh`（上传二进制与脚本到 `~/gemm-bench/` 后执行）；补充 6 形状逐形状
   调用 `sh p2b_run_ime2.sh M N K 20000 10 7 wide4`（重复 3 个 session）；汇总：
-  `cd support/fp16 && python3 build_jsonl.py && python3 build_supp_summary.py && python3 build_final_summary.py`
-- fp16 V1 编译：`bash support/bench/build_fp16.sh /tmp/p2b_ime2_v1 support/bench/bench_p2b_ime2_v1.cc support/kernels/p2b_ime2_wide4.s support/kernels/p2b_ime2_v1.s`
+  `python3 scripts/summarize/fp16/build_jsonl.py && python3 scripts/summarize/fp16/build_supp_summary.py && python3 scripts/summarize/fp16/build_final_summary.py`（读 `logs/fp16/`，写 `results/fp16/`）
+- fp16 V1 编译：`bash scripts/build_fp16.sh /tmp/p2b_ime2_v1 src/bench/bench_p2b_ime2_v1.cc src/kernels/fp16/p2b_ime2_wide4.s src/kernels/fp16/p2b_ime2_v1.s`
   板端：`sh p2b_run_ime2_v1.sh M N K iters warmup rounds`（5 形状各重复 3 个 session）；汇总：
-  `cd support/fp16 && python3 build_v1_summary.py`（→ `p2b_v1_summary.json` / `p2b_ime2_v1.jsonl`）
-- 原始日志与结果：`support/fp32/fin_s1.log`~`fin_s3.log`、`fin_results.jsonl`、`fin_summary.json`、`FINAL_BENCH.md`；
-  `support/fp16/p2b_ime2.jsonl`、`p2b_ime2_supp.jsonl`、`p2b_ime2_v1.jsonl`、`p2b_summary.json`、
+  `python3 scripts/summarize/fp16/build_v1_summary.py`（读 `logs/fp16/`，写 `results/fp16/`：`p2b_v1_summary.json` / `p2b_ime2_v1.jsonl`）
+- 原始日志与结果：`logs/fp32/fin_s1.log`~`fin_s3.log`、`fin_results.jsonl`、`fin_summary.json`、`FINAL_BENCH.md`；
+  `results/fp16/p2b_ime2.jsonl`、`p2b_ime2_supp.jsonl`、`p2b_ime2_v1.jsonl`、`p2b_summary.json`、
   `fp16_final_summary.json`、`fp16_supp_summary.json`、`p2b_v1_summary.json`、`logs/`、`RESULTS.md`
 
+
+## 本轮破坏性探索研究文档（docs/research/，未改默认内核）
+
+- `docs/research/00_overview.md`：本轮总报告（5 条实验轨定稿结论、关键数字、决策与口径）。
+- `docs/research/01_dataflow_model.md`：数据流形式化模型（16×32×8 原子、寄存器约束、三屋顶、load/计算重叠耦合、微块枚举、策略优先级）。
+- `docs/research/02_load_footprint.md` + `docs/assets/footprint_curve.svg` + `docs/assets/footprint.csv`：load 指令诊断、对齐/依赖实测、8 KB–32 MB footprint 曲线与 128 KB–512 KB 拐点分析。
+- `docs/research/03_microtile_risk.md`：16×32 与 24×32 等分块风险分析（寄存器/RAW/WAR/对齐/epilogue/尾块/流式带宽）。
+- `docs/research/experiments/isa_probe.md`：ISA 指令面极限探针定稿（smt 10.00/2.50/1.334/1.001 cyc/条、load 43.7 B/cyc、+2B 非对齐 3.2 B/cyc、lead≥2、epilogue 173.14、`vfwmadot1/2/3` 语义）。
+- `docs/research/experiments/a2db_ab16.md`：A2DB 交错探针负结果 + ab16 16×16 深环两轮定稿（探针 13.2–13.3 cyc/kc 成立；共享 pack 修复后全形状仍负收益，V1 维持默认）。
+- `docs/research/experiments/m24x32.md`：24×32×8 微块定稿（104 CHECK exact；大 K 稳态 −15.5%~−45.1%，仅小 K 尾块正收益）。
+- `docs/research/experiments/global_tile.md`：全局 tile 融合/调度/固定开销/PMU 定稿（full vs single gap 是斜率；fused 208×128×1152 +13.8%、1472×64×256 +10~16%；784×512×128 约 2× 异常待验证，建议 `kc<=32 && nc>=16` 或 `cs>=2048` 门控回退 V1；附单 session 门控预扫：M=208 N=512 下 K=64/512 慢、K=128/256 快，门控阈值待 3-session 确认）。
 ## 扩展说明（非提交路线）
 
-README 文末「扩展说明 / 附加探索（非提交路线）」附 TCM 可行性探索（赛题规则存在争议，仅可行性评估，未集成正式内核，不参与正式性能对比，不替换原有数据/内核/主结果）及 CMO / Zihintntl hint 探索结论（未设为默认路径）。完整实验报告见：https://my.feishu.cn/file/Pue9bn0MRoAYj2xuG5XcvxnQ6ud
+`docs/REPORT.md` 文末「扩展说明 / 附加探索（非提交路线）」附 TCM 可行性探索（赛题规则存在争议，仅可行性评估，未集成正式内核，不参与正式性能对比，不替换原有数据/内核/主结果）及 CMO / Zihintntl hint 探索结论（未设为默认路径）。完整实验报告见：https://my.feishu.cn/file/Pue9bn0MRoAYj2xuG5XcvxnQ6ud

@@ -25,9 +25,9 @@
 从性能项目根目录（`ai-software-stack-co-dev-program/performance/gemm-tiles-fan-wenjie/`）执行：
 
 ```bash
-bash support/bench/build_fp32.sh /tmp/fin_bench_final \
-    support/bench/bench_final.cc support/kernels/kernels_lm8.s \
-    support/kernels/kernels_f32_wide.s support/kernels/kernels_f32_small.s
+bash scripts/build_fp32.sh /tmp/fin_bench_final \
+    src/bench/bench_final.cc src/kernels/fp32/kernels_lm8.s \
+    src/kernels/fp32/kernels_f32_wide.s src/kernels/fp32/kernels_f32_small.s
 ```
 
 （`build_fp32.sh` 内的工具链 / `libspekernel.a` / `stage/libspert.so.1` 为构建机工作区绝对路径。）
@@ -329,10 +329,10 @@ kernel 计时不含 pack；pack 平均耗时如下。若真实调用中每个 GE
 
 ## 8. 产物、哈希与日志
 
-- 源码：`support/bench/bench_final.cc`。
-- 内核：`support/kernels/kernels_lm8.s`（`lm2c`）、`kernels_f32_wide.s`（`f32_wide4`）、`kernels_f32_small.s`（`f32s_small`）。
+- 源码：`src/bench/bench_final.cc`。
+- 内核：`src/kernels/fp32/kernels_lm8.s`（`lm2c`）、`kernels_f32_wide.s`（`f32_wide4`）、`kernels_f32_small.s`（`f32s_small`）。
 - 编译产物：`/tmp/fin_bench_final`（交叉编译输出，不随仓库提交；可按 §2.2 重建）。
-- 汇总脚本：`support/fp32/fin_aggregate.py`（读取本目录 `fin_s{1,2,3}.log`，生成 `fin_summary.json` 与 `fin_tables_generated.md`）。
+- 汇总脚本：`results/fp32/fin_aggregate.py`（读取本目录 `fin_s{1,2,3}.log`，生成 `fin_summary.json` 与 `fin_tables_generated.md`）。
 - 规范化结果：`fin_results.jsonl`、`fin_rounds.jsonl`、`fin_checks.jsonl`、`fin_summary.json`。
 - 原始板端日志：`fin_s1.log`、`fin_s2.log`、`fin_s3.log`。
 
@@ -340,7 +340,7 @@ SHA256：
 
 | 文件 | SHA256 |
 |---|---|
-| `support/bench/bench_final.cc` | `026f1df61ea497af9339b2d201f0046375cf3e6bb60e7948d2a6f45cb925ab19` |
+| `src/bench/bench_final.cc` | `026f1df61ea497af9339b2d201f0046375cf3e6bb60e7948d2a6f45cb925ab19` |
 | `fin_s1.log` | `4bd278cb028ca944d0a3857bb7d4cc8c39b33c9bc307d4202789205eb7649797` |
 | `fin_s2.log` | `40f46411d0e7b50a780a2b30154d335accbeaeabe1d4fad3b4406c2ed4ea31f4` |
 | `fin_s3.log` | `3174d8e73e10759871b4120adc7cbd65039d8c8d492b433700dae2a1af9ef25b` |
