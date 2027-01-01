@@ -30,6 +30,7 @@
 
 #include "spe_kernel_common_inner.h"
 #include "spe_kernel_cxx_v2.h"
+#include "kernel_select.h"
 
 using namespace mlir::speir;
 using namespace mlir::speir::spekernel;
@@ -168,6 +169,15 @@ static int run_shape(const std::string& session, const Shape& sh, int large_iter
            session.c_str(), static_cast<long long>(M), static_cast<long long>(N),
            static_cast<long long>(K), sh.large ? "true" : "false", iters, warmup, rounds,
            static_cast<long long>(out_pitch));
+    const auto policy_cached = gemm_select::select_fp32(M, N, K, true);
+    const auto policy_uncached = gemm_select::select_fp32(M, N, K, false);
+    printf("POLICY {\"session\":\"%s\",\"dtype\":\"fp32\",\"M\":%lld,\"N\":%lld,\"K\":%lld,"
+           "\"pack_cached\":true,\"selected\":\"%s\",\"cost_ns\":%.3f,"
+           "\"uncached_selected\":\"%s\",\"uncached_cost_ns\":%.3f}\n",
+           session.c_str(), static_cast<long long>(M), static_cast<long long>(N),
+           static_cast<long long>(K), gemm_select::name(policy_cached.kernel),
+           policy_cached.cost_ns, gemm_select::name(policy_uncached.kernel),
+           policy_uncached.cost_ns);
     fflush(stdout);
 
     // --- A100 core selection / affinity ---

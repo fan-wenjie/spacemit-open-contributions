@@ -162,7 +162,7 @@
 - **fp32 `lm2c` 寄存器分配**：向量 v0–v15 = 16 个 m2 累加器（左右两个 n32 panel × 8 行），v16–v23 /
   v24–v31 = B m8 双缓冲；标量 `f0–f7` / `f12–f19` = A 双 bank，`lo/hi` 两个常量 FPR。B 每个 kc 块
   8 个 k-slice 连续存放，一个 m8 `vle32` 覆盖 4 个 k-slice（1024 B），两条 m8 覆盖 8 个 k-slice 并与
-  FMA 窗口（8×4.01 = 32.08 cyc/k）重叠；pack 布局与流水证明见 §五。
+  FMA 窗口（8×4.01 = 32.08 cyc/k）重叠；pack 布局与流水证明见 §六。
 - **fp32 `f32s_small` 结构**：每 8×8 输出块把 4 个 k-slice 放进一个 32-lane fp32 向量（lane =
   [k0..k3]×8 列），A 按 8-lane 段复制广播、B 按列打包，`vfmacc.vv` 累加后做两级 `vslide`+`vfadd`
   水平归约，再写回 8×8 块；无需 B shuffle，适合 M,N≤16 的低算术强度形状。
@@ -182,7 +182,54 @@
 
 ---
 
-## 四、复现命令与文件说明
+## 四、内核选择策略与经验代价函数
+
+选择策略实现为头文件 `support/bench/kernel_select.h`（C++17，只依赖 `M/N/K` 与 pack 是否已缓存，不需要运行时 profile）。总原则是**先用硬件/布局硬约束过滤不可行候选，再在可行候选中最小化经验代价**；例如小 MN 的 `8×8` 形状不能套用 fp32 `lm2c` 的 8×64 shuffle/pack 路径，只能由 `f32s_small` 或 official 承担。三个 bench 会在 `SHAPE`/启动信息后打印 `POLICY {...}` 推荐结果，但**不裁剪**被测候选变体，以保持既有原始日志与同轮交错口径不变。
+
+### 4.1 fp32：硬约束 + 经验代价函数
+
+硬约束：
+
+- `lm2c` / `f32_wide4`：`M % 8 == 0 && N % 64 == 0 && K % 8 == 0`；
+- `f32s_small`：`M % 8 == 0 && N % 8 == 0 && M <= 16 && N <= 16`；
+- `official`：其余已校准形状（`M/N/K % 8 == 0`）的兜底。
+
+记 `n32 = ceil(M/8)·ceil(N/32)`、`n64 = ceil(M/8)·ceil(N/64)`、`n8 = ceil(M/8)·ceil(N/8)`，经验代价（ns）为：
+
+```text
+T_official  = 19.5 * n32 * K
+T_lm2c      = 29.0 * n64 * K + (未预打包 ? 1.21 * N * K : 0)
+T_f32_wide4 = 31.0 * n64 * K
+T_f32s_small= 150 + n8 * (120 + 5.8 * K)
+              + (未预打包 ? (32*M*K + 4*N*K) / 4.2 : 0)
+```
+
+- `pack_cached=true`（pack 已预打包/可缓存，对应本提交的 kernel-only 计时口径）：三个主形状与 `8×64×64` 选 `lm2c`，六个 `M,N≤16` 小形状选 `f32s_small`。
+- `pack_cached=false`（每次重新 pack）：`784×512×128`、`1472×64×256` 仍选 `lm2c`；`208×128×1152` 与 `8×64×64` 改选 `f32_wide4`；六个小形状因 `f32s_small` 自有 A/B pack 成本过大改选 `official`。
+- 该代价函数在 10 个已测 fp32 形状上与“实测总耗时最优”一致；`lm2c` 的 8×64 shuffle/pack 只适用于 `N%64==0` 的中大形状，小 MN 不进入该候选集合。
+
+### 4.2 fp16：`wide4` / `V1` / `V2` 选择规则
+
+正式提交的内核是 `p2b_ime2_wide4` 与 `p2b_ime2_v1`；`V2` 是独立实验分支，未包含在本提交的 `support/kernels/` 中。`select_fp16(M,N,K,v2_available)` 默认 `v2_available=false`（仅在提交的 wide4/V1 中选），集成 V2 实验内核后可置 `true` 启用完整三变体规则。记：
+
+```text
+nc32 = ceil(N/32),  nc16 = ceil(N/16)
+waste32 = nc32*32 - N,  waste16 = nc16*16 - N
+```
+
+规则按优先级：
+
+1. 小 N 填充：`nc16 == nc32 && waste16 < waste32 && K <= 128` → `V2`；
+2. 大输出/短 K 窄经验区：`M >= 512 && N >= 256 && K <= 256` → `V2`；
+3. 小 M、短 K、N=24..96：`M <= 8 && K == 128 && 24 <= N <= 96` → `wide4`；
+4. 极短 K 扩展：`K <= 64 && M >= 16 && N >= 64` → `wide4`；
+5. 默认 → `V1`。
+
+规则只使用 `M/N/K` 和宏块几何：33 个扫描/冒烟形状严格命中 30 个、按差距 `<3%` 视为 tie 的容差口径 33/33，6 个留出形状 6/6。`784×512×128` 不属于第 1 条小 N 填充规则（`N=512` 可被 32 整除，`nc16=32` 是 `nc32=16` 的 2 倍），而是第 2 条窄经验例外；现有证据把原因指向短 K 下 A 面板仅 4 KiB、V2 的 B m8 双缓冲/load 调度改善了重叠，但尚无独立 load/compute 探针或 PMU stall 分解证明，因此第 2 条只由 `784×512×128` 与 `512×256×256` 两个实测点支撑，应视为低置信度例外而非通用规则。
+
+---
+
+## 五、复现命令与文件说明
 
 **fp32**（在性能项目根目录 `ai-software-stack-co-dev-program/performance/gemm-tiles-fan-wenjie/` 执行）：
 
@@ -246,7 +293,7 @@ python3 build_v1_summary.py       # 读 logs/p2b_ime2_v1_*_s*.log → p2b_v1_sum
 ```
 support/
 ├── kernels/  kernels_lm8.s  kernels_f32_wide.s  kernels_f32_small.s  p2b_ime2_wide4.s  p2b_ime2_v1.s
-├── bench/    bench_final.cc  bench_p2b_ime2.cc  bench_p2b_ime2_v1.cc  build_fp32.sh  build_fp16.sh
+├── bench/    bench_final.cc  bench_p2b_ime2.cc  bench_p2b_ime2_v1.cc  kernel_select.h  build_fp32.sh  build_fp16.sh
 ├── fp32/     FINAL_BENCH.md  FORMAL_MODEL.md  PIPELINE_PROOF.md  fin_aggregate.py
 │             fin_s1.log fin_s2.log fin_s3.log  fin_results.jsonl  fin_rounds.jsonl
 │             fin_checks.jsonl  fin_summary.json
@@ -264,7 +311,7 @@ support/
 
 ---
 
-## 五、形式化文档索引
+## 六、形式化文档索引
 
 | 文档 | 内容 |
 |---|---|

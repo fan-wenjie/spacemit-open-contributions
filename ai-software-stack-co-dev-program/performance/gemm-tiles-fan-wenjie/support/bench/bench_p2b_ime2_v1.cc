@@ -25,6 +25,7 @@
 
 #include "spe_kernel_common_inner.h"
 #include "spe_kernel_cxx_v2.h"
+#include "kernel_select.h"
 
 using namespace mlir::speir;
 using namespace mlir::speir::spekernel;
@@ -223,6 +224,15 @@ int main(int argc, char** argv) {
 
     constexpr int MB = 16, NB = 32, KB = 8;
     const int64_t M = cfg.M, N = cfg.N, K = cfg.K;
+    const auto policy_submitted = gemm_select::select_fp16(M, N, K, false);
+    const auto policy_with_v2 = gemm_select::select_fp16(M, N, K, true);
+    printf("POLICY {\"dtype\":\"fp16\",\"M\":%lld,\"N\":%lld,\"K\":%lld,"
+           "\"v2_available\":false,\"selected_submitted\":\"%s\","
+           "\"selected_if_v2_available\":\"%s\"}\n",
+           static_cast<long long>(M), static_cast<long long>(N),
+           static_cast<long long>(K), gemm_select::name(policy_submitted.kernel),
+           gemm_select::name(policy_with_v2.kernel));
+    fflush(stdout);
     const int64_t kc = (K + KB - 1) / KB;
     const int64_t mc = (M + MB - 1) / MB;
     const int64_t nc = (N + NB - 1) / NB;

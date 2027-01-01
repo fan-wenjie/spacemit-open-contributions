@@ -131,6 +131,10 @@ fp16：
    充分/必要条件与板端实测对照。
 8. `support/fp16/FORMAL_MODEL_FP16.md`：数值语义等价与误差界（`smt.vfwmadot` 规范语义、`vpack`+
    `vfncvt.f.f.w` 收尾、Higham 型界）、`p2b_ime2_wide4` 性能模型与周期下界、Roofline、板端实测对照。
+9. 内核选择策略：新增 `support/bench/kernel_select.h`（C++17 header-only），先按布局硬约束过滤候选，再最小化
+   经验代价（fp32 覆盖 official/`lm2c`/`f32_wide4`/`f32s_small`，并区分 pack 是否已缓存）；fp16 提供
+   wide4/V1/V2 几何规则（V2 为未合入的实验候选，默认关闭）。README §四给出公式、资格约束、选择示例、
+   `784×512×128` 窄经验例外说明及规则命中统计；三个 bench 打印 `POLICY` 推荐但不裁剪被测候选。
 
 ## 带宽 / Roofline
 
