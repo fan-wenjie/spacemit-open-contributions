@@ -1,0 +1,1326 @@
+CMake Error: CMAKE_C_COMPILER not set, after EnableLanguage
+CMake Error: CMAKE_CXX_COMPILER not set, after EnableLanguage
+-- Configuring incomplete, errors occurred!
+You have changed variables that require your cache to be deleted.
+Configure will be re-run and you may have to reset some variables.
+The following variables have changed:
+CMAKE_TOOLCHAIN_FILE= cmake/linux_riscv64.toolchain.cmake
+
+-- Found PkgConfig: /usr/bin/pkg-config (found version "0.29.2")
+-- The C compiler identification is GNU 14.3.0
+-- The CXX compiler identification is GNU 14.3.0
+-- The ASM compiler identification is GNU
+-- Found assembler: /home/user/Doubao/chats/38462875178598402/k3-toolchain/spacemit-toolchain-linux-glibc-x86_64-v1.1.2/bin/riscv64-unknown-linux-gnu-gcc
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Check for working C compiler: /home/user/Doubao/chats/38462875178598402/k3-toolchain/spacemit-toolchain-linux-glibc-x86_64-v1.1.2/bin/riscv64-unknown-linux-gnu-gcc - skipped
+-- Detecting C compile features
+-- Detecting C compile features - done
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /home/user/Doubao/chats/38462875178598402/k3-toolchain/spacemit-toolchain-linux-glibc-x86_64-v1.1.2/bin/riscv64-unknown-linux-gnu-g++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Performing Test SPINE_COMPILER_SUPPORT_RISCV_DEFINE_FLOAT16
+-- Performing Test SPINE_COMPILER_SUPPORT_RISCV_DEFINE_FLOAT16 - Success
+-- Performing Test SPINE_COMPILER_SUPPORT_RISCV_DEFINE_RVV
+-- Performing Test SPINE_COMPILER_SUPPORT_RISCV_DEFINE_RVV - Success
+-- Performing Test SPINE_COMPILER_SUPPORT_RISCV_SPACEMIT_IME1
+-- Performing Test SPINE_COMPILER_SUPPORT_RISCV_SPACEMIT_IME1 - Success
+-- Performing Test SPINE_COMPILER_SUPPORT_RISCV_SPACEMIT_VMADOT_S4
+-- Performing Test SPINE_COMPILER_SUPPORT_RISCV_SPACEMIT_VMADOT_S4 - Success
+-- Performing Test SPINE_COMPILER_SUPPORT_RISCV_SPACEMIT_VMADOT_S8
+-- Performing Test SPINE_COMPILER_SUPPORT_RISCV_SPACEMIT_VMADOT_S8 - Success
+-- Performing Test SPINE_COMPILER_SUPPORT_RISCV_SPACEMIT_VFWMADOT_FP16
+-- Performing Test SPINE_COMPILER_SUPPORT_RISCV_SPACEMIT_VFWMADOT_FP16 - Success
+-- Performing Test SPINE_COMPILER_SUPPORT_RISCV_SPACEMIT_VMADOT_HP_S4
+-- Performing Test SPINE_COMPILER_SUPPORT_RISCV_SPACEMIT_VMADOT_HP_S4 - Success
+-- Performing Test SPINE_COMPILER_SUPPORT_RISCV_SPACEMIT_VMADOT_HP_S8
+-- Performing Test SPINE_COMPILER_SUPPORT_RISCV_SPACEMIT_VMADOT_HP_S8 - Success
+-- Performing Test SPINE_COMPILER_SUPPORT_RISCV_SPACEMIT_VMADOTN
+-- Performing Test SPINE_COMPILER_SUPPORT_RISCV_SPACEMIT_VMADOTN - Success
+-- Performing Test SPINE_COMPILER_SUPPORT_RISCV_SPACEMIT_VPACK
+-- Performing Test SPINE_COMPILER_SUPPORT_RISCV_SPACEMIT_VPACK - Success
+-- Performing Test SPINE_COMPILER_SUPPORT_RISCV_SPACEMIT_VUPACK
+-- Performing Test SPINE_COMPILER_SUPPORT_RISCV_SPACEMIT_VUPACK - Success
+-- Performing Test SPINE_COMPILER_SUPPORT_RISCV_SPACEMIT_VNSPACK
+-- Performing Test SPINE_COMPILER_SUPPORT_RISCV_SPACEMIT_VNSPACK - Success
+-- RVV support enabled
+-- SpacemiT SPE_ARCH_IME1 support enabled
+-- SpacemiT SPE_ARCH_IME2 support enabled
+-- Found Git: /usr/bin/git (found version "2.34.1")
+-- Google Benchmark version: v1.8.5, normalized to 1.8.5
+-- Looking for shm_open in rt
+-- Looking for shm_open in rt - found
+-- Performing Test HAVE_CXX_FLAG_WALL
+-- Performing Test HAVE_CXX_FLAG_WALL - Success
+-- Performing Test HAVE_CXX_FLAG_WEXTRA
+-- Performing Test HAVE_CXX_FLAG_WEXTRA - Success
+-- Performing Test HAVE_CXX_FLAG_WSHADOW
+-- Performing Test HAVE_CXX_FLAG_WSHADOW - Success
+-- Performing Test HAVE_CXX_FLAG_WFLOAT_EQUAL
+-- Performing Test HAVE_CXX_FLAG_WFLOAT_EQUAL - Success
+-- Performing Test HAVE_CXX_FLAG_WOLD_STYLE_CAST
+-- Performing Test HAVE_CXX_FLAG_WOLD_STYLE_CAST - Success
+-- Performing Test HAVE_CXX_FLAG_WCONVERSION
+-- Performing Test HAVE_CXX_FLAG_WCONVERSION - Success
+-- Performing Test HAVE_CXX_FLAG_WERROR
+-- Performing Test HAVE_CXX_FLAG_WERROR - Success
+-- Performing Test HAVE_CXX_FLAG_WSUGGEST_OVERRIDE
+-- Performing Test HAVE_CXX_FLAG_WSUGGEST_OVERRIDE - Success
+-- Performing Test HAVE_CXX_FLAG_PEDANTIC
+-- Performing Test HAVE_CXX_FLAG_PEDANTIC - Success
+-- Performing Test HAVE_CXX_FLAG_PEDANTIC_ERRORS
+-- Performing Test HAVE_CXX_FLAG_PEDANTIC_ERRORS - Success
+-- Performing Test HAVE_CXX_FLAG_WSHORTEN_64_TO_32
+-- Performing Test HAVE_CXX_FLAG_WSHORTEN_64_TO_32 - Failed
+-- Performing Test HAVE_CXX_FLAG_FSTRICT_ALIASING
+-- Performing Test HAVE_CXX_FLAG_FSTRICT_ALIASING - Success
+-- Performing Test HAVE_CXX_FLAG_WNO_DEPRECATED_DECLARATIONS
+-- Performing Test HAVE_CXX_FLAG_WNO_DEPRECATED_DECLARATIONS - Success
+-- Performing Test HAVE_CXX_FLAG_WNO_DEPRECATED
+-- Performing Test HAVE_CXX_FLAG_WNO_DEPRECATED - Success
+-- Performing Test HAVE_CXX_FLAG_WSTRICT_ALIASING
+-- Performing Test HAVE_CXX_FLAG_WSTRICT_ALIASING - Success
+-- Performing Test HAVE_CXX_FLAG_WD654
+-- Performing Test HAVE_CXX_FLAG_WD654 - Failed
+-- Performing Test HAVE_CXX_FLAG_WTHREAD_SAFETY
+-- Performing Test HAVE_CXX_FLAG_WTHREAD_SAFETY - Failed
+-- Performing Test HAVE_CXX_FLAG_COVERAGE
+-- Performing Test HAVE_CXX_FLAG_COVERAGE - Success
+-- Cross-compiling to test HAVE_STD_REGEX
+CMake Warning at build/rv64-gcc112/_deps/google_benchmark-src/cmake/CXXFeatureCheck.cmake:49 (message):
+  If you see build failures due to cross compilation, try setting
+  HAVE_STD_REGEX to 0
+Call Stack (most recent call first):
+  build/rv64-gcc112/_deps/google_benchmark-src/CMakeLists.txt:308 (cxx_feature_check)
+
+
+-- Performing Test HAVE_STD_REGEX -- success
+-- Cross-compiling to test HAVE_GNU_POSIX_REGEX
+-- Performing Test HAVE_GNU_POSIX_REGEX -- failed to compile
+-- Cross-compiling to test HAVE_POSIX_REGEX
+CMake Warning at build/rv64-gcc112/_deps/google_benchmark-src/cmake/CXXFeatureCheck.cmake:49 (message):
+  If you see build failures due to cross compilation, try setting
+  HAVE_POSIX_REGEX to 0
+Call Stack (most recent call first):
+  build/rv64-gcc112/_deps/google_benchmark-src/CMakeLists.txt:310 (cxx_feature_check)
+
+
+-- Performing Test HAVE_POSIX_REGEX -- success
+-- Cross-compiling to test HAVE_STEADY_CLOCK
+CMake Warning at build/rv64-gcc112/_deps/google_benchmark-src/cmake/CXXFeatureCheck.cmake:49 (message):
+  If you see build failures due to cross compilation, try setting
+  HAVE_STEADY_CLOCK to 0
+Call Stack (most recent call first):
+  build/rv64-gcc112/_deps/google_benchmark-src/CMakeLists.txt:319 (cxx_feature_check)
+
+
+-- Performing Test HAVE_STEADY_CLOCK -- success
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD - Success
+-- Found Threads: TRUE
+-- Cross-compiling to test HAVE_PTHREAD_AFFINITY
+CMake Warning at build/rv64-gcc112/_deps/google_benchmark-src/cmake/CXXFeatureCheck.cmake:49 (message):
+  If you see build failures due to cross compilation, try setting
+  HAVE_PTHREAD_AFFINITY to 0
+Call Stack (most recent call first):
+  build/rv64-gcc112/_deps/google_benchmark-src/CMakeLists.txt:323 (cxx_feature_check)
+
+
+-- Performing Test HAVE_PTHREAD_AFFINITY -- success
+-- Configuring done (62.5s)
+-- Generating done (1.7s)
+-- Build files have been written to: /home/user/Doubao/chats/38462875178598402/official-spine-kernel/build/rv64-gcc112
+[0/2] Re-checking globbed directories...
+[1/213] Building CXX object src/CMakeFiles/spekernel.dir/__/utils/spe_log.cc.o
+[2/213] Building CXX object src/CMakeFiles/spekernel.dir/spe_kernel_cxx_helper.cc.o
+[3/213] Building CXX object src/scalar/CMakeFiles/spine_kernel_scalar.dir/spe_dequantize_2d.cc.o
+[4/213] Building CXX object src/scalar/CMakeFiles/spine_kernel_scalar.dir/spe_im2col_2d_nc.cc.o
+[5/213] Building CXX object src/scalar/CMakeFiles/spine_kernel_scalar.dir/spe_im2col.cc.o
+[6/213] Building CXX object src/scalar/CMakeFiles/spine_kernel_scalar.dir/spe_direct_conv2d.cc.o
+[7/213] Building CXX object src/scalar/CMakeFiles/spine_kernel_scalar.dir/spe_binary_2d.cc.o
+[8/213] Building CXX object src/scalar/CMakeFiles/spine_kernel_scalar.dir/spe_dense_kchunk.cc.o
+[9/213] Building CXX object src/scalar/CMakeFiles/spine_kernel_scalar.dir/spe_direct_conv2d_quantize_channel.cc.o
+[10/213] Building CXX object src/scalar/CMakeFiles/spine_kernel_scalar.dir/spe_binary_2d_quantize.cc.o
+[11/213] Building CXX object src/scalar/CMakeFiles/spine_kernel_scalar.dir/spe_col2im_2d_nc.cc.o
+[12/213] Building CXX object src/scalar/CMakeFiles/spine_kernel_scalar.dir/spe_clip_2d.cc.o
+[13/213] Building CXX object src/scalar/CMakeFiles/spine_kernel_scalar.dir/spe_concat.cc.o
+[14/213] Building CXX object src/scalar/CMakeFiles/spine_kernel_scalar.dir/spe_cast_2d.cc.o
+[15/213] Building CXX object src/scalar/CMakeFiles/spine_kernel_scalar.dir/spe_conv2d_direct_pack.cc.o
+[16/213] Building CXX object src/scalar/CMakeFiles/spine_kernel_scalar.dir/spe_concat_quantize.cc.o
+[17/213] Building CXX object src/scalar/CMakeFiles/spine_kernel_scalar.dir/spe_conv2d_dw_nc.cc.o
+[18/213] Building CXX object src/scalar/CMakeFiles/spine_kernel_scalar.dir/spe_conv2d_dw_pack_weight.cc.o
+[19/213] Building CXX object src/scalar/CMakeFiles/spine_kernel_scalar.dir/spe_conv2d_gdw_pack_weight.cc.o
+[20/213] Building CXX object src/scalar/CMakeFiles/spine_kernel_scalar.dir/spe_conv2d_transpose_finalize_quantize.cc.o
+[21/213] Building CXX object src/scalar/CMakeFiles/spine_kernel_scalar.dir/spe_conv2d_transpose_finalize.cc.o
+[22/213] Building CXX object src/scalar/CMakeFiles/spine_kernel_scalar.dir/spe_conv2d_gdw_nc.cc.o
+[23/213] Building CXX object src/scalar/CMakeFiles/spine_kernel_scalar.dir/spe_im2col_pack_v2.cc.o
+[24/213] Building CXX object src/scalar/CMakeFiles/spine_kernel_scalar.dir/spe_memcpy2d.cc.o
+[25/213] Building CXX object src/scalar/CMakeFiles/spine_kernel_scalar.dir/spe_memory.cc.o
+[26/213] Building CXX object src/scalar/CMakeFiles/spine_kernel_scalar.dir/spe_mmt4d_add_quantize_v2.cc.o
+[27/213] Building CXX object src/scalar/CMakeFiles/spine_kernel_scalar.dir/spe_mmt4d_add_v2.cc.o
+[28/213] Building CXX object src/scalar/CMakeFiles/spine_kernel_scalar.dir/spe_mmt4d_quantize_x4x4.cc.o
+[29/213] Building CXX object src/scalar/CMakeFiles/spine_kernel_scalar.dir/spe_mmt4d_quantize_x4x4_hp.cc.o
+[30/213] Building CXX object src/scalar/CMakeFiles/spine_kernel_scalar.dir/spe_mmt4d_quantize_v2.cc.o
+[31/213] Building CXX object src/scalar/CMakeFiles/spine_kernel_scalar.dir/spe_mmt4d_quantize_x8x4.cc.o
+[32/213] Building CXX object src/scalar/CMakeFiles/spine_kernel_scalar.dir/spe_mmt4d_repack.cc.o
+[33/213] Building CXX object src/scalar/CMakeFiles/spine_kernel_scalar.dir/spe_mmt4d_repack_quantize.cc.o
+[34/213] Building CXX object src/scalar/CMakeFiles/spine_kernel_scalar.dir/spe_norm_nc.cc.o
+[35/213] Building CXX object src/scalar/CMakeFiles/spine_kernel_scalar.dir/spe_mmt4d_v2.cc.o
+[36/213] Building CXX object src/scalar/CMakeFiles/spine_kernel_scalar.dir/spe_pack_slide_v2.cc.o
+[37/213] Building CXX object src/scalar/CMakeFiles/spine_kernel_scalar.dir/spe_pad.cc.o
+[38/213] Building CXX object src/scalar/CMakeFiles/spine_kernel_scalar.dir/spe_pack_v2.cc.o
+[39/213] Building CXX object src/scalar/CMakeFiles/spine_kernel_scalar.dir/spe_patch_embedding_pack_3d_v2.cc.o
+[40/213] Building CXX object src/scalar/CMakeFiles/spine_kernel_scalar.dir/spe_permute.cc.o
+[41/213] Building CXX object src/scalar/CMakeFiles/spine_kernel_scalar.dir/spe_permute_3d.cc.o
+[42/213] Building CXX object src/scalar/CMakeFiles/spine_kernel_scalar.dir/spe_pool2d_avg_nc.cc.o
+[43/213] Building CXX object src/scalar/CMakeFiles/spine_kernel_scalar.dir/spe_poolnd_nc.cc.o
+[44/213] Building CXX object src/scalar/CMakeFiles/spine_kernel_scalar.dir/spe_pool2d_max_nc.cc.o
+[45/213] Building CXX object src/scalar/CMakeFiles/spine_kernel_scalar.dir/spe_quantize_2d.cc.o
+[46/213] Building CXX object src/scalar/CMakeFiles/spine_kernel_scalar.dir/spe_reduce_quantize.cc.o
+[47/213] Building CXX object src/scalar/CMakeFiles/spine_kernel_scalar.dir/spe_pool2d_quantize_nc.cc.o
+[48/213] Building CXX object src/scalar/CMakeFiles/spine_kernel_scalar.dir/spe_reduce.cc.o
+[49/213] Building CXX object src/scalar/CMakeFiles/spine_kernel_scalar.dir/spe_repack.cc.o
+[50/213] Building CXX object src/scalar/CMakeFiles/spine_kernel_scalar.dir/spe_resize1d.cc.o
+[51/213] Building CXX object src/scalar/CMakeFiles/spine_kernel_scalar.dir/spe_requantize_2d.cc.o
+[52/213] Building CXX object src/scalar/CMakeFiles/spine_kernel_scalar.dir/spe_resize2d_linear_nc.cc.o
+[53/213] Building CXX object src/scalar/CMakeFiles/spine_kernel_scalar.dir/spe_resize2d_nearest_nc.cc.o
+[54/213] Building CXX object src/scalar/CMakeFiles/spine_kernel_scalar.dir/spe_resize3d.cc.o
+[55/213] Building CXX object src/scalar/CMakeFiles/spine_kernel_scalar.dir/spe_rotary_embedding.cc.o
+[56/213] Building CXX object src/scalar/CMakeFiles/spine_kernel_scalar.dir/spe_shuffle_pack_x4.cc.o
+[57/213] Building CXX object src/scalar/CMakeFiles/spine_kernel_scalar.dir/spe_softmax.cc.o
+[58/213] Building CXX object src/scalar/CMakeFiles/spine_kernel_scalar.dir/spe_tile_cpy_nc.cc.o
+[59/213] Building CXX object src/scalar/CMakeFiles/spine_kernel_scalar.dir/spe_split.cc.o
+[60/213] Building CXX object src/scalar/CMakeFiles/spine_kernel_scalar.dir/spe_unpack.cc.o
+[61/213] Building CXX object src/scalar/CMakeFiles/spine_kernel_scalar.dir/spe_unary_2d.cc.o
+[62/213] Building CXX object src/scalar/CMakeFiles/spine_kernel_scalar.dir/spe_unary_2d_quantize.cc.o
+[63/213] Building CXX object benchmarks/CMakeFiles/spine_bench.dir/kernels/bench_mmt4d_transb.cc.o
+[64/213] Building CXX object src/rvv/CMakeFiles/spine_kernel_rvv.dir/spe_binary_2d.cc.o
+[65/213] Building CXX object src/rvv/CMakeFiles/spine_kernel_rvv.dir/spe_binary_2d_quantize.cc.o
+[66/213] Building CXX object src/rvv/CMakeFiles/spine_kernel_rvv.dir/spe_clip_2d.cc.o
+[67/213] Building CXX object src/rvv/CMakeFiles/spine_kernel_rvv.dir/spe_cast_2d.cc.o
+[68/213] Building CXX object src/rvv/CMakeFiles/spine_kernel_rvv.dir/spe_conv2d_direct_pack.cc.o
+[69/213] Building CXX object src/rvv/CMakeFiles/spine_kernel_rvv.dir/spe_col2im_2d_nc.cc.o
+[70/213] Building CXX object src/rvv/CMakeFiles/spine_kernel_rvv.dir/spe_conv2d_gdw_nc.cc.o
+[71/213] Building CXX object src/rvv/CMakeFiles/spine_kernel_rvv.dir/spe_conv2d_gdw_quantize_nc.cc.o
+[72/213] Building CXX object src/rvv/CMakeFiles/spine_kernel_rvv.dir/spe_conv2d_transpose_finalize_quantize.cc.o
+[73/213] Building CXX object src/rvv/CMakeFiles/spine_kernel_rvv.dir/spe_conv2d_transpose_finalize.cc.o
+[74/213] Building CXX object src/rvv/CMakeFiles/spine_kernel_rvv.dir/spe_dequantize_2d.cc.o
+[75/213] Building CXX object src/rvv/CMakeFiles/spine_kernel_rvv.dir/spe_conv2d_dw_quantize_nc.cc.o
+[76/213] Building CXX object src/rvv/CMakeFiles/spine_kernel_rvv.dir/spe_dense_kchunk.cc.o
+[77/213] Building CXX object src/rvv/CMakeFiles/spine_kernel_rvv.dir/spe_fill_n.cc.o
+[78/213] Building CXX object src/rvv/CMakeFiles/spine_kernel_rvv.dir/spe_im2col.cc.o
+[79/213] Building CXX object src/rvv/CMakeFiles/spine_kernel_rvv.dir/spe_im2col_pack.cc.o
+[80/213] Building CXX object src/rvv/CMakeFiles/spine_kernel_rvv.dir/spe_conv2d_dw_nc.cc.o
+[81/213] Building CXX object src/rvv/CMakeFiles/spine_kernel_rvv.dir/spe_im2col_2d_nc.cc.o
+[82/213] Building CXX object src/rvv/CMakeFiles/spine_kernel_rvv.dir/spe_im2col_pack_v2.cc.o
+[83/213] Building CXX object src/rvv/CMakeFiles/spine_kernel_rvv.dir/spe_memcpy.cc.o
+[84/213] Building CXX object src/rvv/CMakeFiles/spine_kernel_rvv.dir/spe_memcpy2d.cc.o
+[85/213] Building CXX object src/rvv/CMakeFiles/spine_kernel_rvv.dir/spe_mmt4d_add_v2.cc.o
+[86/213] Building CXX object src/rvv/CMakeFiles/spine_kernel_rvv.dir/spe_mmt4d_v2.cc.o
+[87/213] Building CXX object src/rvv/CMakeFiles/spine_kernel_rvv.dir/spe_pack_slide_v2.cc.o
+[88/213] Building CXX object src/rvv/CMakeFiles/spine_kernel_rvv.dir/spe_norm_nc.cc.o
+[89/213] Building CXX object src/rvv/CMakeFiles/spine_kernel_rvv.dir/spe_pack_slide_x8.cc.o
+[90/213] Building CXX object src/rvv/CMakeFiles/spine_kernel_rvv.dir/spe_pack_v2.cc.o
+[91/213] Building CXX object src/rvv/CMakeFiles/spine_kernel_rvv.dir/spe_pack_x16.cc.o
+[92/213] Building CXX object src/rvv/CMakeFiles/spine_kernel_rvv.dir/spe_pack_x32.cc.o
+[93/213] Building CXX object src/rvv/CMakeFiles/spine_kernel_rvv.dir/spe_pack_x8.cc.o
+[94/213] Building CXX object src/rvv/CMakeFiles/spine_kernel_rvv.dir/spe_permute.cc.o
+[95/213] Building CXX object src/rvv/CMakeFiles/spine_kernel_rvv.dir/spe_poolnd_nc.cc.o
+[96/213] Building CXX object src/rvv/CMakeFiles/spine_kernel_rvv.dir/spe_pool2d_avg_quantize_nc.cc.o
+[97/213] Building CXX object src/rvv/CMakeFiles/spine_kernel_rvv.dir/spe_quantize_2d.cc.o
+[98/213] Building CXX object src/rvv/CMakeFiles/spine_kernel_rvv.dir/spe_pool2d_avg_nc.cc.o
+[99/213] Building CXX object src/rvv/CMakeFiles/spine_kernel_rvv.dir/spe_pool2d_max_nc.cc.o
+[100/213] Building CXX object src/rvv/CMakeFiles/spine_kernel_rvv.dir/spe_reduce.cc.o
+[101/213] Building CXX object src/rvv/CMakeFiles/spine_kernel_rvv.dir/spe_reduce_quantize.cc.o
+[102/213] Building CXX object src/rvv/CMakeFiles/spine_kernel_rvv.dir/spe_repack.cc.o
+[103/213] Building CXX object src/rvv/CMakeFiles/spine_kernel_rvv.dir/spe_resize1d.cc.o
+[104/213] Building CXX object src/rvv/CMakeFiles/spine_kernel_rvv.dir/spe_requantize_2d.cc.o
+[105/213] Building CXX object src/rvv/CMakeFiles/spine_kernel_rvv.dir/spe_resize2d_linear_nc.cc.o
+[106/213] Building CXX object src/rvv/CMakeFiles/spine_kernel_rvv.dir/spe_resize2d_nearest_nc.cc.o
+[107/213] Building CXX object src/rvv/CMakeFiles/spine_kernel_rvv.dir/spe_resize3d.cc.o
+[108/213] Building CXX object src/rvv/CMakeFiles/spine_kernel_rvv.dir/spe_rotary_embedding.cc.o
+[109/213] Building CXX object src/rvv/CMakeFiles/spine_kernel_rvv.dir/spe_softmax.cc.o
+[110/213] Building CXX object src/rvv/CMakeFiles/spine_kernel_rvv.dir/spe_tile_cpy_nc.cc.o
+[111/213] Building CXX object src/ime1/CMakeFiles/spine_kernel_ime1.dir/spe_dense_kchunk_i8.cc.o
+[112/213] Building CXX object src/rvv/CMakeFiles/spine_kernel_rvv.dir/spe_unary_2d.cc.o
+[113/213] Building CXX object src/rvv/CMakeFiles/spine_kernel_rvv.dir/spe_unary_2d_quantize.cc.o
+[114/213] Building CXX object src/ime1/CMakeFiles/spine_kernel_ime1.dir/spe_direct_conv2d_quantize_channel.cc.o
+[115/213] Building CXX object src/ime1/CMakeFiles/spine_kernel_ime1.dir/spe_direct_conv2d_quantize_channel_x8x8_stride1.cc.o
+[116/213] Building CXX object src/ime1/CMakeFiles/spine_kernel_ime1.dir/spe_direct_conv2d_quantize_channel_x8x8_stride2.cc.o
+[117/213] Building CXX object src/ime1/CMakeFiles/spine_kernel_ime1.dir/spe_mmt4d_add_quantize_v2.cc.o
+[118/213] Building CXX object src/ime1/CMakeFiles/spine_kernel_ime1.dir/spe_mmt4d_quantize_v2.cc.o
+[119/213] Building CXX object src/ime2/CMakeFiles/spine_kernel_ime2.dir/spe_concat.cc.o
+[120/213] Building CXX object src/ime2/CMakeFiles/spine_kernel_ime2.dir/spe_conv2d_direct_pack.cc.o
+[121/213] Building CXX object src/ime1/CMakeFiles/spine_kernel_ime1.dir/spe_mmt4d_quantize_x8x8_requant.cc.o
+[122/213] Building CXX object src/ime2/CMakeFiles/spine_kernel_ime2.dir/spe_concat_quantize.cc.o
+[123/213] Building CXX object src/ime2/CMakeFiles/spine_kernel_ime2.dir/spe_dense_kchunk_i8.cc.o
+[124/213] Building CXX object src/ime2/CMakeFiles/spine_kernel_ime2.dir/spe_dense_kchunk_f16.cc.o
+[125/213] Building CXX object src/ime2/CMakeFiles/spine_kernel_ime2.dir/spe_direct_conv2d_f16f16.cc.o
+[126/213] Building CXX object src/ime2/CMakeFiles/spine_kernel_ime2.dir/spe_direct_conv2d_quantize_channel.cc.o
+[127/213] Building CXX object src/ime2/CMakeFiles/spine_kernel_ime2.dir/spe_direct_conv2d_quantize_channel_1xn.cc.o
+[128/213] Building CXX object src/ime2/CMakeFiles/spine_kernel_ime2.dir/spe_direct_conv2d_quantize_channel_x8x8.cc.o
+[129/213] Building CXX object src/ime2/CMakeFiles/spine_kernel_ime2.dir/spe_im2col_pack_x16.cc.o
+[130/213] Building CXX object src/ime2/CMakeFiles/spine_kernel_ime2.dir/spe_im2col_pack_v2.cc.o
+[131/213] Building CXX object src/ime2/CMakeFiles/spine_kernel_ime2.dir/spe_mmt4d_add_quantize_v2.cc.o
+[132/213] Building CXX object src/ime2/CMakeFiles/spine_kernel_ime2.dir/spe_im2col_pack_x8.cc.o
+[133/213] Building CXX object src/ime2/CMakeFiles/spine_kernel_ime2.dir/spe_mmt4d_add_v2.cc.o
+[134/213] Building CXX object src/ime2/CMakeFiles/spine_kernel_ime2.dir/spe_mmt4d_quantize_v2.cc.o
+[135/213] Building CXX object src/ime2/CMakeFiles/spine_kernel_ime2.dir/spe_mmt4d_quantize_x4x4.cc.o
+[136/213] Building CXX object src/ime2/CMakeFiles/spine_kernel_ime2.dir/spe_mmt4d_quantize_x4x4_hp.cc.o
+[137/213] Building CXX object src/ime2/CMakeFiles/spine_kernel_ime2.dir/spe_mmt4d_quantize_x8x4.cc.o
+[138/213] Building CXX object src/ime2/CMakeFiles/spine_kernel_ime2.dir/spe_mmt4d_quantize_x8x8_hp.cc.o
+[139/213] Building CXX object src/ime2/CMakeFiles/spine_kernel_ime2.dir/spe_mmt4d_quantize_x8x8.cc.o
+[140/213] Building CXX object src/ime2/CMakeFiles/spine_kernel_ime2.dir/spe_mmt4d_repack.cc.o
+[141/213] Building CXX object src/ime2/CMakeFiles/spine_kernel_ime2.dir/spe_mmt4d_repack_quantize.cc.o
+[142/213] Building CXX object src/ime2/CMakeFiles/spine_kernel_ime2.dir/spe_mmt4d_repack_quantize_x8x8.cc.o
+[143/213] Building CXX object src/ime2/CMakeFiles/spine_kernel_ime2.dir/spe_mmt4d_repack_quantize_x8x8_hp.cc.o
+[144/213] Building CXX object src/ime2/CMakeFiles/spine_kernel_ime2.dir/spe_mmt4d_v2.cc.o
+[145/213] Building CXX object src/ime2/CMakeFiles/spine_kernel_ime2.dir/spe_pack.cc.o
+[146/213] Building CXX object src/ime2/CMakeFiles/spine_kernel_ime2.dir/spe_pack_slide_v2.cc.o
+[147/213] Building CXX object src/ime2/CMakeFiles/spine_kernel_ime2.dir/spe_pack_slide.cc.o
+[148/213] Building CXX object src/ime2/CMakeFiles/spine_kernel_ime2.dir/spe_pack_dnn_32x8.cc.o
+[149/213] Building CXX object src/ime2/CMakeFiles/spine_kernel_ime2.dir/spe_pack_v2.cc.o
+[150/213] Building CXX object src/ime2/CMakeFiles/spine_kernel_ime2.dir/spe_patch_embedding_pack_3d_v2.cc.o
+[151/213] Building CXX object benchmarks/CMakeFiles/spine_bench.dir/bench_main.cc.o
+[152/213] Building CXX object src/ime2/CMakeFiles/spine_kernel_ime2.dir/spe_permute_3d.cc.o
+[153/213] Building CXX object src/ime2/CMakeFiles/spine_kernel_ime2.dir/spe_split.cc.o
+[154/213] Building CXX object src/ime2/CMakeFiles/spine_kernel_ime2.dir/spe_shuffle_pack_x4.cc.o
+[155/213] Building CXX object src/ime2/CMakeFiles/spine_kernel_ime2.dir/spe_unpack_x8.cc.o
+[156/213] Building CXX object src/ime2/CMakeFiles/spine_kernel_ime2.dir/spe_permute.cc.o
+[157/213] Building CXX object benchmarks/CMakeFiles/spine_bench.dir/bench_util.cc.o
+[158/213] Building CXX object benchmarks/CMakeFiles/spine_bench.dir/kernels/bench_2d.cc.o
+[159/213] Linking CXX static library src/libspekernel.a
+[160/213] Building CXX object benchmarks/CMakeFiles/spine_bench.dir/kernels/bench_concat.cc.o
+[161/213] Building CXX object benchmarks/CMakeFiles/spine_bench.dir/kernels/bench_concat_quantize.cc.o
+[162/213] Building CXX object benchmarks/CMakeFiles/spine_bench.dir/kernels/bench_direct_conv2d_quantize_channel.cc.o
+[163/213] Building CXX object benchmarks/CMakeFiles/spine_bench.dir/kernels/bench_direct_conv2d_quantize_channel_1xn.cc.o
+[164/213] Building CXX object benchmarks/CMakeFiles/spine_bench.dir/kernels/bench_direct_conv2d.cc.o
+[165/213] Building CXX object benchmarks/CMakeFiles/spine_bench.dir/kernels/bench_im2col_pack_2d.cc.o
+[166/213] Building CXX object benchmarks/CMakeFiles/spine_bench.dir/kernels/bench_direct_conv2d_quantize_channel_x8x8.cc.o
+/home/user/Doubao/chats/38462875178598402/official-spine-kernel/benchmarks/kernels/bench_direct_conv2d_quantize_channel_x8x8.cc: In function 'void bench_direct_conv2d_quantize_channel_x8x8_k5s1d1(benchmark::State&)':
+/home/user/Doubao/chats/38462875178598402/official-spine-kernel/benchmarks/kernels/bench_direct_conv2d_quantize_channel_x8x8.cc:29:29: warning: 'typename std::enable_if<(std::is_trivially_copyable<_Tp>::value && (sizeof (Tp) <= sizeof (Tp*)))>::type benchmark::DoNotOptimize(const Tp&) [with Tp = long int; typename std::enable_if<(std::is_trivially_copyable<_Tp>::value && (sizeof (Tp) <= sizeof (Tp*)))>::type = void]' is deprecated: The const-ref version of this method can permit undesired compiler optimizations in benchmarks [-Wdeprecated-declarations]
+   29 |     benchmark::DoNotOptimize(b);
+      |     ~~~~~~~~~~~~~~~~~~~~~~~~^~~
+In file included from /home/user/Doubao/chats/38462875178598402/official-spine-kernel/benchmarks/include/bench_util.h:7,
+                 from /home/user/Doubao/chats/38462875178598402/official-spine-kernel/benchmarks/kernels/bench_direct_conv2d_quantize_channel_x8x8.cc:5:
+/home/user/Doubao/chats/38462875178598402/official-spine-kernel/build/rv64-gcc112/_deps/google_benchmark-src/include/benchmark/benchmark.h:519:5: note: declared here
+  519 |     DoNotOptimize(Tp const& value) {
+      |     ^~~~~~~~~~~~~
+/home/user/Doubao/chats/38462875178598402/official-spine-kernel/benchmarks/kernels/bench_direct_conv2d_quantize_channel_x8x8.cc:30:29: warning: 'typename std::enable_if<(std::is_trivially_copyable<_Tp>::value && (sizeof (Tp) <= sizeof (Tp*)))>::type benchmark::DoNotOptimize(const Tp&) [with Tp = long int; typename std::enable_if<(std::is_trivially_copyable<_Tp>::value && (sizeof (Tp) <= sizeof (Tp*)))>::type = void]' is deprecated: The const-ref version of this method can permit undesired compiler optimizations in benchmarks [-Wdeprecated-declarations]
+   30 |     benchmark::DoNotOptimize(h);
+      |     ~~~~~~~~~~~~~~~~~~~~~~~~^~~
+/home/user/Doubao/chats/38462875178598402/official-spine-kernel/build/rv64-gcc112/_deps/google_benchmark-src/include/benchmark/benchmark.h:519:5: note: declared here
+  519 |     DoNotOptimize(Tp const& value) {
+      |     ^~~~~~~~~~~~~
+/home/user/Doubao/chats/38462875178598402/official-spine-kernel/benchmarks/kernels/bench_direct_conv2d_quantize_channel_x8x8.cc:31:29: warning: 'typename std::enable_if<(std::is_trivially_copyable<_Tp>::value && (sizeof (Tp) <= sizeof (Tp*)))>::type benchmark::DoNotOptimize(const Tp&) [with Tp = long int; typename std::enable_if<(std::is_trivially_copyable<_Tp>::value && (sizeof (Tp) <= sizeof (Tp*)))>::type = void]' is deprecated: The const-ref version of this method can permit undesired compiler optimizations in benchmarks [-Wdeprecated-declarations]
+   31 |     benchmark::DoNotOptimize(m);
+      |     ~~~~~~~~~~~~~~~~~~~~~~~~^~~
+/home/user/Doubao/chats/38462875178598402/official-spine-kernel/build/rv64-gcc112/_deps/google_benchmark-src/include/benchmark/benchmark.h:519:5: note: declared here
+  519 |     DoNotOptimize(Tp const& value) {
+      |     ^~~~~~~~~~~~~
+/home/user/Doubao/chats/38462875178598402/official-spine-kernel/benchmarks/kernels/bench_direct_conv2d_quantize_channel_x8x8.cc:32:29: warning: 'typename std::enable_if<(std::is_trivially_copyable<_Tp>::value && (sizeof (Tp) <= sizeof (Tp*)))>::type benchmark::DoNotOptimize(const Tp&) [with Tp = long int; typename std::enable_if<(std::is_trivially_copyable<_Tp>::value && (sizeof (Tp) <= sizeof (Tp*)))>::type = void]' is deprecated: The const-ref version of this method can permit undesired compiler optimizations in benchmarks [-Wdeprecated-declarations]
+   32 |     benchmark::DoNotOptimize(n);
+      |     ~~~~~~~~~~~~~~~~~~~~~~~~^~~
+/home/user/Doubao/chats/38462875178598402/official-spine-kernel/build/rv64-gcc112/_deps/google_benchmark-src/include/benchmark/benchmark.h:519:5: note: declared here
+  519 |     DoNotOptimize(Tp const& value) {
+      |     ^~~~~~~~~~~~~
+/home/user/Doubao/chats/38462875178598402/official-spine-kernel/benchmarks/kernels/bench_direct_conv2d_quantize_channel_x8x8.cc:33:29: warning: 'typename std::enable_if<(std::is_trivially_copyable<_Tp>::value && (sizeof (Tp) <= sizeof (Tp*)))>::type benchmark::DoNotOptimize(const Tp&) [with Tp = long int; typename std::enable_if<(std::is_trivially_copyable<_Tp>::value && (sizeof (Tp) <= sizeof (Tp*)))>::type = void]' is deprecated: The const-ref version of this method can permit undesired compiler optimizations in benchmarks [-Wdeprecated-declarations]
+   33 |     benchmark::DoNotOptimize(k);
+      |     ~~~~~~~~~~~~~~~~~~~~~~~~^~~
+/home/user/Doubao/chats/38462875178598402/official-spine-kernel/build/rv64-gcc112/_deps/google_benchmark-src/include/benchmark/benchmark.h:519:5: note: declared here
+  519 |     DoNotOptimize(Tp const& value) {
+      |     ^~~~~~~~~~~~~
+/home/user/Doubao/chats/38462875178598402/official-spine-kernel/benchmarks/kernels/bench_direct_conv2d_quantize_channel_x8x8.cc:34:29: warning: 'typename std::enable_if<(std::is_trivially_copyable<_Tp>::value && (sizeof (Tp) <= sizeof (Tp*)))>::type benchmark::DoNotOptimize(const Tp&) [with Tp = long int; typename std::enable_if<(std::is_trivially_copyable<_Tp>::value && (sizeof (Tp) <= sizeof (Tp*)))>::type = void]' is deprecated: The const-ref version of this method can permit undesired compiler optimizations in benchmarks [-Wdeprecated-declarations]
+   34 |     benchmark::DoNotOptimize(mb);
+      |     ~~~~~~~~~~~~~~~~~~~~~~~~^~~~
+/home/user/Doubao/chats/38462875178598402/official-spine-kernel/build/rv64-gcc112/_deps/google_benchmark-src/include/benchmark/benchmark.h:519:5: note: declared here
+  519 |     DoNotOptimize(Tp const& value) {
+      |     ^~~~~~~~~~~~~
+/home/user/Doubao/chats/38462875178598402/official-spine-kernel/benchmarks/kernels/bench_direct_conv2d_quantize_channel_x8x8.cc:35:29: warning: 'typename std::enable_if<(std::is_trivially_copyable<_Tp>::value && (sizeof (Tp) <= sizeof (Tp*)))>::type benchmark::DoNotOptimize(const Tp&) [with Tp = long int; typename std::enable_if<(std::is_trivially_copyable<_Tp>::value && (sizeof (Tp) <= sizeof (Tp*)))>::type = void]' is deprecated: The const-ref version of this method can permit undesired compiler optimizations in benchmarks [-Wdeprecated-declarations]
+   35 |     benchmark::DoNotOptimize(nb);
+      |     ~~~~~~~~~~~~~~~~~~~~~~~~^~~~
+/home/user/Doubao/chats/38462875178598402/official-spine-kernel/build/rv64-gcc112/_deps/google_benchmark-src/include/benchmark/benchmark.h:519:5: note: declared here
+  519 |     DoNotOptimize(Tp const& value) {
+      |     ^~~~~~~~~~~~~
+/home/user/Doubao/chats/38462875178598402/official-spine-kernel/benchmarks/kernels/bench_direct_conv2d_quantize_channel_x8x8.cc:36:29: warning: 'typename std::enable_if<(std::is_trivially_copyable<_Tp>::value && (sizeof (Tp) <= sizeof (Tp*)))>::type benchmark::DoNotOptimize(const Tp&) [with Tp = long int; typename std::enable_if<(std::is_trivially_copyable<_Tp>::value && (sizeof (Tp) <= sizeof (Tp*)))>::type = void]' is deprecated: The const-ref version of this method can permit undesired compiler optimizations in benchmarks [-Wdeprecated-declarations]
+   36 |     benchmark::DoNotOptimize(kb);
+      |     ~~~~~~~~~~~~~~~~~~~~~~~~^~~~
+/home/user/Doubao/chats/38462875178598402/official-spine-kernel/build/rv64-gcc112/_deps/google_benchmark-src/include/benchmark/benchmark.h:519:5: note: declared here
+  519 |     DoNotOptimize(Tp const& value) {
+      |     ^~~~~~~~~~~~~
+/home/user/Doubao/chats/38462875178598402/official-spine-kernel/benchmarks/kernels/bench_direct_conv2d_quantize_channel_x8x8.cc:37:29: warning: 'typename std::enable_if<(std::is_trivially_copyable<_Tp>::value && (sizeof (Tp) <= sizeof (Tp*)))>::type benchmark::DoNotOptimize(const Tp&) [with Tp = long int; typename std::enable_if<(std::is_trivially_copyable<_Tp>::value && (sizeof (Tp) <= sizeof (Tp*)))>::type = void]' is deprecated: The const-ref version of this method can permit undesired compiler optimizations in benchmarks [-Wdeprecated-declarations]
+   37 |     benchmark::DoNotOptimize(kh);
+      |     ~~~~~~~~~~~~~~~~~~~~~~~~^~~~
+/home/user/Doubao/chats/38462875178598402/official-spine-kernel/build/rv64-gcc112/_deps/google_benchmark-src/include/benchmark/benchmark.h:519:5: note: declared here
+  519 |     DoNotOptimize(Tp const& value) {
+      |     ^~~~~~~~~~~~~
+/home/user/Doubao/chats/38462875178598402/official-spine-kernel/benchmarks/kernels/bench_direct_conv2d_quantize_channel_x8x8.cc:38:29: warning: 'typename std::enable_if<(std::is_trivially_copyable<_Tp>::value && (sizeof (Tp) <= sizeof (Tp*)))>::type benchmark::DoNotOptimize(const Tp&) [with Tp = long int; typename std::enable_if<(std::is_trivially_copyable<_Tp>::value && (sizeof (Tp) <= sizeof (Tp*)))>::type = void]' is deprecated: The const-ref version of this method can permit undesired compiler optimizations in benchmarks [-Wdeprecated-declarations]
+   38 |     benchmark::DoNotOptimize(kw);
+      |     ~~~~~~~~~~~~~~~~~~~~~~~~^~~~
+/home/user/Doubao/chats/38462875178598402/official-spine-kernel/build/rv64-gcc112/_deps/google_benchmark-src/include/benchmark/benchmark.h:519:5: note: declared here
+  519 |     DoNotOptimize(Tp const& value) {
+      |     ^~~~~~~~~~~~~
+/home/user/Doubao/chats/38462875178598402/official-spine-kernel/benchmarks/kernels/bench_direct_conv2d_quantize_channel_x8x8.cc:39:29: warning: 'typename std::enable_if<(std::is_trivially_copyable<_Tp>::value && (sizeof (Tp) <= sizeof (Tp*)))>::type benchmark::DoNotOptimize(const Tp&) [with Tp = long int; typename std::enable_if<(std::is_trivially_copyable<_Tp>::value && (sizeof (Tp) <= sizeof (Tp*)))>::type = void]' is deprecated: The const-ref version of this method can permit undesired compiler optimizations in benchmarks [-Wdeprecated-declarations]
+   39 |     benchmark::DoNotOptimize(stride);
+      |     ~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~
+/home/user/Doubao/chats/38462875178598402/official-spine-kernel/build/rv64-gcc112/_deps/google_benchmark-src/include/benchmark/benchmark.h:519:5: note: declared here
+  519 |     DoNotOptimize(Tp const& value) {
+      |     ^~~~~~~~~~~~~
+/home/user/Doubao/chats/38462875178598402/official-spine-kernel/benchmarks/kernels/bench_direct_conv2d_quantize_channel_x8x8.cc: In instantiation of 'void bench_direct_conv2d_quantize_channel_x8x8_k5s1d1(benchmark::State&) [with Backend = ScalarBackend]':
+/home/user/Doubao/chats/38462875178598402/official-spine-kernel/benchmarks/kernels/bench_direct_conv2d_quantize_channel_x8x8.cc:142:1:   required from here
+ 1578 |               #n "<" #__VA_ARGS__ ">", n<__VA_ARGS__>)))
+      |                                                      ^
+/home/user/Doubao/chats/38462875178598402/official-spine-kernel/benchmarks/kernels/bench_direct_conv2d_quantize_channel_x8x8.cc:29:29: warning: 'typename std::enable_if<(std::is_trivially_copyable<_Tp>::value && (sizeof (Tp) <= sizeof (Tp*)))>::type benchmark::DoNotOptimize(const Tp&) [with Tp = long int; typename std::enable_if<(std::is_trivially_copyable<_Tp>::value && (sizeof (Tp) <= sizeof (Tp*)))>::type = void]' is deprecated: The const-ref version of this method can permit undesired compiler optimizations in benchmarks [-Wdeprecated-declarations]
+   29 |     benchmark::DoNotOptimize(b);
+      |     ~~~~~~~~~~~~~~~~~~~~~~~~^~~
+/home/user/Doubao/chats/38462875178598402/official-spine-kernel/build/rv64-gcc112/_deps/google_benchmark-src/include/benchmark/benchmark.h:519:5: note: declared here
+  519 |     DoNotOptimize(Tp const& value) {
+      |     ^~~~~~~~~~~~~
+/home/user/Doubao/chats/38462875178598402/official-spine-kernel/benchmarks/kernels/bench_direct_conv2d_quantize_channel_x8x8.cc:29:29: warning: 'typename std::enable_if<(std::is_trivially_copyable<_Tp>::value && (sizeof (Tp) <= sizeof (Tp*)))>::type benchmark::DoNotOptimize(const Tp&) [with Tp = long int; typename std::enable_if<(std::is_trivially_copyable<_Tp>::value && (sizeof (Tp) <= sizeof (Tp*)))>::type = void]' is deprecated: The const-ref version of this method can permit undesired compiler optimizations in benchmarks [-Wdeprecated-declarations]
+   29 |     benchmark::DoNotOptimize(b);
+      |     ~~~~~~~~~~~~~~~~~~~~~~~~^~~
+/home/user/Doubao/chats/38462875178598402/official-spine-kernel/build/rv64-gcc112/_deps/google_benchmark-src/include/benchmark/benchmark.h:519:5: note: declared here
+  519 |     DoNotOptimize(Tp const& value) {
+      |     ^~~~~~~~~~~~~
+/home/user/Doubao/chats/38462875178598402/official-spine-kernel/benchmarks/kernels/bench_direct_conv2d_quantize_channel_x8x8.cc:29:29: warning: 'typename std::enable_if<(std::is_trivially_copyable<_Tp>::value && (sizeof (Tp) <= sizeof (Tp*)))>::type benchmark::DoNotOptimize(const Tp&) [with Tp = long int; typename std::enable_if<(std::is_trivially_copyable<_Tp>::value && (sizeof (Tp) <= sizeof (Tp*)))>::type = void]' is deprecated: The const-ref version of this method can permit undesired compiler optimizations in benchmarks [-Wdeprecated-declarations]
+   29 |     benchmark::DoNotOptimize(b);
+      |     ~~~~~~~~~~~~~~~~~~~~~~~~^~~
+/home/user/Doubao/chats/38462875178598402/official-spine-kernel/build/rv64-gcc112/_deps/google_benchmark-src/include/benchmark/benchmark.h:519:5: note: declared here
+  519 |     DoNotOptimize(Tp const& value) {
+      |     ^~~~~~~~~~~~~
+/home/user/Doubao/chats/38462875178598402/official-spine-kernel/benchmarks/kernels/bench_direct_conv2d_quantize_channel_x8x8.cc:30:29: warning: 'typename std::enable_if<(std::is_trivially_copyable<_Tp>::value && (sizeof (Tp) <= sizeof (Tp*)))>::type benchmark::DoNotOptimize(const Tp&) [with Tp = long int; typename std::enable_if<(std::is_trivially_copyable<_Tp>::value && (sizeof (Tp) <= sizeof (Tp*)))>::type = void]' is deprecated: The const-ref version of this method can permit undesired compiler optimizations in benchmarks [-Wdeprecated-declarations]
+   30 |     benchmark::DoNotOptimize(h);
+      |     ~~~~~~~~~~~~~~~~~~~~~~~~^~~
+/home/user/Doubao/chats/38462875178598402/official-spine-kernel/build/rv64-gcc112/_deps/google_benchmark-src/include/benchmark/benchmark.h:519:5: note: declared here
+  519 |     DoNotOptimize(Tp const& value) {
+      |     ^~~~~~~~~~~~~
+/home/user/Doubao/chats/38462875178598402/official-spine-kernel/benchmarks/kernels/bench_direct_conv2d_quantize_channel_x8x8.cc:30:29: warning: 'typename std::enable_if<(std::is_trivially_copyable<_Tp>::value && (sizeof (Tp) <= sizeof (Tp*)))>::type benchmark::DoNotOptimize(const Tp&) [with Tp = long int; typename std::enable_if<(std::is_trivially_copyable<_Tp>::value && (sizeof (Tp) <= sizeof (Tp*)))>::type = void]' is deprecated: The const-ref version of this method can permit undesired compiler optimizations in benchmarks [-Wdeprecated-declarations]
+   30 |     benchmark::DoNotOptimize(h);
+      |     ~~~~~~~~~~~~~~~~~~~~~~~~^~~
+/home/user/Doubao/chats/38462875178598402/official-spine-kernel/build/rv64-gcc112/_deps/google_benchmark-src/include/benchmark/benchmark.h:519:5: note: declared here
+  519 |     DoNotOptimize(Tp const& value) {
+      |     ^~~~~~~~~~~~~
+/home/user/Doubao/chats/38462875178598402/official-spine-kernel/benchmarks/kernels/bench_direct_conv2d_quantize_channel_x8x8.cc:30:29: warning: 'typename std::enable_if<(std::is_trivially_copyable<_Tp>::value && (sizeof (Tp) <= sizeof (Tp*)))>::type benchmark::DoNotOptimize(const Tp&) [with Tp = long int; typename std::enable_if<(std::is_trivially_copyable<_Tp>::value && (sizeof (Tp) <= sizeof (Tp*)))>::type = void]' is deprecated: The const-ref version of this method can permit undesired compiler optimizations in benchmarks [-Wdeprecated-declarations]
+   30 |     benchmark::DoNotOptimize(h);
+      |     ~~~~~~~~~~~~~~~~~~~~~~~~^~~
+/home/user/Doubao/chats/38462875178598402/official-spine-kernel/build/rv64-gcc112/_deps/google_benchmark-src/include/benchmark/benchmark.h:519:5: note: declared here
+  519 |     DoNotOptimize(Tp const& value) {
+      |     ^~~~~~~~~~~~~
+/home/user/Doubao/chats/38462875178598402/official-spine-kernel/benchmarks/kernels/bench_direct_conv2d_quantize_channel_x8x8.cc:31:29: warning: 'typename std::enable_if<(std::is_trivially_copyable<_Tp>::value && (sizeof (Tp) <= sizeof (Tp*)))>::type benchmark::DoNotOptimize(const Tp&) [with Tp = long int; typename std::enable_if<(std::is_trivially_copyable<_Tp>::value && (sizeof (Tp) <= sizeof (Tp*)))>::type = void]' is deprecated: The const-ref version of this method can permit undesired compiler optimizations in benchmarks [-Wdeprecated-declarations]
+   31 |     benchmark::DoNotOptimize(m);
+      |     ~~~~~~~~~~~~~~~~~~~~~~~~^~~
+/home/user/Doubao/chats/38462875178598402/official-spine-kernel/build/rv64-gcc112/_deps/google_benchmark-src/include/benchmark/benchmark.h:519:5: note: declared here
+  519 |     DoNotOptimize(Tp const& value) {
+      |     ^~~~~~~~~~~~~
+/home/user/Doubao/chats/38462875178598402/official-spine-kernel/benchmarks/kernels/bench_direct_conv2d_quantize_channel_x8x8.cc:31:29: warning: 'typename std::enable_if<(std::is_trivially_copyable<_Tp>::value && (sizeof (Tp) <= sizeof (Tp*)))>::type benchmark::DoNotOptimize(const Tp&) [with Tp = long int; typename std::enable_if<(std::is_trivially_copyable<_Tp>::value && (sizeof (Tp) <= sizeof (Tp*)))>::type = void]' is deprecated: The const-ref version of this method can permit undesired compiler optimizations in benchmarks [-Wdeprecated-declarations]
+   31 |     benchmark::DoNotOptimize(m);
+      |     ~~~~~~~~~~~~~~~~~~~~~~~~^~~
+/home/user/Doubao/chats/38462875178598402/official-spine-kernel/build/rv64-gcc112/_deps/google_benchmark-src/include/benchmark/benchmark.h:519:5: note: declared here
+  519 |     DoNotOptimize(Tp const& value) {
+      |     ^~~~~~~~~~~~~
+/home/user/Doubao/chats/38462875178598402/official-spine-kernel/benchmarks/kernels/bench_direct_conv2d_quantize_channel_x8x8.cc:31:29: warning: 'typename std::enable_if<(std::is_trivially_copyable<_Tp>::value && (sizeof (Tp) <= sizeof (Tp*)))>::type benchmark::DoNotOptimize(const Tp&) [with Tp = long int; typename std::enable_if<(std::is_trivially_copyable<_Tp>::value && (sizeof (Tp) <= sizeof (Tp*)))>::type = void]' is deprecated: The const-ref version of this method can permit undesired compiler optimizations in benchmarks [-Wdeprecated-declarations]
+   31 |     benchmark::DoNotOptimize(m);
+      |     ~~~~~~~~~~~~~~~~~~~~~~~~^~~
+/home/user/Doubao/chats/38462875178598402/official-spine-kernel/build/rv64-gcc112/_deps/google_benchmark-src/include/benchmark/benchmark.h:519:5: note: declared here
+  519 |     DoNotOptimize(Tp const& value) {
+      |     ^~~~~~~~~~~~~
+/home/user/Doubao/chats/38462875178598402/official-spine-kernel/benchmarks/kernels/bench_direct_conv2d_quantize_channel_x8x8.cc:32:29: warning: 'typename std::enable_if<(std::is_trivially_copyable<_Tp>::value && (sizeof (Tp) <= sizeof (Tp*)))>::type benchmark::DoNotOptimize(const Tp&) [with Tp = long int; typename std::enable_if<(std::is_trivially_copyable<_Tp>::value && (sizeof (Tp) <= sizeof (Tp*)))>::type = void]' is deprecated: The const-ref version of this method can permit undesired compiler optimizations in benchmarks [-Wdeprecated-declarations]
+   32 |     benchmark::DoNotOptimize(n);
+      |     ~~~~~~~~~~~~~~~~~~~~~~~~^~~
+/home/user/Doubao/chats/38462875178598402/official-spine-kernel/build/rv64-gcc112/_deps/google_benchmark-src/include/benchmark/benchmark.h:519:5: note: declared here
+  519 |     DoNotOptimize(Tp const& value) {
+      |     ^~~~~~~~~~~~~
+/home/user/Doubao/chats/38462875178598402/official-spine-kernel/benchmarks/kernels/bench_direct_conv2d_quantize_channel_x8x8.cc:32:29: warning: 'typename std::enable_if<(std::is_trivially_copyable<_Tp>::value && (sizeof (Tp) <= sizeof (Tp*)))>::type benchmark::DoNotOptimize(const Tp&) [with Tp = long int; typename std::enable_if<(std::is_trivially_copyable<_Tp>::value && (sizeof (Tp) <= sizeof (Tp*)))>::type = void]' is deprecated: The const-ref version of this method can permit undesired compiler optimizations in benchmarks [-Wdeprecated-declarations]
+   32 |     benchmark::DoNotOptimize(n);
+      |     ~~~~~~~~~~~~~~~~~~~~~~~~^~~
+/home/user/Doubao/chats/38462875178598402/official-spine-kernel/build/rv64-gcc112/_deps/google_benchmark-src/include/benchmark/benchmark.h:519:5: note: declared here
+  519 |     DoNotOptimize(Tp const& value) {
+      |     ^~~~~~~~~~~~~
+/home/user/Doubao/chats/38462875178598402/official-spine-kernel/benchmarks/kernels/bench_direct_conv2d_quantize_channel_x8x8.cc:32:29: warning: 'typename std::enable_if<(std::is_trivially_copyable<_Tp>::value && (sizeof (Tp) <= sizeof (Tp*)))>::type benchmark::DoNotOptimize(const Tp&) [with Tp = long int; typename std::enable_if<(std::is_trivially_copyable<_Tp>::value && (sizeof (Tp) <= sizeof (Tp*)))>::type = void]' is deprecated: The const-ref version of this method can permit undesired compiler optimizations in benchmarks [-Wdeprecated-declarations]
+   32 |     benchmark::DoNotOptimize(n);
+      |     ~~~~~~~~~~~~~~~~~~~~~~~~^~~
+/home/user/Doubao/chats/38462875178598402/official-spine-kernel/build/rv64-gcc112/_deps/google_benchmark-src/include/benchmark/benchmark.h:519:5: note: declared here
+  519 |     DoNotOptimize(Tp const& value) {
+      |     ^~~~~~~~~~~~~
+/home/user/Doubao/chats/38462875178598402/official-spine-kernel/benchmarks/kernels/bench_direct_conv2d_quantize_channel_x8x8.cc:33:29: warning: 'typename std::enable_if<(std::is_trivially_copyable<_Tp>::value && (sizeof (Tp) <= sizeof (Tp*)))>::type benchmark::DoNotOptimize(const Tp&) [with Tp = long int; typename std::enable_if<(std::is_trivially_copyable<_Tp>::value && (sizeof (Tp) <= sizeof (Tp*)))>::type = void]' is deprecated: The const-ref version of this method can permit undesired compiler optimizations in benchmarks [-Wdeprecated-declarations]
+   33 |     benchmark::DoNotOptimize(k);
+      |     ~~~~~~~~~~~~~~~~~~~~~~~~^~~
+/home/user/Doubao/chats/38462875178598402/official-spine-kernel/build/rv64-gcc112/_deps/google_benchmark-src/include/benchmark/benchmark.h:519:5: note: declared here
+  519 |     DoNotOptimize(Tp const& value) {
+      |     ^~~~~~~~~~~~~
+/home/user/Doubao/chats/38462875178598402/official-spine-kernel/benchmarks/kernels/bench_direct_conv2d_quantize_channel_x8x8.cc:33:29: warning: 'typename std::enable_if<(std::is_trivially_copyable<_Tp>::value && (sizeof (Tp) <= sizeof (Tp*)))>::type benchmark::DoNotOptimize(const Tp&) [with Tp = long int; typename std::enable_if<(std::is_trivially_copyable<_Tp>::value && (sizeof (Tp) <= sizeof (Tp*)))>::type = void]' is deprecated: The const-ref version of this method can permit undesired compiler optimizations in benchmarks [-Wdeprecated-declarations]
+   33 |     benchmark::DoNotOptimize(k);
+      |     ~~~~~~~~~~~~~~~~~~~~~~~~^~~
+/home/user/Doubao/chats/38462875178598402/official-spine-kernel/build/rv64-gcc112/_deps/google_benchmark-src/include/benchmark/benchmark.h:519:5: note: declared here
+  519 |     DoNotOptimize(Tp const& value) {
+      |     ^~~~~~~~~~~~~
+/home/user/Doubao/chats/38462875178598402/official-spine-kernel/benchmarks/kernels/bench_direct_conv2d_quantize_channel_x8x8.cc:33:29: warning: 'typename std::enable_if<(std::is_trivially_copyable<_Tp>::value && (sizeof (Tp) <= sizeof (Tp*)))>::type benchmark::DoNotOptimize(const Tp&) [with Tp = long int; typename std::enable_if<(std::is_trivially_copyable<_Tp>::value && (sizeof (Tp) <= sizeof (Tp*)))>::type = void]' is deprecated: The const-ref version of this method can permit undesired compiler optimizations in benchmarks [-Wdeprecated-declarations]
+   33 |     benchmark::DoNotOptimize(k);
+      |     ~~~~~~~~~~~~~~~~~~~~~~~~^~~
+/home/user/Doubao/chats/38462875178598402/official-spine-kernel/build/rv64-gcc112/_deps/google_benchmark-src/include/benchmark/benchmark.h:519:5: note: declared here
+  519 |     DoNotOptimize(Tp const& value) {
+      |     ^~~~~~~~~~~~~
+/home/user/Doubao/chats/38462875178598402/official-spine-kernel/benchmarks/kernels/bench_direct_conv2d_quantize_channel_x8x8.cc:34:29: warning: 'typename std::enable_if<(std::is_trivially_copyable<_Tp>::value && (sizeof (Tp) <= sizeof (Tp*)))>::type benchmark::DoNotOptimize(const Tp&) [with Tp = long int; typename std::enable_if<(std::is_trivially_copyable<_Tp>::value && (sizeof (Tp) <= sizeof (Tp*)))>::type = void]' is deprecated: The const-ref version of this method can permit undesired compiler optimizations in benchmarks [-Wdeprecated-declarations]
+   34 |     benchmark::DoNotOptimize(mb);
+      |     ~~~~~~~~~~~~~~~~~~~~~~~~^~~~
+/home/user/Doubao/chats/38462875178598402/official-spine-kernel/build/rv64-gcc112/_deps/google_benchmark-src/include/benchmark/benchmark.h:519:5: note: declared here
+  519 |     DoNotOptimize(Tp const& value) {
+      |     ^~~~~~~~~~~~~
+/home/user/Doubao/chats/38462875178598402/official-spine-kernel/benchmarks/kernels/bench_direct_conv2d_quantize_channel_x8x8.cc:34:29: warning: 'typename std::enable_if<(std::is_trivially_copyable<_Tp>::value && (sizeof (Tp) <= sizeof (Tp*)))>::type benchmark::DoNotOptimize(const Tp&) [with Tp = long int; typename std::enable_if<(std::is_trivially_copyable<_Tp>::value && (sizeof (Tp) <= sizeof (Tp*)))>::type = void]' is deprecated: The const-ref version of this method can permit undesired compiler optimizations in benchmarks [-Wdeprecated-declarations]
+   34 |     benchmark::DoNotOptimize(mb);
+      |     ~~~~~~~~~~~~~~~~~~~~~~~~^~~~
+/home/user/Doubao/chats/38462875178598402/official-spine-kernel/build/rv64-gcc112/_deps/google_benchmark-src/include/benchmark/benchmark.h:519:5: note: declared here
+  519 |     DoNotOptimize(Tp const& value) {
+      |     ^~~~~~~~~~~~~
+/home/user/Doubao/chats/38462875178598402/official-spine-kernel/benchmarks/kernels/bench_direct_conv2d_quantize_channel_x8x8.cc:34:29: warning: 'typename std::enable_if<(std::is_trivially_copyable<_Tp>::value && (sizeof (Tp) <= sizeof (Tp*)))>::type benchmark::DoNotOptimize(const Tp&) [with Tp = long int; typename std::enable_if<(std::is_trivially_copyable<_Tp>::value && (sizeof (Tp) <= sizeof (Tp*)))>::type = void]' is deprecated: The const-ref version of this method can permit undesired compiler optimizations in benchmarks [-Wdeprecated-declarations]
+   34 |     benchmark::DoNotOptimize(mb);
+      |     ~~~~~~~~~~~~~~~~~~~~~~~~^~~~
+/home/user/Doubao/chats/38462875178598402/official-spine-kernel/build/rv64-gcc112/_deps/google_benchmark-src/include/benchmark/benchmark.h:519:5: note: declared here
+  519 |     DoNotOptimize(Tp const& value) {
+      |     ^~~~~~~~~~~~~
+/home/user/Doubao/chats/38462875178598402/official-spine-kernel/benchmarks/kernels/bench_direct_conv2d_quantize_channel_x8x8.cc:35:29: warning: 'typename std::enable_if<(std::is_trivially_copyable<_Tp>::value && (sizeof (Tp) <= sizeof (Tp*)))>::type benchmark::DoNotOptimize(const Tp&) [with Tp = long int; typename std::enable_if<(std::is_trivially_copyable<_Tp>::value && (sizeof (Tp) <= sizeof (Tp*)))>::type = void]' is deprecated: The const-ref version of this method can permit undesired compiler optimizations in benchmarks [-Wdeprecated-declarations]
+   35 |     benchmark::DoNotOptimize(nb);
+      |     ~~~~~~~~~~~~~~~~~~~~~~~~^~~~
+/home/user/Doubao/chats/38462875178598402/official-spine-kernel/build/rv64-gcc112/_deps/google_benchmark-src/include/benchmark/benchmark.h:519:5: note: declared here
+  519 |     DoNotOptimize(Tp const& value) {
+      |     ^~~~~~~~~~~~~
+/home/user/Doubao/chats/38462875178598402/official-spine-kernel/benchmarks/kernels/bench_direct_conv2d_quantize_channel_x8x8.cc:35:29: warning: 'typename std::enable_if<(std::is_trivially_copyable<_Tp>::value && (sizeof (Tp) <= sizeof (Tp*)))>::type benchmark::DoNotOptimize(const Tp&) [with Tp = long int; typename std::enable_if<(std::is_trivially_copyable<_Tp>::value && (sizeof (Tp) <= sizeof (Tp*)))>::type = void]' is deprecated: The const-ref version of this method can permit undesired compiler optimizations in benchmarks [-Wdeprecated-declarations]
+   35 |     benchmark::DoNotOptimize(nb);
+      |     ~~~~~~~~~~~~~~~~~~~~~~~~^~~~
+/home/user/Doubao/chats/38462875178598402/official-spine-kernel/build/rv64-gcc112/_deps/google_benchmark-src/include/benchmark/benchmark.h:519:5: note: declared here
+  519 |     DoNotOptimize(Tp const& value) {
+      |     ^~~~~~~~~~~~~
+/home/user/Doubao/chats/38462875178598402/official-spine-kernel/benchmarks/kernels/bench_direct_conv2d_quantize_channel_x8x8.cc:35:29: warning: 'typename std::enable_if<(std::is_trivially_copyable<_Tp>::value && (sizeof (Tp) <= sizeof (Tp*)))>::type benchmark::DoNotOptimize(const Tp&) [with Tp = long int; typename std::enable_if<(std::is_trivially_copyable<_Tp>::value && (sizeof (Tp) <= sizeof (Tp*)))>::type = void]' is deprecated: The const-ref version of this method can permit undesired compiler optimizations in benchmarks [-Wdeprecated-declarations]
+   35 |     benchmark::DoNotOptimize(nb);
+      |     ~~~~~~~~~~~~~~~~~~~~~~~~^~~~
+/home/user/Doubao/chats/38462875178598402/official-spine-kernel/build/rv64-gcc112/_deps/google_benchmark-src/include/benchmark/benchmark.h:519:5: note: declared here
+  519 |     DoNotOptimize(Tp const& value) {
+      |     ^~~~~~~~~~~~~
+/home/user/Doubao/chats/38462875178598402/official-spine-kernel/benchmarks/kernels/bench_direct_conv2d_quantize_channel_x8x8.cc:36:29: warning: 'typename std::enable_if<(std::is_trivially_copyable<_Tp>::value && (sizeof (Tp) <= sizeof (Tp*)))>::type benchmark::DoNotOptimize(const Tp&) [with Tp = long int; typename std::enable_if<(std::is_trivially_copyable<_Tp>::value && (sizeof (Tp) <= sizeof (Tp*)))>::type = void]' is deprecated: The const-ref version of this method can permit undesired compiler optimizations in benchmarks [-Wdeprecated-declarations]
+   36 |     benchmark::DoNotOptimize(kb);
+      |     ~~~~~~~~~~~~~~~~~~~~~~~~^~~~
+/home/user/Doubao/chats/38462875178598402/official-spine-kernel/build/rv64-gcc112/_deps/google_benchmark-src/include/benchmark/benchmark.h:519:5: note: declared here
+  519 |     DoNotOptimize(Tp const& value) {
+      |     ^~~~~~~~~~~~~
+/home/user/Doubao/chats/38462875178598402/official-spine-kernel/benchmarks/kernels/bench_direct_conv2d_quantize_channel_x8x8.cc:36:29: warning: 'typename std::enable_if<(std::is_trivially_copyable<_Tp>::value && (sizeof (Tp) <= sizeof (Tp*)))>::type benchmark::DoNotOptimize(const Tp&) [with Tp = long int; typename std::enable_if<(std::is_trivially_copyable<_Tp>::value && (sizeof (Tp) <= sizeof (Tp*)))>::type = void]' is deprecated: The const-ref version of this method can permit undesired compiler optimizations in benchmarks [-Wdeprecated-declarations]
+   36 |     benchmark::DoNotOptimize(kb);
+      |     ~~~~~~~~~~~~~~~~~~~~~~~~^~~~
+/home/user/Doubao/chats/38462875178598402/official-spine-kernel/build/rv64-gcc112/_deps/google_benchmark-src/include/benchmark/benchmark.h:519:5: note: declared here
+  519 |     DoNotOptimize(Tp const& value) {
+      |     ^~~~~~~~~~~~~
+/home/user/Doubao/chats/38462875178598402/official-spine-kernel/benchmarks/kernels/bench_direct_conv2d_quantize_channel_x8x8.cc:36:29: warning: 'typename std::enable_if<(std::is_trivially_copyable<_Tp>::value && (sizeof (Tp) <= sizeof (Tp*)))>::type benchmark::DoNotOptimize(const Tp&) [with Tp = long int; typename std::enable_if<(std::is_trivially_copyable<_Tp>::value && (sizeof (Tp) <= sizeof (Tp*)))>::type = void]' is deprecated: The const-ref version of this method can permit undesired compiler optimizations in benchmarks [-Wdeprecated-declarations]
+   36 |     benchmark::DoNotOptimize(kb);
+      |     ~~~~~~~~~~~~~~~~~~~~~~~~^~~~
+/home/user/Doubao/chats/38462875178598402/official-spine-kernel/build/rv64-gcc112/_deps/google_benchmark-src/include/benchmark/benchmark.h:519:5: note: declared here
+  519 |     DoNotOptimize(Tp const& value) {
+      |     ^~~~~~~~~~~~~
+/home/user/Doubao/chats/38462875178598402/official-spine-kernel/benchmarks/kernels/bench_direct_conv2d_quantize_channel_x8x8.cc:37:29: warning: 'typename std::enable_if<(std::is_trivially_copyable<_Tp>::value && (sizeof (Tp) <= sizeof (Tp*)))>::type benchmark::DoNotOptimize(const Tp&) [with Tp = long int; typename std::enable_if<(std::is_trivially_copyable<_Tp>::value && (sizeof (Tp) <= sizeof (Tp*)))>::type = void]' is deprecated: The const-ref version of this method can permit undesired compiler optimizations in benchmarks [-Wdeprecated-declarations]
+   37 |     benchmark::DoNotOptimize(kh);
+      |     ~~~~~~~~~~~~~~~~~~~~~~~~^~~~
+/home/user/Doubao/chats/38462875178598402/official-spine-kernel/build/rv64-gcc112/_deps/google_benchmark-src/include/benchmark/benchmark.h:519:5: note: declared here
+  519 |     DoNotOptimize(Tp const& value) {
+      |     ^~~~~~~~~~~~~
+/home/user/Doubao/chats/38462875178598402/official-spine-kernel/benchmarks/kernels/bench_direct_conv2d_quantize_channel_x8x8.cc:37:29: warning: 'typename std::enable_if<(std::is_trivially_copyable<_Tp>::value && (sizeof (Tp) <= sizeof (Tp*)))>::type benchmark::DoNotOptimize(const Tp&) [with Tp = long int; typename std::enable_if<(std::is_trivially_copyable<_Tp>::value && (sizeof (Tp) <= sizeof (Tp*)))>::type = void]' is deprecated: The const-ref version of this method can permit undesired compiler optimizations in benchmarks [-Wdeprecated-declarations]
+   37 |     benchmark::DoNotOptimize(kh);
+      |     ~~~~~~~~~~~~~~~~~~~~~~~~^~~~
+/home/user/Doubao/chats/38462875178598402/official-spine-kernel/build/rv64-gcc112/_deps/google_benchmark-src/include/benchmark/benchmark.h:519:5: note: declared here
+  519 |     DoNotOptimize(Tp const& value) {
+      |     ^~~~~~~~~~~~~
+/home/user/Doubao/chats/38462875178598402/official-spine-kernel/benchmarks/kernels/bench_direct_conv2d_quantize_channel_x8x8.cc:37:29: warning: 'typename std::enable_if<(std::is_trivially_copyable<_Tp>::value && (sizeof (Tp) <= sizeof (Tp*)))>::type benchmark::DoNotOptimize(const Tp&) [with Tp = long int; typename std::enable_if<(std::is_trivially_copyable<_Tp>::value && (sizeof (Tp) <= sizeof (Tp*)))>::type = void]' is deprecated: The const-ref version of this method can permit undesired compiler optimizations in benchmarks [-Wdeprecated-declarations]
+   37 |     benchmark::DoNotOptimize(kh);
+      |     ~~~~~~~~~~~~~~~~~~~~~~~~^~~~
+/home/user/Doubao/chats/38462875178598402/official-spine-kernel/build/rv64-gcc112/_deps/google_benchmark-src/include/benchmark/benchmark.h:519:5: note: declared here
+  519 |     DoNotOptimize(Tp const& value) {
+      |     ^~~~~~~~~~~~~
+/home/user/Doubao/chats/38462875178598402/official-spine-kernel/benchmarks/kernels/bench_direct_conv2d_quantize_channel_x8x8.cc:38:29: warning: 'typename std::enable_if<(std::is_trivially_copyable<_Tp>::value && (sizeof (Tp) <= sizeof (Tp*)))>::type benchmark::DoNotOptimize(const Tp&) [with Tp = long int; typename std::enable_if<(std::is_trivially_copyable<_Tp>::value && (sizeof (Tp) <= sizeof (Tp*)))>::type = void]' is deprecated: The const-ref version of this method can permit undesired compiler optimizations in benchmarks [-Wdeprecated-declarations]
+   38 |     benchmark::DoNotOptimize(kw);
+      |     ~~~~~~~~~~~~~~~~~~~~~~~~^~~~
+/home/user/Doubao/chats/38462875178598402/official-spine-kernel/build/rv64-gcc112/_deps/google_benchmark-src/include/benchmark/benchmark.h:519:5: note: declared here
+  519 |     DoNotOptimize(Tp const& value) {
+      |     ^~~~~~~~~~~~~
+/home/user/Doubao/chats/38462875178598402/official-spine-kernel/benchmarks/kernels/bench_direct_conv2d_quantize_channel_x8x8.cc:38:29: warning: 'typename std::enable_if<(std::is_trivially_copyable<_Tp>::value && (sizeof (Tp) <= sizeof (Tp*)))>::type benchmark::DoNotOptimize(const Tp&) [with Tp = long int; typename std::enable_if<(std::is_trivially_copyable<_Tp>::value && (sizeof (Tp) <= sizeof (Tp*)))>::type = void]' is deprecated: The const-ref version of this method can permit undesired compiler optimizations in benchmarks [-Wdeprecated-declarations]
+   38 |     benchmark::DoNotOptimize(kw);
+      |     ~~~~~~~~~~~~~~~~~~~~~~~~^~~~
+/home/user/Doubao/chats/38462875178598402/official-spine-kernel/build/rv64-gcc112/_deps/google_benchmark-src/include/benchmark/benchmark.h:519:5: note: declared here
+  519 |     DoNotOptimize(Tp const& value) {
+      |     ^~~~~~~~~~~~~
+/home/user/Doubao/chats/38462875178598402/official-spine-kernel/benchmarks/kernels/bench_direct_conv2d_quantize_channel_x8x8.cc:38:29: warning: 'typename std::enable_if<(std::is_trivially_copyable<_Tp>::value && (sizeof (Tp) <= sizeof (Tp*)))>::type benchmark::DoNotOptimize(const Tp&) [with Tp = long int; typename std::enable_if<(std::is_trivially_copyable<_Tp>::value && (sizeof (Tp) <= sizeof (Tp*)))>::type = void]' is deprecated: The const-ref version of this method can permit undesired compiler optimizations in benchmarks [-Wdeprecated-declarations]
+   38 |     benchmark::DoNotOptimize(kw);
+      |     ~~~~~~~~~~~~~~~~~~~~~~~~^~~~
+/home/user/Doubao/chats/38462875178598402/official-spine-kernel/build/rv64-gcc112/_deps/google_benchmark-src/include/benchmark/benchmark.h:519:5: note: declared here
+  519 |     DoNotOptimize(Tp const& value) {
+      |     ^~~~~~~~~~~~~
+/home/user/Doubao/chats/38462875178598402/official-spine-kernel/benchmarks/kernels/bench_direct_conv2d_quantize_channel_x8x8.cc:39:29: warning: 'typename std::enable_if<(std::is_trivially_copyable<_Tp>::value && (sizeof (Tp) <= sizeof (Tp*)))>::type benchmark::DoNotOptimize(const Tp&) [with Tp = long int; typename std::enable_if<(std::is_trivially_copyable<_Tp>::value && (sizeof (Tp) <= sizeof (Tp*)))>::type = void]' is deprecated: The const-ref version of this method can permit undesired compiler optimizations in benchmarks [-Wdeprecated-declarations]
+   39 |     benchmark::DoNotOptimize(stride);
+      |     ~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~
+/home/user/Doubao/chats/38462875178598402/official-spine-kernel/build/rv64-gcc112/_deps/google_benchmark-src/include/benchmark/benchmark.h:519:5: note: declared here
+  519 |     DoNotOptimize(Tp const& value) {
+      |     ^~~~~~~~~~~~~
+/home/user/Doubao/chats/38462875178598402/official-spine-kernel/benchmarks/kernels/bench_direct_conv2d_quantize_channel_x8x8.cc:39:29: warning: 'typename std::enable_if<(std::is_trivially_copyable<_Tp>::value && (sizeof (Tp) <= sizeof (Tp*)))>::type benchmark::DoNotOptimize(const Tp&) [with Tp = long int; typename std::enable_if<(std::is_trivially_copyable<_Tp>::value && (sizeof (Tp) <= sizeof (Tp*)))>::type = void]' is deprecated: The const-ref version of this method can permit undesired compiler optimizations in benchmarks [-Wdeprecated-declarations]
+   39 |     benchmark::DoNotOptimize(stride);
+      |     ~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~
+/home/user/Doubao/chats/38462875178598402/official-spine-kernel/build/rv64-gcc112/_deps/google_benchmark-src/include/benchmark/benchmark.h:519:5: note: declared here
+  519 |     DoNotOptimize(Tp const& value) {
+      |     ^~~~~~~~~~~~~
+/home/user/Doubao/chats/38462875178598402/official-spine-kernel/benchmarks/kernels/bench_direct_conv2d_quantize_channel_x8x8.cc:39:29: warning: 'typename std::enable_if<(std::is_trivially_copyable<_Tp>::value && (sizeof (Tp) <= sizeof (Tp*)))>::type benchmark::DoNotOptimize(const Tp&) [with Tp = long int; typename std::enable_if<(std::is_trivially_copyable<_Tp>::value && (sizeof (Tp) <= sizeof (Tp*)))>::type = void]' is deprecated: The const-ref version of this method can permit undesired compiler optimizations in benchmarks [-Wdeprecated-declarations]
+   39 |     benchmark::DoNotOptimize(stride);
+      |     ~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~
+/home/user/Doubao/chats/38462875178598402/official-spine-kernel/build/rv64-gcc112/_deps/google_benchmark-src/include/benchmark/benchmark.h:519:5: note: declared here
+  519 |     DoNotOptimize(Tp const& value) {
+      |     ^~~~~~~~~~~~~
+/home/user/Doubao/chats/38462875178598402/official-spine-kernel/benchmarks/kernels/bench_direct_conv2d_quantize_channel_x8x8.cc: In instantiation of 'void bench_direct_conv2d_quantize_channel_x8x8_k5s1d1(benchmark::State&) [with Backend = Ime2Backend]':
+/home/user/Doubao/chats/38462875178598402/official-spine-kernel/benchmarks/kernels/bench_direct_conv2d_quantize_channel_x8x8.cc:148:1:   required from here
+ 1578 |               #n "<" #__VA_ARGS__ ">", n<__VA_ARGS__>)))
+      |                                                      ^
+/home/user/Doubao/chats/38462875178598402/official-spine-kernel/benchmarks/kernels/bench_direct_conv2d_quantize_channel_x8x8.cc:29:29: warning: 'typename std::enable_if<(std::is_trivially_copyable<_Tp>::value && (sizeof (Tp) <= sizeof (Tp*)))>::type benchmark::DoNotOptimize(const Tp&) [with Tp = long int; typename std::enable_if<(std::is_trivially_copyable<_Tp>::value && (sizeof (Tp) <= sizeof (Tp*)))>::type = void]' is deprecated: The const-ref version of this method can permit undesired compiler optimizations in benchmarks [-Wdeprecated-declarations]
+   29 |     benchmark::DoNotOptimize(b);
+      |     ~~~~~~~~~~~~~~~~~~~~~~~~^~~
+/home/user/Doubao/chats/38462875178598402/official-spine-kernel/build/rv64-gcc112/_deps/google_benchmark-src/include/benchmark/benchmark.h:519:5: note: declared here
+  519 |     DoNotOptimize(Tp const& value) {
+      |     ^~~~~~~~~~~~~
+/home/user/Doubao/chats/38462875178598402/official-spine-kernel/benchmarks/kernels/bench_direct_conv2d_quantize_channel_x8x8.cc:29:29: warning: 'typename std::enable_if<(std::is_trivially_copyable<_Tp>::value && (sizeof (Tp) <= sizeof (Tp*)))>::type benchmark::DoNotOptimize(const Tp&) [with Tp = long int; typename std::enable_if<(std::is_trivially_copyable<_Tp>::value && (sizeof (Tp) <= sizeof (Tp*)))>::type = void]' is deprecated: The const-ref version of this method can permit undesired compiler optimizations in benchmarks [-Wdeprecated-declarations]
+   29 |     benchmark::DoNotOptimize(b);
+      |     ~~~~~~~~~~~~~~~~~~~~~~~~^~~
+/home/user/Doubao/chats/38462875178598402/official-spine-kernel/build/rv64-gcc112/_deps/google_benchmark-src/include/benchmark/benchmark.h:519:5: note: declared here
+  519 |     DoNotOptimize(Tp const& value) {
+      |     ^~~~~~~~~~~~~
+/home/user/Doubao/chats/38462875178598402/official-spine-kernel/benchmarks/kernels/bench_direct_conv2d_quantize_channel_x8x8.cc:29:29: warning: 'typename std::enable_if<(std::is_trivially_copyable<_Tp>::value && (sizeof (Tp) <= sizeof (Tp*)))>::type benchmark::DoNotOptimize(const Tp&) [with Tp = long int; typename std::enable_if<(std::is_trivially_copyable<_Tp>::value && (sizeof (Tp) <= sizeof (Tp*)))>::type = void]' is deprecated: The const-ref version of this method can permit undesired compiler optimizations in benchmarks [-Wdeprecated-declarations]
+   29 |     benchmark::DoNotOptimize(b);
+      |     ~~~~~~~~~~~~~~~~~~~~~~~~^~~
+/home/user/Doubao/chats/38462875178598402/official-spine-kernel/build/rv64-gcc112/_deps/google_benchmark-src/include/benchmark/benchmark.h:519:5: note: declared here
+  519 |     DoNotOptimize(Tp const& value) {
+      |     ^~~~~~~~~~~~~
+/home/user/Doubao/chats/38462875178598402/official-spine-kernel/benchmarks/kernels/bench_direct_conv2d_quantize_channel_x8x8.cc:30:29: warning: 'typename std::enable_if<(std::is_trivially_copyable<_Tp>::value && (sizeof (Tp) <= sizeof (Tp*)))>::type benchmark::DoNotOptimize(const Tp&) [with Tp = long int; typename std::enable_if<(std::is_trivially_copyable<_Tp>::value && (sizeof (Tp) <= sizeof (Tp*)))>::type = void]' is deprecated: The const-ref version of this method can permit undesired compiler optimizations in benchmarks [-Wdeprecated-declarations]
+   30 |     benchmark::DoNotOptimize(h);
+      |     ~~~~~~~~~~~~~~~~~~~~~~~~^~~
+/home/user/Doubao/chats/38462875178598402/official-spine-kernel/build/rv64-gcc112/_deps/google_benchmark-src/include/benchmark/benchmark.h:519:5: note: declared here
+  519 |     DoNotOptimize(Tp const& value) {
+      |     ^~~~~~~~~~~~~
+/home/user/Doubao/chats/38462875178598402/official-spine-kernel/benchmarks/kernels/bench_direct_conv2d_quantize_channel_x8x8.cc:30:29: warning: 'typename std::enable_if<(std::is_trivially_copyable<_Tp>::value && (sizeof (Tp) <= sizeof (Tp*)))>::type benchmark::DoNotOptimize(const Tp&) [with Tp = long int; typename std::enable_if<(std::is_trivially_copyable<_Tp>::value && (sizeof (Tp) <= sizeof (Tp*)))>::type = void]' is deprecated: The const-ref version of this method can permit undesired compiler optimizations in benchmarks [-Wdeprecated-declarations]
+   30 |     benchmark::DoNotOptimize(h);
+      |     ~~~~~~~~~~~~~~~~~~~~~~~~^~~
+/home/user/Doubao/chats/38462875178598402/official-spine-kernel/build/rv64-gcc112/_deps/google_benchmark-src/include/benchmark/benchmark.h:519:5: note: declared here
+  519 |     DoNotOptimize(Tp const& value) {
+      |     ^~~~~~~~~~~~~
+/home/user/Doubao/chats/38462875178598402/official-spine-kernel/benchmarks/kernels/bench_direct_conv2d_quantize_channel_x8x8.cc:30:29: warning: 'typename std::enable_if<(std::is_trivially_copyable<_Tp>::value && (sizeof (Tp) <= sizeof (Tp*)))>::type benchmark::DoNotOptimize(const Tp&) [with Tp = long int; typename std::enable_if<(std::is_trivially_copyable<_Tp>::value && (sizeof (Tp) <= sizeof (Tp*)))>::type = void]' is deprecated: The const-ref version of this method can permit undesired compiler optimizations in benchmarks [-Wdeprecated-declarations]
+   30 |     benchmark::DoNotOptimize(h);
+      |     ~~~~~~~~~~~~~~~~~~~~~~~~^~~
+/home/user/Doubao/chats/38462875178598402/official-spine-kernel/build/rv64-gcc112/_deps/google_benchmark-src/include/benchmark/benchmark.h:519:5: note: declared here
+  519 |     DoNotOptimize(Tp const& value) {
+      |     ^~~~~~~~~~~~~
+/home/user/Doubao/chats/38462875178598402/official-spine-kernel/benchmarks/kernels/bench_direct_conv2d_quantize_channel_x8x8.cc:31:29: warning: 'typename std::enable_if<(std::is_trivially_copyable<_Tp>::value && (sizeof (Tp) <= sizeof (Tp*)))>::type benchmark::DoNotOptimize(const Tp&) [with Tp = long int; typename std::enable_if<(std::is_trivially_copyable<_Tp>::value && (sizeof (Tp) <= sizeof (Tp*)))>::type = void]' is deprecated: The const-ref version of this method can permit undesired compiler optimizations in benchmarks [-Wdeprecated-declarations]
+   31 |     benchmark::DoNotOptimize(m);
+      |     ~~~~~~~~~~~~~~~~~~~~~~~~^~~
+/home/user/Doubao/chats/38462875178598402/official-spine-kernel/build/rv64-gcc112/_deps/google_benchmark-src/include/benchmark/benchmark.h:519:5: note: declared here
+  519 |     DoNotOptimize(Tp const& value) {
+      |     ^~~~~~~~~~~~~
+/home/user/Doubao/chats/38462875178598402/official-spine-kernel/benchmarks/kernels/bench_direct_conv2d_quantize_channel_x8x8.cc:31:29: warning: 'typename std::enable_if<(std::is_trivially_copyable<_Tp>::value && (sizeof (Tp) <= sizeof (Tp*)))>::type benchmark::DoNotOptimize(const Tp&) [with Tp = long int; typename std::enable_if<(std::is_trivially_copyable<_Tp>::value && (sizeof (Tp) <= sizeof (Tp*)))>::type = void]' is deprecated: The const-ref version of this method can permit undesired compiler optimizations in benchmarks [-Wdeprecated-declarations]
+   31 |     benchmark::DoNotOptimize(m);
+      |     ~~~~~~~~~~~~~~~~~~~~~~~~^~~
+/home/user/Doubao/chats/38462875178598402/official-spine-kernel/build/rv64-gcc112/_deps/google_benchmark-src/include/benchmark/benchmark.h:519:5: note: declared here
+  519 |     DoNotOptimize(Tp const& value) {
+      |     ^~~~~~~~~~~~~
+/home/user/Doubao/chats/38462875178598402/official-spine-kernel/benchmarks/kernels/bench_direct_conv2d_quantize_channel_x8x8.cc:31:29: warning: 'typename std::enable_if<(std::is_trivially_copyable<_Tp>::value && (sizeof (Tp) <= sizeof (Tp*)))>::type benchmark::DoNotOptimize(const Tp&) [with Tp = long int; typename std::enable_if<(std::is_trivially_copyable<_Tp>::value && (sizeof (Tp) <= sizeof (Tp*)))>::type = void]' is deprecated: The const-ref version of this method can permit undesired compiler optimizations in benchmarks [-Wdeprecated-declarations]
+   31 |     benchmark::DoNotOptimize(m);
+      |     ~~~~~~~~~~~~~~~~~~~~~~~~^~~
+/home/user/Doubao/chats/38462875178598402/official-spine-kernel/build/rv64-gcc112/_deps/google_benchmark-src/include/benchmark/benchmark.h:519:5: note: declared here
+  519 |     DoNotOptimize(Tp const& value) {
+      |     ^~~~~~~~~~~~~
+/home/user/Doubao/chats/38462875178598402/official-spine-kernel/benchmarks/kernels/bench_direct_conv2d_quantize_channel_x8x8.cc:32:29: warning: 'typename std::enable_if<(std::is_trivially_copyable<_Tp>::value && (sizeof (Tp) <= sizeof (Tp*)))>::type benchmark::DoNotOptimize(const Tp&) [with Tp = long int; typename std::enable_if<(std::is_trivially_copyable<_Tp>::value && (sizeof (Tp) <= sizeof (Tp*)))>::type = void]' is deprecated: The const-ref version of this method can permit undesired compiler optimizations in benchmarks [-Wdeprecated-declarations]
+   32 |     benchmark::DoNotOptimize(n);
+      |     ~~~~~~~~~~~~~~~~~~~~~~~~^~~
+/home/user/Doubao/chats/38462875178598402/official-spine-kernel/build/rv64-gcc112/_deps/google_benchmark-src/include/benchmark/benchmark.h:519:5: note: declared here
+  519 |     DoNotOptimize(Tp const& value) {
+      |     ^~~~~~~~~~~~~
+/home/user/Doubao/chats/38462875178598402/official-spine-kernel/benchmarks/kernels/bench_direct_conv2d_quantize_channel_x8x8.cc:32:29: warning: 'typename std::enable_if<(std::is_trivially_copyable<_Tp>::value && (sizeof (Tp) <= sizeof (Tp*)))>::type benchmark::DoNotOptimize(const Tp&) [with Tp = long int; typename std::enable_if<(std::is_trivially_copyable<_Tp>::value && (sizeof (Tp) <= sizeof (Tp*)))>::type = void]' is deprecated: The const-ref version of this method can permit undesired compiler optimizations in benchmarks [-Wdeprecated-declarations]
+   32 |     benchmark::DoNotOptimize(n);
+      |     ~~~~~~~~~~~~~~~~~~~~~~~~^~~
+/home/user/Doubao/chats/38462875178598402/official-spine-kernel/build/rv64-gcc112/_deps/google_benchmark-src/include/benchmark/benchmark.h:519:5: note: declared here
+  519 |     DoNotOptimize(Tp const& value) {
+      |     ^~~~~~~~~~~~~
+/home/user/Doubao/chats/38462875178598402/official-spine-kernel/benchmarks/kernels/bench_direct_conv2d_quantize_channel_x8x8.cc:32:29: warning: 'typename std::enable_if<(std::is_trivially_copyable<_Tp>::value && (sizeof (Tp) <= sizeof (Tp*)))>::type benchmark::DoNotOptimize(const Tp&) [with Tp = long int; typename std::enable_if<(std::is_trivially_copyable<_Tp>::value && (sizeof (Tp) <= sizeof (Tp*)))>::type = void]' is deprecated: The const-ref version of this method can permit undesired compiler optimizations in benchmarks [-Wdeprecated-declarations]
+   32 |     benchmark::DoNotOptimize(n);
+      |     ~~~~~~~~~~~~~~~~~~~~~~~~^~~
+/home/user/Doubao/chats/38462875178598402/official-spine-kernel/build/rv64-gcc112/_deps/google_benchmark-src/include/benchmark/benchmark.h:519:5: note: declared here
+  519 |     DoNotOptimize(Tp const& value) {
+      |     ^~~~~~~~~~~~~
+/home/user/Doubao/chats/38462875178598402/official-spine-kernel/benchmarks/kernels/bench_direct_conv2d_quantize_channel_x8x8.cc:33:29: warning: 'typename std::enable_if<(std::is_trivially_copyable<_Tp>::value && (sizeof (Tp) <= sizeof (Tp*)))>::type benchmark::DoNotOptimize(const Tp&) [with Tp = long int; typename std::enable_if<(std::is_trivially_copyable<_Tp>::value && (sizeof (Tp) <= sizeof (Tp*)))>::type = void]' is deprecated: The const-ref version of this method can permit undesired compiler optimizations in benchmarks [-Wdeprecated-declarations]
+   33 |     benchmark::DoNotOptimize(k);
+      |     ~~~~~~~~~~~~~~~~~~~~~~~~^~~
+/home/user/Doubao/chats/38462875178598402/official-spine-kernel/build/rv64-gcc112/_deps/google_benchmark-src/include/benchmark/benchmark.h:519:5: note: declared here
+  519 |     DoNotOptimize(Tp const& value) {
+      |     ^~~~~~~~~~~~~
+/home/user/Doubao/chats/38462875178598402/official-spine-kernel/benchmarks/kernels/bench_direct_conv2d_quantize_channel_x8x8.cc:33:29: warning: 'typename std::enable_if<(std::is_trivially_copyable<_Tp>::value && (sizeof (Tp) <= sizeof (Tp*)))>::type benchmark::DoNotOptimize(const Tp&) [with Tp = long int; typename std::enable_if<(std::is_trivially_copyable<_Tp>::value && (sizeof (Tp) <= sizeof (Tp*)))>::type = void]' is deprecated: The const-ref version of this method can permit undesired compiler optimizations in benchmarks [-Wdeprecated-declarations]
+   33 |     benchmark::DoNotOptimize(k);
+      |     ~~~~~~~~~~~~~~~~~~~~~~~~^~~
+/home/user/Doubao/chats/38462875178598402/official-spine-kernel/build/rv64-gcc112/_deps/google_benchmark-src/include/benchmark/benchmark.h:519:5: note: declared here
+  519 |     DoNotOptimize(Tp const& value) {
+      |     ^~~~~~~~~~~~~
+/home/user/Doubao/chats/38462875178598402/official-spine-kernel/benchmarks/kernels/bench_direct_conv2d_quantize_channel_x8x8.cc:33:29: warning: 'typename std::enable_if<(std::is_trivially_copyable<_Tp>::value && (sizeof (Tp) <= sizeof (Tp*)))>::type benchmark::DoNotOptimize(const Tp&) [with Tp = long int; typename std::enable_if<(std::is_trivially_copyable<_Tp>::value && (sizeof (Tp) <= sizeof (Tp*)))>::type = void]' is deprecated: The const-ref version of this method can permit undesired compiler optimizations in benchmarks [-Wdeprecated-declarations]
+   33 |     benchmark::DoNotOptimize(k);
+      |     ~~~~~~~~~~~~~~~~~~~~~~~~^~~
+/home/user/Doubao/chats/38462875178598402/official-spine-kernel/build/rv64-gcc112/_deps/google_benchmark-src/include/benchmark/benchmark.h:519:5: note: declared here
+  519 |     DoNotOptimize(Tp const& value) {
+      |     ^~~~~~~~~~~~~
+/home/user/Doubao/chats/38462875178598402/official-spine-kernel/benchmarks/kernels/bench_direct_conv2d_quantize_channel_x8x8.cc:34:29: warning: 'typename std::enable_if<(std::is_trivially_copyable<_Tp>::value && (sizeof (Tp) <= sizeof (Tp*)))>::type benchmark::DoNotOptimize(const Tp&) [with Tp = long int; typename std::enable_if<(std::is_trivially_copyable<_Tp>::value && (sizeof (Tp) <= sizeof (Tp*)))>::type = void]' is deprecated: The const-ref version of this method can permit undesired compiler optimizations in benchmarks [-Wdeprecated-declarations]
+   34 |     benchmark::DoNotOptimize(mb);
+      |     ~~~~~~~~~~~~~~~~~~~~~~~~^~~~
+/home/user/Doubao/chats/38462875178598402/official-spine-kernel/build/rv64-gcc112/_deps/google_benchmark-src/include/benchmark/benchmark.h:519:5: note: declared here
+  519 |     DoNotOptimize(Tp const& value) {
+      |     ^~~~~~~~~~~~~
+/home/user/Doubao/chats/38462875178598402/official-spine-kernel/benchmarks/kernels/bench_direct_conv2d_quantize_channel_x8x8.cc:34:29: warning: 'typename std::enable_if<(std::is_trivially_copyable<_Tp>::value && (sizeof (Tp) <= sizeof (Tp*)))>::type benchmark::DoNotOptimize(const Tp&) [with Tp = long int; typename std::enable_if<(std::is_trivially_copyable<_Tp>::value && (sizeof (Tp) <= sizeof (Tp*)))>::type = void]' is deprecated: The const-ref version of this method can permit undesired compiler optimizations in benchmarks [-Wdeprecated-declarations]
+   34 |     benchmark::DoNotOptimize(mb);
+      |     ~~~~~~~~~~~~~~~~~~~~~~~~^~~~
+/home/user/Doubao/chats/38462875178598402/official-spine-kernel/build/rv64-gcc112/_deps/google_benchmark-src/include/benchmark/benchmark.h:519:5: note: declared here
+  519 |     DoNotOptimize(Tp const& value) {
+      |     ^~~~~~~~~~~~~
+/home/user/Doubao/chats/38462875178598402/official-spine-kernel/benchmarks/kernels/bench_direct_conv2d_quantize_channel_x8x8.cc:34:29: warning: 'typename std::enable_if<(std::is_trivially_copyable<_Tp>::value && (sizeof (Tp) <= sizeof (Tp*)))>::type benchmark::DoNotOptimize(const Tp&) [with Tp = long int; typename std::enable_if<(std::is_trivially_copyable<_Tp>::value && (sizeof (Tp) <= sizeof (Tp*)))>::type = void]' is deprecated: The const-ref version of this method can permit undesired compiler optimizations in benchmarks [-Wdeprecated-declarations]
+   34 |     benchmark::DoNotOptimize(mb);
+      |     ~~~~~~~~~~~~~~~~~~~~~~~~^~~~
+/home/user/Doubao/chats/38462875178598402/official-spine-kernel/build/rv64-gcc112/_deps/google_benchmark-src/include/benchmark/benchmark.h:519:5: note: declared here
+  519 |     DoNotOptimize(Tp const& value) {
+      |     ^~~~~~~~~~~~~
+/home/user/Doubao/chats/38462875178598402/official-spine-kernel/benchmarks/kernels/bench_direct_conv2d_quantize_channel_x8x8.cc:35:29: warning: 'typename std::enable_if<(std::is_trivially_copyable<_Tp>::value && (sizeof (Tp) <= sizeof (Tp*)))>::type benchmark::DoNotOptimize(const Tp&) [with Tp = long int; typename std::enable_if<(std::is_trivially_copyable<_Tp>::value && (sizeof (Tp) <= sizeof (Tp*)))>::type = void]' is deprecated: The const-ref version of this method can permit undesired compiler optimizations in benchmarks [-Wdeprecated-declarations]
+   35 |     benchmark::DoNotOptimize(nb);
+      |     ~~~~~~~~~~~~~~~~~~~~~~~~^~~~
+/home/user/Doubao/chats/38462875178598402/official-spine-kernel/build/rv64-gcc112/_deps/google_benchmark-src/include/benchmark/benchmark.h:519:5: note: declared here
+  519 |     DoNotOptimize(Tp const& value) {
+      |     ^~~~~~~~~~~~~
+/home/user/Doubao/chats/38462875178598402/official-spine-kernel/benchmarks/kernels/bench_direct_conv2d_quantize_channel_x8x8.cc:35:29: warning: 'typename std::enable_if<(std::is_trivially_copyable<_Tp>::value && (sizeof (Tp) <= sizeof (Tp*)))>::type benchmark::DoNotOptimize(const Tp&) [with Tp = long int; typename std::enable_if<(std::is_trivially_copyable<_Tp>::value && (sizeof (Tp) <= sizeof (Tp*)))>::type = void]' is deprecated: The const-ref version of this method can permit undesired compiler optimizations in benchmarks [-Wdeprecated-declarations]
+   35 |     benchmark::DoNotOptimize(nb);
+      |     ~~~~~~~~~~~~~~~~~~~~~~~~^~~~
+/home/user/Doubao/chats/38462875178598402/official-spine-kernel/build/rv64-gcc112/_deps/google_benchmark-src/include/benchmark/benchmark.h:519:5: note: declared here
+  519 |     DoNotOptimize(Tp const& value) {
+      |     ^~~~~~~~~~~~~
+/home/user/Doubao/chats/38462875178598402/official-spine-kernel/benchmarks/kernels/bench_direct_conv2d_quantize_channel_x8x8.cc:35:29: warning: 'typename std::enable_if<(std::is_trivially_copyable<_Tp>::value && (sizeof (Tp) <= sizeof (Tp*)))>::type benchmark::DoNotOptimize(const Tp&) [with Tp = long int; typename std::enable_if<(std::is_trivially_copyable<_Tp>::value && (sizeof (Tp) <= sizeof (Tp*)))>::type = void]' is deprecated: The const-ref version of this method can permit undesired compiler optimizations in benchmarks [-Wdeprecated-declarations]
+   35 |     benchmark::DoNotOptimize(nb);
+      |     ~~~~~~~~~~~~~~~~~~~~~~~~^~~~
+/home/user/Doubao/chats/38462875178598402/official-spine-kernel/build/rv64-gcc112/_deps/google_benchmark-src/include/benchmark/benchmark.h:519:5: note: declared here
+  519 |     DoNotOptimize(Tp const& value) {
+      |     ^~~~~~~~~~~~~
+/home/user/Doubao/chats/38462875178598402/official-spine-kernel/benchmarks/kernels/bench_direct_conv2d_quantize_channel_x8x8.cc:36:29: warning: 'typename std::enable_if<(std::is_trivially_copyable<_Tp>::value && (sizeof (Tp) <= sizeof (Tp*)))>::type benchmark::DoNotOptimize(const Tp&) [with Tp = long int; typename std::enable_if<(std::is_trivially_copyable<_Tp>::value && (sizeof (Tp) <= sizeof (Tp*)))>::type = void]' is deprecated: The const-ref version of this method can permit undesired compiler optimizations in benchmarks [-Wdeprecated-declarations]
+   36 |     benchmark::DoNotOptimize(kb);
+      |     ~~~~~~~~~~~~~~~~~~~~~~~~^~~~
+/home/user/Doubao/chats/38462875178598402/official-spine-kernel/build/rv64-gcc112/_deps/google_benchmark-src/include/benchmark/benchmark.h:519:5: note: declared here
+  519 |     DoNotOptimize(Tp const& value) {
+      |     ^~~~~~~~~~~~~
+/home/user/Doubao/chats/38462875178598402/official-spine-kernel/benchmarks/kernels/bench_direct_conv2d_quantize_channel_x8x8.cc:36:29: warning: 'typename std::enable_if<(std::is_trivially_copyable<_Tp>::value && (sizeof (Tp) <= sizeof (Tp*)))>::type benchmark::DoNotOptimize(const Tp&) [with Tp = long int; typename std::enable_if<(std::is_trivially_copyable<_Tp>::value && (sizeof (Tp) <= sizeof (Tp*)))>::type = void]' is deprecated: The const-ref version of this method can permit undesired compiler optimizations in benchmarks [-Wdeprecated-declarations]
+   36 |     benchmark::DoNotOptimize(kb);
+      |     ~~~~~~~~~~~~~~~~~~~~~~~~^~~~
+/home/user/Doubao/chats/38462875178598402/official-spine-kernel/build/rv64-gcc112/_deps/google_benchmark-src/include/benchmark/benchmark.h:519:5: note: declared here
+  519 |     DoNotOptimize(Tp const& value) {
+      |     ^~~~~~~~~~~~~
+/home/user/Doubao/chats/38462875178598402/official-spine-kernel/benchmarks/kernels/bench_direct_conv2d_quantize_channel_x8x8.cc:36:29: warning: 'typename std::enable_if<(std::is_trivially_copyable<_Tp>::value && (sizeof (Tp) <= sizeof (Tp*)))>::type benchmark::DoNotOptimize(const Tp&) [with Tp = long int; typename std::enable_if<(std::is_trivially_copyable<_Tp>::value && (sizeof (Tp) <= sizeof (Tp*)))>::type = void]' is deprecated: The const-ref version of this method can permit undesired compiler optimizations in benchmarks [-Wdeprecated-declarations]
+   36 |     benchmark::DoNotOptimize(kb);
+      |     ~~~~~~~~~~~~~~~~~~~~~~~~^~~~
+/home/user/Doubao/chats/38462875178598402/official-spine-kernel/build/rv64-gcc112/_deps/google_benchmark-src/include/benchmark/benchmark.h:519:5: note: declared here
+  519 |     DoNotOptimize(Tp const& value) {
+      |     ^~~~~~~~~~~~~
+/home/user/Doubao/chats/38462875178598402/official-spine-kernel/benchmarks/kernels/bench_direct_conv2d_quantize_channel_x8x8.cc:37:29: warning: 'typename std::enable_if<(std::is_trivially_copyable<_Tp>::value && (sizeof (Tp) <= sizeof (Tp*)))>::type benchmark::DoNotOptimize(const Tp&) [with Tp = long int; typename std::enable_if<(std::is_trivially_copyable<_Tp>::value && (sizeof (Tp) <= sizeof (Tp*)))>::type = void]' is deprecated: The const-ref version of this method can permit undesired compiler optimizations in benchmarks [-Wdeprecated-declarations]
+   37 |     benchmark::DoNotOptimize(kh);
+      |     ~~~~~~~~~~~~~~~~~~~~~~~~^~~~
+/home/user/Doubao/chats/38462875178598402/official-spine-kernel/build/rv64-gcc112/_deps/google_benchmark-src/include/benchmark/benchmark.h:519:5: note: declared here
+  519 |     DoNotOptimize(Tp const& value) {
+      |     ^~~~~~~~~~~~~
+/home/user/Doubao/chats/38462875178598402/official-spine-kernel/benchmarks/kernels/bench_direct_conv2d_quantize_channel_x8x8.cc:37:29: warning: 'typename std::enable_if<(std::is_trivially_copyable<_Tp>::value && (sizeof (Tp) <= sizeof (Tp*)))>::type benchmark::DoNotOptimize(const Tp&) [with Tp = long int; typename std::enable_if<(std::is_trivially_copyable<_Tp>::value && (sizeof (Tp) <= sizeof (Tp*)))>::type = void]' is deprecated: The const-ref version of this method can permit undesired compiler optimizations in benchmarks [-Wdeprecated-declarations]
+   37 |     benchmark::DoNotOptimize(kh);
+      |     ~~~~~~~~~~~~~~~~~~~~~~~~^~~~
+/home/user/Doubao/chats/38462875178598402/official-spine-kernel/build/rv64-gcc112/_deps/google_benchmark-src/include/benchmark/benchmark.h:519:5: note: declared here
+  519 |     DoNotOptimize(Tp const& value) {
+      |     ^~~~~~~~~~~~~
+/home/user/Doubao/chats/38462875178598402/official-spine-kernel/benchmarks/kernels/bench_direct_conv2d_quantize_channel_x8x8.cc:37:29: warning: 'typename std::enable_if<(std::is_trivially_copyable<_Tp>::value && (sizeof (Tp) <= sizeof (Tp*)))>::type benchmark::DoNotOptimize(const Tp&) [with Tp = long int; typename std::enable_if<(std::is_trivially_copyable<_Tp>::value && (sizeof (Tp) <= sizeof (Tp*)))>::type = void]' is deprecated: The const-ref version of this method can permit undesired compiler optimizations in benchmarks [-Wdeprecated-declarations]
+   37 |     benchmark::DoNotOptimize(kh);
+      |     ~~~~~~~~~~~~~~~~~~~~~~~~^~~~
+/home/user/Doubao/chats/38462875178598402/official-spine-kernel/build/rv64-gcc112/_deps/google_benchmark-src/include/benchmark/benchmark.h:519:5: note: declared here
+  519 |     DoNotOptimize(Tp const& value) {
+      |     ^~~~~~~~~~~~~
+/home/user/Doubao/chats/38462875178598402/official-spine-kernel/benchmarks/kernels/bench_direct_conv2d_quantize_channel_x8x8.cc:38:29: warning: 'typename std::enable_if<(std::is_trivially_copyable<_Tp>::value && (sizeof (Tp) <= sizeof (Tp*)))>::type benchmark::DoNotOptimize(const Tp&) [with Tp = long int; typename std::enable_if<(std::is_trivially_copyable<_Tp>::value && (sizeof (Tp) <= sizeof (Tp*)))>::type = void]' is deprecated: The const-ref version of this method can permit undesired compiler optimizations in benchmarks [-Wdeprecated-declarations]
+   38 |     benchmark::DoNotOptimize(kw);
+      |     ~~~~~~~~~~~~~~~~~~~~~~~~^~~~
+/home/user/Doubao/chats/38462875178598402/official-spine-kernel/build/rv64-gcc112/_deps/google_benchmark-src/include/benchmark/benchmark.h:519:5: note: declared here
+  519 |     DoNotOptimize(Tp const& value) {
+      |     ^~~~~~~~~~~~~
+/home/user/Doubao/chats/38462875178598402/official-spine-kernel/benchmarks/kernels/bench_direct_conv2d_quantize_channel_x8x8.cc:38:29: warning: 'typename std::enable_if<(std::is_trivially_copyable<_Tp>::value && (sizeof (Tp) <= sizeof (Tp*)))>::type benchmark::DoNotOptimize(const Tp&) [with Tp = long int; typename std::enable_if<(std::is_trivially_copyable<_Tp>::value && (sizeof (Tp) <= sizeof (Tp*)))>::type = void]' is deprecated: The const-ref version of this method can permit undesired compiler optimizations in benchmarks [-Wdeprecated-declarations]
+   38 |     benchmark::DoNotOptimize(kw);
+      |     ~~~~~~~~~~~~~~~~~~~~~~~~^~~~
+/home/user/Doubao/chats/38462875178598402/official-spine-kernel/build/rv64-gcc112/_deps/google_benchmark-src/include/benchmark/benchmark.h:519:5: note: declared here
+  519 |     DoNotOptimize(Tp const& value) {
+      |     ^~~~~~~~~~~~~
+/home/user/Doubao/chats/38462875178598402/official-spine-kernel/benchmarks/kernels/bench_direct_conv2d_quantize_channel_x8x8.cc:38:29: warning: 'typename std::enable_if<(std::is_trivially_copyable<_Tp>::value && (sizeof (Tp) <= sizeof (Tp*)))>::type benchmark::DoNotOptimize(const Tp&) [with Tp = long int; typename std::enable_if<(std::is_trivially_copyable<_Tp>::value && (sizeof (Tp) <= sizeof (Tp*)))>::type = void]' is deprecated: The const-ref version of this method can permit undesired compiler optimizations in benchmarks [-Wdeprecated-declarations]
+   38 |     benchmark::DoNotOptimize(kw);
+      |     ~~~~~~~~~~~~~~~~~~~~~~~~^~~~
+/home/user/Doubao/chats/38462875178598402/official-spine-kernel/build/rv64-gcc112/_deps/google_benchmark-src/include/benchmark/benchmark.h:519:5: note: declared here
+  519 |     DoNotOptimize(Tp const& value) {
+      |     ^~~~~~~~~~~~~
+/home/user/Doubao/chats/38462875178598402/official-spine-kernel/benchmarks/kernels/bench_direct_conv2d_quantize_channel_x8x8.cc:39:29: warning: 'typename std::enable_if<(std::is_trivially_copyable<_Tp>::value && (sizeof (Tp) <= sizeof (Tp*)))>::type benchmark::DoNotOptimize(const Tp&) [with Tp = long int; typename std::enable_if<(std::is_trivially_copyable<_Tp>::value && (sizeof (Tp) <= sizeof (Tp*)))>::type = void]' is deprecated: The const-ref version of this method can permit undesired compiler optimizations in benchmarks [-Wdeprecated-declarations]
+   39 |     benchmark::DoNotOptimize(stride);
+      |     ~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~
+/home/user/Doubao/chats/38462875178598402/official-spine-kernel/build/rv64-gcc112/_deps/google_benchmark-src/include/benchmark/benchmark.h:519:5: note: declared here
+  519 |     DoNotOptimize(Tp const& value) {
+      |     ^~~~~~~~~~~~~
+/home/user/Doubao/chats/38462875178598402/official-spine-kernel/benchmarks/kernels/bench_direct_conv2d_quantize_channel_x8x8.cc:39:29: warning: 'typename std::enable_if<(std::is_trivially_copyable<_Tp>::value && (sizeof (Tp) <= sizeof (Tp*)))>::type benchmark::DoNotOptimize(const Tp&) [with Tp = long int; typename std::enable_if<(std::is_trivially_copyable<_Tp>::value && (sizeof (Tp) <= sizeof (Tp*)))>::type = void]' is deprecated: The const-ref version of this method can permit undesired compiler optimizations in benchmarks [-Wdeprecated-declarations]
+   39 |     benchmark::DoNotOptimize(stride);
+      |     ~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~
+/home/user/Doubao/chats/38462875178598402/official-spine-kernel/build/rv64-gcc112/_deps/google_benchmark-src/include/benchmark/benchmark.h:519:5: note: declared here
+  519 |     DoNotOptimize(Tp const& value) {
+      |     ^~~~~~~~~~~~~
+/home/user/Doubao/chats/38462875178598402/official-spine-kernel/benchmarks/kernels/bench_direct_conv2d_quantize_channel_x8x8.cc:39:29: warning: 'typename std::enable_if<(std::is_trivially_copyable<_Tp>::value && (sizeof (Tp) <= sizeof (Tp*)))>::type benchmark::DoNotOptimize(const Tp&) [with Tp = long int; typename std::enable_if<(std::is_trivially_copyable<_Tp>::value && (sizeof (Tp) <= sizeof (Tp*)))>::type = void]' is deprecated: The const-ref version of this method can permit undesired compiler optimizations in benchmarks [-Wdeprecated-declarations]
+   39 |     benchmark::DoNotOptimize(stride);
+      |     ~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~
+/home/user/Doubao/chats/38462875178598402/official-spine-kernel/build/rv64-gcc112/_deps/google_benchmark-src/include/benchmark/benchmark.h:519:5: note: declared here
+  519 |     DoNotOptimize(Tp const& value) {
+      |     ^~~~~~~~~~~~~
+[167/213] Building CXX object benchmarks/CMakeFiles/spine_bench.dir/kernels/bench_kchunk.cc.o
+[168/213] Building CXX object benchmarks/CMakeFiles/spine_bench.dir/kernels/bench_memcpy2d.cc.o
+[169/213] Building CXX object benchmarks/CMakeFiles/spine_bench.dir/kernels/bench_memory.cc.o
+[170/213] Building CXX object benchmarks/CMakeFiles/spine_bench.dir/kernels/bench_mmt4d_quantize_x4x4.cc.o
+[171/213] Building CXX object benchmarks/CMakeFiles/spine_bench.dir/kernels/bench_mmt4d_quantize.cc.o
+[172/213] Building CXX object benchmarks/CMakeFiles/spine_bench.dir/kernels/bench_mmt4d_f16f16.cc.o
+[173/213] Building CXX object benchmarks/CMakeFiles/spine_bench.dir/kernels/bench_mmt4d_quantize_x4x4_hp.cc.o
+[174/213] Building CXX object benchmarks/CMakeFiles/spine_bench.dir/kernels/bench_mmt4d_repack.cc.o
+[175/213] Building CXX object benchmarks/CMakeFiles/spine_bench.dir/kernels/bench_mmt4d_quantize_x8x4.cc.o
+[176/213] Building CXX object benchmarks/CMakeFiles/spine_bench.dir/kernels/bench_mmt4d_repack_quantize.cc.o
+[177/213] Building CXX object benchmarks/CMakeFiles/spine_bench.dir/kernels/bench_pack_dnn.cc.o
+[178/213] Building CXX object benchmarks/CMakeFiles/spine_bench.dir/kernels/bench_pack_slide.cc.o
+[179/213] Building CXX object benchmarks/CMakeFiles/spine_bench.dir/kernels/bench_pack.cc.o
+[180/213] Building CXX object benchmarks/CMakeFiles/spine_bench.dir/kernels/bench_pad.cc.o
+[181/213] Building CXX object benchmarks/CMakeFiles/spine_bench.dir/kernels/bench_permute.cc.o
+[182/213] Building CXX object benchmarks/CMakeFiles/spine_bench.dir/kernels/bench_permute_3d.cc.o
+[183/213] Building CXX object benchmarks/CMakeFiles/spine_bench.dir/kernels/bench_patch_embedding_pack_3d_v2.cc.o
+[184/213] Building ASM object benchmarks/CMakeFiles/spine_bench.dir/kernels/self_mmt4d_f16_s8c4.s.o
+[185/213] Building ASM object benchmarks/CMakeFiles/spine_bench.dir/kernels/self_mmt4d_f16_v1.s.o
+[186/213] Building ASM object benchmarks/CMakeFiles/spine_bench.dir/kernels/self_mmt4d_f16_wide4.s.o
+[187/213] Building CXX object benchmarks/CMakeFiles/spine_bench.dir/kernels/bench_reduce.cc.o
+[188/213] Building CXX object _deps/google_benchmark-build/src/CMakeFiles/benchmark.dir/benchmark_api_internal.cc.o
+[189/213] Building CXX object _deps/google_benchmark-build/src/CMakeFiles/benchmark.dir/benchmark.cc.o
+[190/213] Building CXX object benchmarks/CMakeFiles/spine_bench.dir/kernels/bench_repack.cc.o
+[191/213] Building CXX object _deps/google_benchmark-build/src/CMakeFiles/benchmark.dir/benchmark_name.cc.o
+[192/213] Building CXX object benchmarks/CMakeFiles/spine_bench.dir/kernels/bench_shuffle_pack_x4.cc.o
+[193/213] Building CXX object benchmarks/CMakeFiles/spine_bench.dir/kernels/bench_spatial.cc.o
+[194/213] Building CXX object benchmarks/CMakeFiles/spine_bench.dir/kernels/bench_split.cc.o
+[195/213] Building CXX object benchmarks/CMakeFiles/spine_bench.dir/kernels/bench_unpack.cc.o
+[196/213] Building CXX object _deps/google_benchmark-build/src/CMakeFiles/benchmark.dir/check.cc.o
+[197/213] Building CXX object _deps/google_benchmark-build/src/CMakeFiles/benchmark.dir/benchmark_register.cc.o
+[198/213] Building CXX object _deps/google_benchmark-build/src/CMakeFiles/benchmark.dir/colorprint.cc.o
+[199/213] Building CXX object _deps/google_benchmark-build/src/CMakeFiles/benchmark.dir/counter.cc.o
+[200/213] Building CXX object _deps/google_benchmark-build/src/CMakeFiles/benchmark.dir/commandlineflags.cc.o
+[201/213] Building CXX object _deps/google_benchmark-build/src/CMakeFiles/benchmark.dir/complexity.cc.o
+[202/213] Building CXX object _deps/google_benchmark-build/src/CMakeFiles/benchmark.dir/console_reporter.cc.o
+[203/213] Building CXX object _deps/google_benchmark-build/src/CMakeFiles/benchmark.dir/benchmark_runner.cc.o
+[204/213] Building CXX object _deps/google_benchmark-build/src/CMakeFiles/benchmark.dir/csv_reporter.cc.o
+[205/213] Building CXX object _deps/google_benchmark-build/src/CMakeFiles/benchmark.dir/reporter.cc.o
+[206/213] Building CXX object _deps/google_benchmark-build/src/CMakeFiles/benchmark.dir/json_reporter.cc.o
+[207/213] Building CXX object _deps/google_benchmark-build/src/CMakeFiles/benchmark.dir/perf_counters.cc.o
+[208/213] Building CXX object _deps/google_benchmark-build/src/CMakeFiles/benchmark.dir/string_util.cc.o
+[209/213] Building CXX object _deps/google_benchmark-build/src/CMakeFiles/benchmark.dir/statistics.cc.o
+[210/213] Building CXX object _deps/google_benchmark-build/src/CMakeFiles/benchmark.dir/timers.cc.o
+[211/213] Building CXX object _deps/google_benchmark-build/src/CMakeFiles/benchmark.dir/sysinfo.cc.o
+[212/213] Linking CXX static library _deps/google_benchmark-build/src/libbenchmark.a
+[213/213] Linking CXX executable benchmarks/spine_bench
+==== REBUILD 2027-01-01T22:01:27+08:00 with case_tag audit ====
+[0/2] Re-checking globbed directories...
+[1/30] Building CXX object benchmarks/CMakeFiles/spine_bench.dir/kernels/bench_concat.cc.o
+[2/30] Building CXX object benchmarks/CMakeFiles/spine_bench.dir/kernels/bench_mmt4d_transb.cc.o
+[3/30] Building CXX object benchmarks/CMakeFiles/spine_bench.dir/kernels/bench_direct_conv2d_quantize_channel_1xn.cc.o
+[4/30] Building CXX object benchmarks/CMakeFiles/spine_bench.dir/bench_util.cc.o
+[5/30] Building CXX object benchmarks/CMakeFiles/spine_bench.dir/kernels/bench_concat_quantize.cc.o
+[6/30] Building CXX object benchmarks/CMakeFiles/spine_bench.dir/kernels/bench_direct_conv2d.cc.o
+[7/30] Building CXX object benchmarks/CMakeFiles/spine_bench.dir/kernels/bench_direct_conv2d_quantize_channel_x8x8.cc.o
+/home/user/Doubao/chats/38462875178598402/official-spine-kernel/benchmarks/kernels/bench_direct_conv2d_quantize_channel_x8x8.cc: In function 'void bench_direct_conv2d_quantize_channel_x8x8_k5s1d1(benchmark::State&)':
+/home/user/Doubao/chats/38462875178598402/official-spine-kernel/benchmarks/kernels/bench_direct_conv2d_quantize_channel_x8x8.cc:29:29: warning: 'typename std::enable_if<(std::is_trivially_copyable<_Tp>::value && (sizeof (Tp) <= sizeof (Tp*)))>::type benchmark::DoNotOptimize(const Tp&) [with Tp = long int; typename std::enable_if<(std::is_trivially_copyable<_Tp>::value && (sizeof (Tp) <= sizeof (Tp*)))>::type = void]' is deprecated: The const-ref version of this method can permit undesired compiler optimizations in benchmarks [-Wdeprecated-declarations]
+   29 |     benchmark::DoNotOptimize(b);
+      |     ~~~~~~~~~~~~~~~~~~~~~~~~^~~
+In file included from /home/user/Doubao/chats/38462875178598402/official-spine-kernel/benchmarks/include/bench_util.h:7,
+                 from /home/user/Doubao/chats/38462875178598402/official-spine-kernel/benchmarks/kernels/bench_direct_conv2d_quantize_channel_x8x8.cc:5:
+/home/user/Doubao/chats/38462875178598402/official-spine-kernel/build/rv64-gcc112/_deps/google_benchmark-src/include/benchmark/benchmark.h:519:5: note: declared here
+  519 |     DoNotOptimize(Tp const& value) {
+      |     ^~~~~~~~~~~~~
+/home/user/Doubao/chats/38462875178598402/official-spine-kernel/benchmarks/kernels/bench_direct_conv2d_quantize_channel_x8x8.cc:30:29: warning: 'typename std::enable_if<(std::is_trivially_copyable<_Tp>::value && (sizeof (Tp) <= sizeof (Tp*)))>::type benchmark::DoNotOptimize(const Tp&) [with Tp = long int; typename std::enable_if<(std::is_trivially_copyable<_Tp>::value && (sizeof (Tp) <= sizeof (Tp*)))>::type = void]' is deprecated: The const-ref version of this method can permit undesired compiler optimizations in benchmarks [-Wdeprecated-declarations]
+   30 |     benchmark::DoNotOptimize(h);
+      |     ~~~~~~~~~~~~~~~~~~~~~~~~^~~
+/home/user/Doubao/chats/38462875178598402/official-spine-kernel/build/rv64-gcc112/_deps/google_benchmark-src/include/benchmark/benchmark.h:519:5: note: declared here
+  519 |     DoNotOptimize(Tp const& value) {
+      |     ^~~~~~~~~~~~~
+/home/user/Doubao/chats/38462875178598402/official-spine-kernel/benchmarks/kernels/bench_direct_conv2d_quantize_channel_x8x8.cc:31:29: warning: 'typename std::enable_if<(std::is_trivially_copyable<_Tp>::value && (sizeof (Tp) <= sizeof (Tp*)))>::type benchmark::DoNotOptimize(const Tp&) [with Tp = long int; typename std::enable_if<(std::is_trivially_copyable<_Tp>::value && (sizeof (Tp) <= sizeof (Tp*)))>::type = void]' is deprecated: The const-ref version of this method can permit undesired compiler optimizations in benchmarks [-Wdeprecated-declarations]
+   31 |     benchmark::DoNotOptimize(m);
+      |     ~~~~~~~~~~~~~~~~~~~~~~~~^~~
+/home/user/Doubao/chats/38462875178598402/official-spine-kernel/build/rv64-gcc112/_deps/google_benchmark-src/include/benchmark/benchmark.h:519:5: note: declared here
+  519 |     DoNotOptimize(Tp const& value) {
+      |     ^~~~~~~~~~~~~
+/home/user/Doubao/chats/38462875178598402/official-spine-kernel/benchmarks/kernels/bench_direct_conv2d_quantize_channel_x8x8.cc:32:29: warning: 'typename std::enable_if<(std::is_trivially_copyable<_Tp>::value && (sizeof (Tp) <= sizeof (Tp*)))>::type benchmark::DoNotOptimize(const Tp&) [with Tp = long int; typename std::enable_if<(std::is_trivially_copyable<_Tp>::value && (sizeof (Tp) <= sizeof (Tp*)))>::type = void]' is deprecated: The const-ref version of this method can permit undesired compiler optimizations in benchmarks [-Wdeprecated-declarations]
+   32 |     benchmark::DoNotOptimize(n);
+      |     ~~~~~~~~~~~~~~~~~~~~~~~~^~~
+/home/user/Doubao/chats/38462875178598402/official-spine-kernel/build/rv64-gcc112/_deps/google_benchmark-src/include/benchmark/benchmark.h:519:5: note: declared here
+  519 |     DoNotOptimize(Tp const& value) {
+      |     ^~~~~~~~~~~~~
+/home/user/Doubao/chats/38462875178598402/official-spine-kernel/benchmarks/kernels/bench_direct_conv2d_quantize_channel_x8x8.cc:33:29: warning: 'typename std::enable_if<(std::is_trivially_copyable<_Tp>::value && (sizeof (Tp) <= sizeof (Tp*)))>::type benchmark::DoNotOptimize(const Tp&) [with Tp = long int; typename std::enable_if<(std::is_trivially_copyable<_Tp>::value && (sizeof (Tp) <= sizeof (Tp*)))>::type = void]' is deprecated: The const-ref version of this method can permit undesired compiler optimizations in benchmarks [-Wdeprecated-declarations]
+   33 |     benchmark::DoNotOptimize(k);
+      |     ~~~~~~~~~~~~~~~~~~~~~~~~^~~
+/home/user/Doubao/chats/38462875178598402/official-spine-kernel/build/rv64-gcc112/_deps/google_benchmark-src/include/benchmark/benchmark.h:519:5: note: declared here
+  519 |     DoNotOptimize(Tp const& value) {
+      |     ^~~~~~~~~~~~~
+/home/user/Doubao/chats/38462875178598402/official-spine-kernel/benchmarks/kernels/bench_direct_conv2d_quantize_channel_x8x8.cc:34:29: warning: 'typename std::enable_if<(std::is_trivially_copyable<_Tp>::value && (sizeof (Tp) <= sizeof (Tp*)))>::type benchmark::DoNotOptimize(const Tp&) [with Tp = long int; typename std::enable_if<(std::is_trivially_copyable<_Tp>::value && (sizeof (Tp) <= sizeof (Tp*)))>::type = void]' is deprecated: The const-ref version of this method can permit undesired compiler optimizations in benchmarks [-Wdeprecated-declarations]
+   34 |     benchmark::DoNotOptimize(mb);
+      |     ~~~~~~~~~~~~~~~~~~~~~~~~^~~~
+/home/user/Doubao/chats/38462875178598402/official-spine-kernel/build/rv64-gcc112/_deps/google_benchmark-src/include/benchmark/benchmark.h:519:5: note: declared here
+  519 |     DoNotOptimize(Tp const& value) {
+      |     ^~~~~~~~~~~~~
+/home/user/Doubao/chats/38462875178598402/official-spine-kernel/benchmarks/kernels/bench_direct_conv2d_quantize_channel_x8x8.cc:35:29: warning: 'typename std::enable_if<(std::is_trivially_copyable<_Tp>::value && (sizeof (Tp) <= sizeof (Tp*)))>::type benchmark::DoNotOptimize(const Tp&) [with Tp = long int; typename std::enable_if<(std::is_trivially_copyable<_Tp>::value && (sizeof (Tp) <= sizeof (Tp*)))>::type = void]' is deprecated: The const-ref version of this method can permit undesired compiler optimizations in benchmarks [-Wdeprecated-declarations]
+   35 |     benchmark::DoNotOptimize(nb);
+      |     ~~~~~~~~~~~~~~~~~~~~~~~~^~~~
+/home/user/Doubao/chats/38462875178598402/official-spine-kernel/build/rv64-gcc112/_deps/google_benchmark-src/include/benchmark/benchmark.h:519:5: note: declared here
+  519 |     DoNotOptimize(Tp const& value) {
+      |     ^~~~~~~~~~~~~
+/home/user/Doubao/chats/38462875178598402/official-spine-kernel/benchmarks/kernels/bench_direct_conv2d_quantize_channel_x8x8.cc:36:29: warning: 'typename std::enable_if<(std::is_trivially_copyable<_Tp>::value && (sizeof (Tp) <= sizeof (Tp*)))>::type benchmark::DoNotOptimize(const Tp&) [with Tp = long int; typename std::enable_if<(std::is_trivially_copyable<_Tp>::value && (sizeof (Tp) <= sizeof (Tp*)))>::type = void]' is deprecated: The const-ref version of this method can permit undesired compiler optimizations in benchmarks [-Wdeprecated-declarations]
+   36 |     benchmark::DoNotOptimize(kb);
+      |     ~~~~~~~~~~~~~~~~~~~~~~~~^~~~
+/home/user/Doubao/chats/38462875178598402/official-spine-kernel/build/rv64-gcc112/_deps/google_benchmark-src/include/benchmark/benchmark.h:519:5: note: declared here
+  519 |     DoNotOptimize(Tp const& value) {
+      |     ^~~~~~~~~~~~~
+/home/user/Doubao/chats/38462875178598402/official-spine-kernel/benchmarks/kernels/bench_direct_conv2d_quantize_channel_x8x8.cc:37:29: warning: 'typename std::enable_if<(std::is_trivially_copyable<_Tp>::value && (sizeof (Tp) <= sizeof (Tp*)))>::type benchmark::DoNotOptimize(const Tp&) [with Tp = long int; typename std::enable_if<(std::is_trivially_copyable<_Tp>::value && (sizeof (Tp) <= sizeof (Tp*)))>::type = void]' is deprecated: The const-ref version of this method can permit undesired compiler optimizations in benchmarks [-Wdeprecated-declarations]
+   37 |     benchmark::DoNotOptimize(kh);
+      |     ~~~~~~~~~~~~~~~~~~~~~~~~^~~~
+/home/user/Doubao/chats/38462875178598402/official-spine-kernel/build/rv64-gcc112/_deps/google_benchmark-src/include/benchmark/benchmark.h:519:5: note: declared here
+  519 |     DoNotOptimize(Tp const& value) {
+      |     ^~~~~~~~~~~~~
+/home/user/Doubao/chats/38462875178598402/official-spine-kernel/benchmarks/kernels/bench_direct_conv2d_quantize_channel_x8x8.cc:38:29: warning: 'typename std::enable_if<(std::is_trivially_copyable<_Tp>::value && (sizeof (Tp) <= sizeof (Tp*)))>::type benchmark::DoNotOptimize(const Tp&) [with Tp = long int; typename std::enable_if<(std::is_trivially_copyable<_Tp>::value && (sizeof (Tp) <= sizeof (Tp*)))>::type = void]' is deprecated: The const-ref version of this method can permit undesired compiler optimizations in benchmarks [-Wdeprecated-declarations]
+   38 |     benchmark::DoNotOptimize(kw);
+      |     ~~~~~~~~~~~~~~~~~~~~~~~~^~~~
+/home/user/Doubao/chats/38462875178598402/official-spine-kernel/build/rv64-gcc112/_deps/google_benchmark-src/include/benchmark/benchmark.h:519:5: note: declared here
+  519 |     DoNotOptimize(Tp const& value) {
+      |     ^~~~~~~~~~~~~
+/home/user/Doubao/chats/38462875178598402/official-spine-kernel/benchmarks/kernels/bench_direct_conv2d_quantize_channel_x8x8.cc:39:29: warning: 'typename std::enable_if<(std::is_trivially_copyable<_Tp>::value && (sizeof (Tp) <= sizeof (Tp*)))>::type benchmark::DoNotOptimize(const Tp&) [with Tp = long int; typename std::enable_if<(std::is_trivially_copyable<_Tp>::value && (sizeof (Tp) <= sizeof (Tp*)))>::type = void]' is deprecated: The const-ref version of this method can permit undesired compiler optimizations in benchmarks [-Wdeprecated-declarations]
+   39 |     benchmark::DoNotOptimize(stride);
+      |     ~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~
+/home/user/Doubao/chats/38462875178598402/official-spine-kernel/build/rv64-gcc112/_deps/google_benchmark-src/include/benchmark/benchmark.h:519:5: note: declared here
+  519 |     DoNotOptimize(Tp const& value) {
+      |     ^~~~~~~~~~~~~
+/home/user/Doubao/chats/38462875178598402/official-spine-kernel/benchmarks/kernels/bench_direct_conv2d_quantize_channel_x8x8.cc: In instantiation of 'void bench_direct_conv2d_quantize_channel_x8x8_k5s1d1(benchmark::State&) [with Backend = ScalarBackend]':
+/home/user/Doubao/chats/38462875178598402/official-spine-kernel/benchmarks/kernels/bench_direct_conv2d_quantize_channel_x8x8.cc:142:1:   required from here
+ 1578 |               #n "<" #__VA_ARGS__ ">", n<__VA_ARGS__>)))
+      |                                                      ^
+/home/user/Doubao/chats/38462875178598402/official-spine-kernel/benchmarks/kernels/bench_direct_conv2d_quantize_channel_x8x8.cc:29:29: warning: 'typename std::enable_if<(std::is_trivially_copyable<_Tp>::value && (sizeof (Tp) <= sizeof (Tp*)))>::type benchmark::DoNotOptimize(const Tp&) [with Tp = long int; typename std::enable_if<(std::is_trivially_copyable<_Tp>::value && (sizeof (Tp) <= sizeof (Tp*)))>::type = void]' is deprecated: The const-ref version of this method can permit undesired compiler optimizations in benchmarks [-Wdeprecated-declarations]
+   29 |     benchmark::DoNotOptimize(b);
+      |     ~~~~~~~~~~~~~~~~~~~~~~~~^~~
+/home/user/Doubao/chats/38462875178598402/official-spine-kernel/build/rv64-gcc112/_deps/google_benchmark-src/include/benchmark/benchmark.h:519:5: note: declared here
+  519 |     DoNotOptimize(Tp const& value) {
+      |     ^~~~~~~~~~~~~
+/home/user/Doubao/chats/38462875178598402/official-spine-kernel/benchmarks/kernels/bench_direct_conv2d_quantize_channel_x8x8.cc:29:29: warning: 'typename std::enable_if<(std::is_trivially_copyable<_Tp>::value && (sizeof (Tp) <= sizeof (Tp*)))>::type benchmark::DoNotOptimize(const Tp&) [with Tp = long int; typename std::enable_if<(std::is_trivially_copyable<_Tp>::value && (sizeof (Tp) <= sizeof (Tp*)))>::type = void]' is deprecated: The const-ref version of this method can permit undesired compiler optimizations in benchmarks [-Wdeprecated-declarations]
+   29 |     benchmark::DoNotOptimize(b);
+      |     ~~~~~~~~~~~~~~~~~~~~~~~~^~~
+/home/user/Doubao/chats/38462875178598402/official-spine-kernel/build/rv64-gcc112/_deps/google_benchmark-src/include/benchmark/benchmark.h:519:5: note: declared here
+  519 |     DoNotOptimize(Tp const& value) {
+      |     ^~~~~~~~~~~~~
+/home/user/Doubao/chats/38462875178598402/official-spine-kernel/benchmarks/kernels/bench_direct_conv2d_quantize_channel_x8x8.cc:29:29: warning: 'typename std::enable_if<(std::is_trivially_copyable<_Tp>::value && (sizeof (Tp) <= sizeof (Tp*)))>::type benchmark::DoNotOptimize(const Tp&) [with Tp = long int; typename std::enable_if<(std::is_trivially_copyable<_Tp>::value && (sizeof (Tp) <= sizeof (Tp*)))>::type = void]' is deprecated: The const-ref version of this method can permit undesired compiler optimizations in benchmarks [-Wdeprecated-declarations]
+   29 |     benchmark::DoNotOptimize(b);
+      |     ~~~~~~~~~~~~~~~~~~~~~~~~^~~
+/home/user/Doubao/chats/38462875178598402/official-spine-kernel/build/rv64-gcc112/_deps/google_benchmark-src/include/benchmark/benchmark.h:519:5: note: declared here
+  519 |     DoNotOptimize(Tp const& value) {
+      |     ^~~~~~~~~~~~~
+/home/user/Doubao/chats/38462875178598402/official-spine-kernel/benchmarks/kernels/bench_direct_conv2d_quantize_channel_x8x8.cc:30:29: warning: 'typename std::enable_if<(std::is_trivially_copyable<_Tp>::value && (sizeof (Tp) <= sizeof (Tp*)))>::type benchmark::DoNotOptimize(const Tp&) [with Tp = long int; typename std::enable_if<(std::is_trivially_copyable<_Tp>::value && (sizeof (Tp) <= sizeof (Tp*)))>::type = void]' is deprecated: The const-ref version of this method can permit undesired compiler optimizations in benchmarks [-Wdeprecated-declarations]
+   30 |     benchmark::DoNotOptimize(h);
+      |     ~~~~~~~~~~~~~~~~~~~~~~~~^~~
+/home/user/Doubao/chats/38462875178598402/official-spine-kernel/build/rv64-gcc112/_deps/google_benchmark-src/include/benchmark/benchmark.h:519:5: note: declared here
+  519 |     DoNotOptimize(Tp const& value) {
+      |     ^~~~~~~~~~~~~
+/home/user/Doubao/chats/38462875178598402/official-spine-kernel/benchmarks/kernels/bench_direct_conv2d_quantize_channel_x8x8.cc:30:29: warning: 'typename std::enable_if<(std::is_trivially_copyable<_Tp>::value && (sizeof (Tp) <= sizeof (Tp*)))>::type benchmark::DoNotOptimize(const Tp&) [with Tp = long int; typename std::enable_if<(std::is_trivially_copyable<_Tp>::value && (sizeof (Tp) <= sizeof (Tp*)))>::type = void]' is deprecated: The const-ref version of this method can permit undesired compiler optimizations in benchmarks [-Wdeprecated-declarations]
+   30 |     benchmark::DoNotOptimize(h);
+      |     ~~~~~~~~~~~~~~~~~~~~~~~~^~~
+/home/user/Doubao/chats/38462875178598402/official-spine-kernel/build/rv64-gcc112/_deps/google_benchmark-src/include/benchmark/benchmark.h:519:5: note: declared here
+  519 |     DoNotOptimize(Tp const& value) {
+      |     ^~~~~~~~~~~~~
+/home/user/Doubao/chats/38462875178598402/official-spine-kernel/benchmarks/kernels/bench_direct_conv2d_quantize_channel_x8x8.cc:30:29: warning: 'typename std::enable_if<(std::is_trivially_copyable<_Tp>::value && (sizeof (Tp) <= sizeof (Tp*)))>::type benchmark::DoNotOptimize(const Tp&) [with Tp = long int; typename std::enable_if<(std::is_trivially_copyable<_Tp>::value && (sizeof (Tp) <= sizeof (Tp*)))>::type = void]' is deprecated: The const-ref version of this method can permit undesired compiler optimizations in benchmarks [-Wdeprecated-declarations]
+   30 |     benchmark::DoNotOptimize(h);
+      |     ~~~~~~~~~~~~~~~~~~~~~~~~^~~
+/home/user/Doubao/chats/38462875178598402/official-spine-kernel/build/rv64-gcc112/_deps/google_benchmark-src/include/benchmark/benchmark.h:519:5: note: declared here
+  519 |     DoNotOptimize(Tp const& value) {
+      |     ^~~~~~~~~~~~~
+/home/user/Doubao/chats/38462875178598402/official-spine-kernel/benchmarks/kernels/bench_direct_conv2d_quantize_channel_x8x8.cc:31:29: warning: 'typename std::enable_if<(std::is_trivially_copyable<_Tp>::value && (sizeof (Tp) <= sizeof (Tp*)))>::type benchmark::DoNotOptimize(const Tp&) [with Tp = long int; typename std::enable_if<(std::is_trivially_copyable<_Tp>::value && (sizeof (Tp) <= sizeof (Tp*)))>::type = void]' is deprecated: The const-ref version of this method can permit undesired compiler optimizations in benchmarks [-Wdeprecated-declarations]
+   31 |     benchmark::DoNotOptimize(m);
+      |     ~~~~~~~~~~~~~~~~~~~~~~~~^~~
+/home/user/Doubao/chats/38462875178598402/official-spine-kernel/build/rv64-gcc112/_deps/google_benchmark-src/include/benchmark/benchmark.h:519:5: note: declared here
+  519 |     DoNotOptimize(Tp const& value) {
+      |     ^~~~~~~~~~~~~
+/home/user/Doubao/chats/38462875178598402/official-spine-kernel/benchmarks/kernels/bench_direct_conv2d_quantize_channel_x8x8.cc:31:29: warning: 'typename std::enable_if<(std::is_trivially_copyable<_Tp>::value && (sizeof (Tp) <= sizeof (Tp*)))>::type benchmark::DoNotOptimize(const Tp&) [with Tp = long int; typename std::enable_if<(std::is_trivially_copyable<_Tp>::value && (sizeof (Tp) <= sizeof (Tp*)))>::type = void]' is deprecated: The const-ref version of this method can permit undesired compiler optimizations in benchmarks [-Wdeprecated-declarations]
+   31 |     benchmark::DoNotOptimize(m);
+      |     ~~~~~~~~~~~~~~~~~~~~~~~~^~~
+/home/user/Doubao/chats/38462875178598402/official-spine-kernel/build/rv64-gcc112/_deps/google_benchmark-src/include/benchmark/benchmark.h:519:5: note: declared here
+  519 |     DoNotOptimize(Tp const& value) {
+      |     ^~~~~~~~~~~~~
+/home/user/Doubao/chats/38462875178598402/official-spine-kernel/benchmarks/kernels/bench_direct_conv2d_quantize_channel_x8x8.cc:31:29: warning: 'typename std::enable_if<(std::is_trivially_copyable<_Tp>::value && (sizeof (Tp) <= sizeof (Tp*)))>::type benchmark::DoNotOptimize(const Tp&) [with Tp = long int; typename std::enable_if<(std::is_trivially_copyable<_Tp>::value && (sizeof (Tp) <= sizeof (Tp*)))>::type = void]' is deprecated: The const-ref version of this method can permit undesired compiler optimizations in benchmarks [-Wdeprecated-declarations]
+   31 |     benchmark::DoNotOptimize(m);
+      |     ~~~~~~~~~~~~~~~~~~~~~~~~^~~
+/home/user/Doubao/chats/38462875178598402/official-spine-kernel/build/rv64-gcc112/_deps/google_benchmark-src/include/benchmark/benchmark.h:519:5: note: declared here
+  519 |     DoNotOptimize(Tp const& value) {
+      |     ^~~~~~~~~~~~~
+/home/user/Doubao/chats/38462875178598402/official-spine-kernel/benchmarks/kernels/bench_direct_conv2d_quantize_channel_x8x8.cc:32:29: warning: 'typename std::enable_if<(std::is_trivially_copyable<_Tp>::value && (sizeof (Tp) <= sizeof (Tp*)))>::type benchmark::DoNotOptimize(const Tp&) [with Tp = long int; typename std::enable_if<(std::is_trivially_copyable<_Tp>::value && (sizeof (Tp) <= sizeof (Tp*)))>::type = void]' is deprecated: The const-ref version of this method can permit undesired compiler optimizations in benchmarks [-Wdeprecated-declarations]
+   32 |     benchmark::DoNotOptimize(n);
+      |     ~~~~~~~~~~~~~~~~~~~~~~~~^~~
+/home/user/Doubao/chats/38462875178598402/official-spine-kernel/build/rv64-gcc112/_deps/google_benchmark-src/include/benchmark/benchmark.h:519:5: note: declared here
+  519 |     DoNotOptimize(Tp const& value) {
+      |     ^~~~~~~~~~~~~
+/home/user/Doubao/chats/38462875178598402/official-spine-kernel/benchmarks/kernels/bench_direct_conv2d_quantize_channel_x8x8.cc:32:29: warning: 'typename std::enable_if<(std::is_trivially_copyable<_Tp>::value && (sizeof (Tp) <= sizeof (Tp*)))>::type benchmark::DoNotOptimize(const Tp&) [with Tp = long int; typename std::enable_if<(std::is_trivially_copyable<_Tp>::value && (sizeof (Tp) <= sizeof (Tp*)))>::type = void]' is deprecated: The const-ref version of this method can permit undesired compiler optimizations in benchmarks [-Wdeprecated-declarations]
+   32 |     benchmark::DoNotOptimize(n);
+      |     ~~~~~~~~~~~~~~~~~~~~~~~~^~~
+/home/user/Doubao/chats/38462875178598402/official-spine-kernel/build/rv64-gcc112/_deps/google_benchmark-src/include/benchmark/benchmark.h:519:5: note: declared here
+  519 |     DoNotOptimize(Tp const& value) {
+      |     ^~~~~~~~~~~~~
+/home/user/Doubao/chats/38462875178598402/official-spine-kernel/benchmarks/kernels/bench_direct_conv2d_quantize_channel_x8x8.cc:32:29: warning: 'typename std::enable_if<(std::is_trivially_copyable<_Tp>::value && (sizeof (Tp) <= sizeof (Tp*)))>::type benchmark::DoNotOptimize(const Tp&) [with Tp = long int; typename std::enable_if<(std::is_trivially_copyable<_Tp>::value && (sizeof (Tp) <= sizeof (Tp*)))>::type = void]' is deprecated: The const-ref version of this method can permit undesired compiler optimizations in benchmarks [-Wdeprecated-declarations]
+   32 |     benchmark::DoNotOptimize(n);
+      |     ~~~~~~~~~~~~~~~~~~~~~~~~^~~
+/home/user/Doubao/chats/38462875178598402/official-spine-kernel/build/rv64-gcc112/_deps/google_benchmark-src/include/benchmark/benchmark.h:519:5: note: declared here
+  519 |     DoNotOptimize(Tp const& value) {
+      |     ^~~~~~~~~~~~~
+/home/user/Doubao/chats/38462875178598402/official-spine-kernel/benchmarks/kernels/bench_direct_conv2d_quantize_channel_x8x8.cc:33:29: warning: 'typename std::enable_if<(std::is_trivially_copyable<_Tp>::value && (sizeof (Tp) <= sizeof (Tp*)))>::type benchmark::DoNotOptimize(const Tp&) [with Tp = long int; typename std::enable_if<(std::is_trivially_copyable<_Tp>::value && (sizeof (Tp) <= sizeof (Tp*)))>::type = void]' is deprecated: The const-ref version of this method can permit undesired compiler optimizations in benchmarks [-Wdeprecated-declarations]
+   33 |     benchmark::DoNotOptimize(k);
+      |     ~~~~~~~~~~~~~~~~~~~~~~~~^~~
+/home/user/Doubao/chats/38462875178598402/official-spine-kernel/build/rv64-gcc112/_deps/google_benchmark-src/include/benchmark/benchmark.h:519:5: note: declared here
+  519 |     DoNotOptimize(Tp const& value) {
+      |     ^~~~~~~~~~~~~
+/home/user/Doubao/chats/38462875178598402/official-spine-kernel/benchmarks/kernels/bench_direct_conv2d_quantize_channel_x8x8.cc:33:29: warning: 'typename std::enable_if<(std::is_trivially_copyable<_Tp>::value && (sizeof (Tp) <= sizeof (Tp*)))>::type benchmark::DoNotOptimize(const Tp&) [with Tp = long int; typename std::enable_if<(std::is_trivially_copyable<_Tp>::value && (sizeof (Tp) <= sizeof (Tp*)))>::type = void]' is deprecated: The const-ref version of this method can permit undesired compiler optimizations in benchmarks [-Wdeprecated-declarations]
+   33 |     benchmark::DoNotOptimize(k);
+      |     ~~~~~~~~~~~~~~~~~~~~~~~~^~~
+/home/user/Doubao/chats/38462875178598402/official-spine-kernel/build/rv64-gcc112/_deps/google_benchmark-src/include/benchmark/benchmark.h:519:5: note: declared here
+  519 |     DoNotOptimize(Tp const& value) {
+      |     ^~~~~~~~~~~~~
+/home/user/Doubao/chats/38462875178598402/official-spine-kernel/benchmarks/kernels/bench_direct_conv2d_quantize_channel_x8x8.cc:33:29: warning: 'typename std::enable_if<(std::is_trivially_copyable<_Tp>::value && (sizeof (Tp) <= sizeof (Tp*)))>::type benchmark::DoNotOptimize(const Tp&) [with Tp = long int; typename std::enable_if<(std::is_trivially_copyable<_Tp>::value && (sizeof (Tp) <= sizeof (Tp*)))>::type = void]' is deprecated: The const-ref version of this method can permit undesired compiler optimizations in benchmarks [-Wdeprecated-declarations]
+   33 |     benchmark::DoNotOptimize(k);
+      |     ~~~~~~~~~~~~~~~~~~~~~~~~^~~
+/home/user/Doubao/chats/38462875178598402/official-spine-kernel/build/rv64-gcc112/_deps/google_benchmark-src/include/benchmark/benchmark.h:519:5: note: declared here
+  519 |     DoNotOptimize(Tp const& value) {
+      |     ^~~~~~~~~~~~~
+/home/user/Doubao/chats/38462875178598402/official-spine-kernel/benchmarks/kernels/bench_direct_conv2d_quantize_channel_x8x8.cc:34:29: warning: 'typename std::enable_if<(std::is_trivially_copyable<_Tp>::value && (sizeof (Tp) <= sizeof (Tp*)))>::type benchmark::DoNotOptimize(const Tp&) [with Tp = long int; typename std::enable_if<(std::is_trivially_copyable<_Tp>::value && (sizeof (Tp) <= sizeof (Tp*)))>::type = void]' is deprecated: The const-ref version of this method can permit undesired compiler optimizations in benchmarks [-Wdeprecated-declarations]
+   34 |     benchmark::DoNotOptimize(mb);
+      |     ~~~~~~~~~~~~~~~~~~~~~~~~^~~~
+/home/user/Doubao/chats/38462875178598402/official-spine-kernel/build/rv64-gcc112/_deps/google_benchmark-src/include/benchmark/benchmark.h:519:5: note: declared here
+  519 |     DoNotOptimize(Tp const& value) {
+      |     ^~~~~~~~~~~~~
+/home/user/Doubao/chats/38462875178598402/official-spine-kernel/benchmarks/kernels/bench_direct_conv2d_quantize_channel_x8x8.cc:34:29: warning: 'typename std::enable_if<(std::is_trivially_copyable<_Tp>::value && (sizeof (Tp) <= sizeof (Tp*)))>::type benchmark::DoNotOptimize(const Tp&) [with Tp = long int; typename std::enable_if<(std::is_trivially_copyable<_Tp>::value && (sizeof (Tp) <= sizeof (Tp*)))>::type = void]' is deprecated: The const-ref version of this method can permit undesired compiler optimizations in benchmarks [-Wdeprecated-declarations]
+   34 |     benchmark::DoNotOptimize(mb);
+      |     ~~~~~~~~~~~~~~~~~~~~~~~~^~~~
+/home/user/Doubao/chats/38462875178598402/official-spine-kernel/build/rv64-gcc112/_deps/google_benchmark-src/include/benchmark/benchmark.h:519:5: note: declared here
+  519 |     DoNotOptimize(Tp const& value) {
+      |     ^~~~~~~~~~~~~
+/home/user/Doubao/chats/38462875178598402/official-spine-kernel/benchmarks/kernels/bench_direct_conv2d_quantize_channel_x8x8.cc:34:29: warning: 'typename std::enable_if<(std::is_trivially_copyable<_Tp>::value && (sizeof (Tp) <= sizeof (Tp*)))>::type benchmark::DoNotOptimize(const Tp&) [with Tp = long int; typename std::enable_if<(std::is_trivially_copyable<_Tp>::value && (sizeof (Tp) <= sizeof (Tp*)))>::type = void]' is deprecated: The const-ref version of this method can permit undesired compiler optimizations in benchmarks [-Wdeprecated-declarations]
+   34 |     benchmark::DoNotOptimize(mb);
+      |     ~~~~~~~~~~~~~~~~~~~~~~~~^~~~
+/home/user/Doubao/chats/38462875178598402/official-spine-kernel/build/rv64-gcc112/_deps/google_benchmark-src/include/benchmark/benchmark.h:519:5: note: declared here
+  519 |     DoNotOptimize(Tp const& value) {
+      |     ^~~~~~~~~~~~~
+/home/user/Doubao/chats/38462875178598402/official-spine-kernel/benchmarks/kernels/bench_direct_conv2d_quantize_channel_x8x8.cc:35:29: warning: 'typename std::enable_if<(std::is_trivially_copyable<_Tp>::value && (sizeof (Tp) <= sizeof (Tp*)))>::type benchmark::DoNotOptimize(const Tp&) [with Tp = long int; typename std::enable_if<(std::is_trivially_copyable<_Tp>::value && (sizeof (Tp) <= sizeof (Tp*)))>::type = void]' is deprecated: The const-ref version of this method can permit undesired compiler optimizations in benchmarks [-Wdeprecated-declarations]
+   35 |     benchmark::DoNotOptimize(nb);
+      |     ~~~~~~~~~~~~~~~~~~~~~~~~^~~~
+/home/user/Doubao/chats/38462875178598402/official-spine-kernel/build/rv64-gcc112/_deps/google_benchmark-src/include/benchmark/benchmark.h:519:5: note: declared here
+  519 |     DoNotOptimize(Tp const& value) {
+      |     ^~~~~~~~~~~~~
+/home/user/Doubao/chats/38462875178598402/official-spine-kernel/benchmarks/kernels/bench_direct_conv2d_quantize_channel_x8x8.cc:35:29: warning: 'typename std::enable_if<(std::is_trivially_copyable<_Tp>::value && (sizeof (Tp) <= sizeof (Tp*)))>::type benchmark::DoNotOptimize(const Tp&) [with Tp = long int; typename std::enable_if<(std::is_trivially_copyable<_Tp>::value && (sizeof (Tp) <= sizeof (Tp*)))>::type = void]' is deprecated: The const-ref version of this method can permit undesired compiler optimizations in benchmarks [-Wdeprecated-declarations]
+   35 |     benchmark::DoNotOptimize(nb);
+      |     ~~~~~~~~~~~~~~~~~~~~~~~~^~~~
+/home/user/Doubao/chats/38462875178598402/official-spine-kernel/build/rv64-gcc112/_deps/google_benchmark-src/include/benchmark/benchmark.h:519:5: note: declared here
+  519 |     DoNotOptimize(Tp const& value) {
+      |     ^~~~~~~~~~~~~
+/home/user/Doubao/chats/38462875178598402/official-spine-kernel/benchmarks/kernels/bench_direct_conv2d_quantize_channel_x8x8.cc:35:29: warning: 'typename std::enable_if<(std::is_trivially_copyable<_Tp>::value && (sizeof (Tp) <= sizeof (Tp*)))>::type benchmark::DoNotOptimize(const Tp&) [with Tp = long int; typename std::enable_if<(std::is_trivially_copyable<_Tp>::value && (sizeof (Tp) <= sizeof (Tp*)))>::type = void]' is deprecated: The const-ref version of this method can permit undesired compiler optimizations in benchmarks [-Wdeprecated-declarations]
+   35 |     benchmark::DoNotOptimize(nb);
+      |     ~~~~~~~~~~~~~~~~~~~~~~~~^~~~
+/home/user/Doubao/chats/38462875178598402/official-spine-kernel/build/rv64-gcc112/_deps/google_benchmark-src/include/benchmark/benchmark.h:519:5: note: declared here
+  519 |     DoNotOptimize(Tp const& value) {
+      |     ^~~~~~~~~~~~~
+/home/user/Doubao/chats/38462875178598402/official-spine-kernel/benchmarks/kernels/bench_direct_conv2d_quantize_channel_x8x8.cc:36:29: warning: 'typename std::enable_if<(std::is_trivially_copyable<_Tp>::value && (sizeof (Tp) <= sizeof (Tp*)))>::type benchmark::DoNotOptimize(const Tp&) [with Tp = long int; typename std::enable_if<(std::is_trivially_copyable<_Tp>::value && (sizeof (Tp) <= sizeof (Tp*)))>::type = void]' is deprecated: The const-ref version of this method can permit undesired compiler optimizations in benchmarks [-Wdeprecated-declarations]
+   36 |     benchmark::DoNotOptimize(kb);
+      |     ~~~~~~~~~~~~~~~~~~~~~~~~^~~~
+/home/user/Doubao/chats/38462875178598402/official-spine-kernel/build/rv64-gcc112/_deps/google_benchmark-src/include/benchmark/benchmark.h:519:5: note: declared here
+  519 |     DoNotOptimize(Tp const& value) {
+      |     ^~~~~~~~~~~~~
+/home/user/Doubao/chats/38462875178598402/official-spine-kernel/benchmarks/kernels/bench_direct_conv2d_quantize_channel_x8x8.cc:36:29: warning: 'typename std::enable_if<(std::is_trivially_copyable<_Tp>::value && (sizeof (Tp) <= sizeof (Tp*)))>::type benchmark::DoNotOptimize(const Tp&) [with Tp = long int; typename std::enable_if<(std::is_trivially_copyable<_Tp>::value && (sizeof (Tp) <= sizeof (Tp*)))>::type = void]' is deprecated: The const-ref version of this method can permit undesired compiler optimizations in benchmarks [-Wdeprecated-declarations]
+   36 |     benchmark::DoNotOptimize(kb);
+      |     ~~~~~~~~~~~~~~~~~~~~~~~~^~~~
+/home/user/Doubao/chats/38462875178598402/official-spine-kernel/build/rv64-gcc112/_deps/google_benchmark-src/include/benchmark/benchmark.h:519:5: note: declared here
+  519 |     DoNotOptimize(Tp const& value) {
+      |     ^~~~~~~~~~~~~
+/home/user/Doubao/chats/38462875178598402/official-spine-kernel/benchmarks/kernels/bench_direct_conv2d_quantize_channel_x8x8.cc:36:29: warning: 'typename std::enable_if<(std::is_trivially_copyable<_Tp>::value && (sizeof (Tp) <= sizeof (Tp*)))>::type benchmark::DoNotOptimize(const Tp&) [with Tp = long int; typename std::enable_if<(std::is_trivially_copyable<_Tp>::value && (sizeof (Tp) <= sizeof (Tp*)))>::type = void]' is deprecated: The const-ref version of this method can permit undesired compiler optimizations in benchmarks [-Wdeprecated-declarations]
+   36 |     benchmark::DoNotOptimize(kb);
+      |     ~~~~~~~~~~~~~~~~~~~~~~~~^~~~
+/home/user/Doubao/chats/38462875178598402/official-spine-kernel/build/rv64-gcc112/_deps/google_benchmark-src/include/benchmark/benchmark.h:519:5: note: declared here
+  519 |     DoNotOptimize(Tp const& value) {
+      |     ^~~~~~~~~~~~~
+/home/user/Doubao/chats/38462875178598402/official-spine-kernel/benchmarks/kernels/bench_direct_conv2d_quantize_channel_x8x8.cc:37:29: warning: 'typename std::enable_if<(std::is_trivially_copyable<_Tp>::value && (sizeof (Tp) <= sizeof (Tp*)))>::type benchmark::DoNotOptimize(const Tp&) [with Tp = long int; typename std::enable_if<(std::is_trivially_copyable<_Tp>::value && (sizeof (Tp) <= sizeof (Tp*)))>::type = void]' is deprecated: The const-ref version of this method can permit undesired compiler optimizations in benchmarks [-Wdeprecated-declarations]
+   37 |     benchmark::DoNotOptimize(kh);
+      |     ~~~~~~~~~~~~~~~~~~~~~~~~^~~~
+/home/user/Doubao/chats/38462875178598402/official-spine-kernel/build/rv64-gcc112/_deps/google_benchmark-src/include/benchmark/benchmark.h:519:5: note: declared here
+  519 |     DoNotOptimize(Tp const& value) {
+      |     ^~~~~~~~~~~~~
+/home/user/Doubao/chats/38462875178598402/official-spine-kernel/benchmarks/kernels/bench_direct_conv2d_quantize_channel_x8x8.cc:37:29: warning: 'typename std::enable_if<(std::is_trivially_copyable<_Tp>::value && (sizeof (Tp) <= sizeof (Tp*)))>::type benchmark::DoNotOptimize(const Tp&) [with Tp = long int; typename std::enable_if<(std::is_trivially_copyable<_Tp>::value && (sizeof (Tp) <= sizeof (Tp*)))>::type = void]' is deprecated: The const-ref version of this method can permit undesired compiler optimizations in benchmarks [-Wdeprecated-declarations]
+   37 |     benchmark::DoNotOptimize(kh);
+      |     ~~~~~~~~~~~~~~~~~~~~~~~~^~~~
+/home/user/Doubao/chats/38462875178598402/official-spine-kernel/build/rv64-gcc112/_deps/google_benchmark-src/include/benchmark/benchmark.h:519:5: note: declared here
+  519 |     DoNotOptimize(Tp const& value) {
+      |     ^~~~~~~~~~~~~
+/home/user/Doubao/chats/38462875178598402/official-spine-kernel/benchmarks/kernels/bench_direct_conv2d_quantize_channel_x8x8.cc:37:29: warning: 'typename std::enable_if<(std::is_trivially_copyable<_Tp>::value && (sizeof (Tp) <= sizeof (Tp*)))>::type benchmark::DoNotOptimize(const Tp&) [with Tp = long int; typename std::enable_if<(std::is_trivially_copyable<_Tp>::value && (sizeof (Tp) <= sizeof (Tp*)))>::type = void]' is deprecated: The const-ref version of this method can permit undesired compiler optimizations in benchmarks [-Wdeprecated-declarations]
+   37 |     benchmark::DoNotOptimize(kh);
+      |     ~~~~~~~~~~~~~~~~~~~~~~~~^~~~
+/home/user/Doubao/chats/38462875178598402/official-spine-kernel/build/rv64-gcc112/_deps/google_benchmark-src/include/benchmark/benchmark.h:519:5: note: declared here
+  519 |     DoNotOptimize(Tp const& value) {
+      |     ^~~~~~~~~~~~~
+/home/user/Doubao/chats/38462875178598402/official-spine-kernel/benchmarks/kernels/bench_direct_conv2d_quantize_channel_x8x8.cc:38:29: warning: 'typename std::enable_if<(std::is_trivially_copyable<_Tp>::value && (sizeof (Tp) <= sizeof (Tp*)))>::type benchmark::DoNotOptimize(const Tp&) [with Tp = long int; typename std::enable_if<(std::is_trivially_copyable<_Tp>::value && (sizeof (Tp) <= sizeof (Tp*)))>::type = void]' is deprecated: The const-ref version of this method can permit undesired compiler optimizations in benchmarks [-Wdeprecated-declarations]
+   38 |     benchmark::DoNotOptimize(kw);
+      |     ~~~~~~~~~~~~~~~~~~~~~~~~^~~~
+/home/user/Doubao/chats/38462875178598402/official-spine-kernel/build/rv64-gcc112/_deps/google_benchmark-src/include/benchmark/benchmark.h:519:5: note: declared here
+  519 |     DoNotOptimize(Tp const& value) {
+      |     ^~~~~~~~~~~~~
+/home/user/Doubao/chats/38462875178598402/official-spine-kernel/benchmarks/kernels/bench_direct_conv2d_quantize_channel_x8x8.cc:38:29: warning: 'typename std::enable_if<(std::is_trivially_copyable<_Tp>::value && (sizeof (Tp) <= sizeof (Tp*)))>::type benchmark::DoNotOptimize(const Tp&) [with Tp = long int; typename std::enable_if<(std::is_trivially_copyable<_Tp>::value && (sizeof (Tp) <= sizeof (Tp*)))>::type = void]' is deprecated: The const-ref version of this method can permit undesired compiler optimizations in benchmarks [-Wdeprecated-declarations]
+   38 |     benchmark::DoNotOptimize(kw);
+      |     ~~~~~~~~~~~~~~~~~~~~~~~~^~~~
+/home/user/Doubao/chats/38462875178598402/official-spine-kernel/build/rv64-gcc112/_deps/google_benchmark-src/include/benchmark/benchmark.h:519:5: note: declared here
+  519 |     DoNotOptimize(Tp const& value) {
+      |     ^~~~~~~~~~~~~
+/home/user/Doubao/chats/38462875178598402/official-spine-kernel/benchmarks/kernels/bench_direct_conv2d_quantize_channel_x8x8.cc:38:29: warning: 'typename std::enable_if<(std::is_trivially_copyable<_Tp>::value && (sizeof (Tp) <= sizeof (Tp*)))>::type benchmark::DoNotOptimize(const Tp&) [with Tp = long int; typename std::enable_if<(std::is_trivially_copyable<_Tp>::value && (sizeof (Tp) <= sizeof (Tp*)))>::type = void]' is deprecated: The const-ref version of this method can permit undesired compiler optimizations in benchmarks [-Wdeprecated-declarations]
+   38 |     benchmark::DoNotOptimize(kw);
+      |     ~~~~~~~~~~~~~~~~~~~~~~~~^~~~
+/home/user/Doubao/chats/38462875178598402/official-spine-kernel/build/rv64-gcc112/_deps/google_benchmark-src/include/benchmark/benchmark.h:519:5: note: declared here
+  519 |     DoNotOptimize(Tp const& value) {
+      |     ^~~~~~~~~~~~~
+/home/user/Doubao/chats/38462875178598402/official-spine-kernel/benchmarks/kernels/bench_direct_conv2d_quantize_channel_x8x8.cc:39:29: warning: 'typename std::enable_if<(std::is_trivially_copyable<_Tp>::value && (sizeof (Tp) <= sizeof (Tp*)))>::type benchmark::DoNotOptimize(const Tp&) [with Tp = long int; typename std::enable_if<(std::is_trivially_copyable<_Tp>::value && (sizeof (Tp) <= sizeof (Tp*)))>::type = void]' is deprecated: The const-ref version of this method can permit undesired compiler optimizations in benchmarks [-Wdeprecated-declarations]
+   39 |     benchmark::DoNotOptimize(stride);
+      |     ~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~
+/home/user/Doubao/chats/38462875178598402/official-spine-kernel/build/rv64-gcc112/_deps/google_benchmark-src/include/benchmark/benchmark.h:519:5: note: declared here
+  519 |     DoNotOptimize(Tp const& value) {
+      |     ^~~~~~~~~~~~~
+/home/user/Doubao/chats/38462875178598402/official-spine-kernel/benchmarks/kernels/bench_direct_conv2d_quantize_channel_x8x8.cc:39:29: warning: 'typename std::enable_if<(std::is_trivially_copyable<_Tp>::value && (sizeof (Tp) <= sizeof (Tp*)))>::type benchmark::DoNotOptimize(const Tp&) [with Tp = long int; typename std::enable_if<(std::is_trivially_copyable<_Tp>::value && (sizeof (Tp) <= sizeof (Tp*)))>::type = void]' is deprecated: The const-ref version of this method can permit undesired compiler optimizations in benchmarks [-Wdeprecated-declarations]
+   39 |     benchmark::DoNotOptimize(stride);
+      |     ~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~
+/home/user/Doubao/chats/38462875178598402/official-spine-kernel/build/rv64-gcc112/_deps/google_benchmark-src/include/benchmark/benchmark.h:519:5: note: declared here
+  519 |     DoNotOptimize(Tp const& value) {
+      |     ^~~~~~~~~~~~~
+/home/user/Doubao/chats/38462875178598402/official-spine-kernel/benchmarks/kernels/bench_direct_conv2d_quantize_channel_x8x8.cc:39:29: warning: 'typename std::enable_if<(std::is_trivially_copyable<_Tp>::value && (sizeof (Tp) <= sizeof (Tp*)))>::type benchmark::DoNotOptimize(const Tp&) [with Tp = long int; typename std::enable_if<(std::is_trivially_copyable<_Tp>::value && (sizeof (Tp) <= sizeof (Tp*)))>::type = void]' is deprecated: The const-ref version of this method can permit undesired compiler optimizations in benchmarks [-Wdeprecated-declarations]
+   39 |     benchmark::DoNotOptimize(stride);
+      |     ~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~
+/home/user/Doubao/chats/38462875178598402/official-spine-kernel/build/rv64-gcc112/_deps/google_benchmark-src/include/benchmark/benchmark.h:519:5: note: declared here
+  519 |     DoNotOptimize(Tp const& value) {
+      |     ^~~~~~~~~~~~~
+/home/user/Doubao/chats/38462875178598402/official-spine-kernel/benchmarks/kernels/bench_direct_conv2d_quantize_channel_x8x8.cc: In instantiation of 'void bench_direct_conv2d_quantize_channel_x8x8_k5s1d1(benchmark::State&) [with Backend = Ime2Backend]':
+/home/user/Doubao/chats/38462875178598402/official-spine-kernel/benchmarks/kernels/bench_direct_conv2d_quantize_channel_x8x8.cc:148:1:   required from here
+ 1578 |               #n "<" #__VA_ARGS__ ">", n<__VA_ARGS__>)))
+      |                                                      ^
+/home/user/Doubao/chats/38462875178598402/official-spine-kernel/benchmarks/kernels/bench_direct_conv2d_quantize_channel_x8x8.cc:29:29: warning: 'typename std::enable_if<(std::is_trivially_copyable<_Tp>::value && (sizeof (Tp) <= sizeof (Tp*)))>::type benchmark::DoNotOptimize(const Tp&) [with Tp = long int; typename std::enable_if<(std::is_trivially_copyable<_Tp>::value && (sizeof (Tp) <= sizeof (Tp*)))>::type = void]' is deprecated: The const-ref version of this method can permit undesired compiler optimizations in benchmarks [-Wdeprecated-declarations]
+   29 |     benchmark::DoNotOptimize(b);
+      |     ~~~~~~~~~~~~~~~~~~~~~~~~^~~
+/home/user/Doubao/chats/38462875178598402/official-spine-kernel/build/rv64-gcc112/_deps/google_benchmark-src/include/benchmark/benchmark.h:519:5: note: declared here
+  519 |     DoNotOptimize(Tp const& value) {
+      |     ^~~~~~~~~~~~~
+/home/user/Doubao/chats/38462875178598402/official-spine-kernel/benchmarks/kernels/bench_direct_conv2d_quantize_channel_x8x8.cc:29:29: warning: 'typename std::enable_if<(std::is_trivially_copyable<_Tp>::value && (sizeof (Tp) <= sizeof (Tp*)))>::type benchmark::DoNotOptimize(const Tp&) [with Tp = long int; typename std::enable_if<(std::is_trivially_copyable<_Tp>::value && (sizeof (Tp) <= sizeof (Tp*)))>::type = void]' is deprecated: The const-ref version of this method can permit undesired compiler optimizations in benchmarks [-Wdeprecated-declarations]
+   29 |     benchmark::DoNotOptimize(b);
+      |     ~~~~~~~~~~~~~~~~~~~~~~~~^~~
+/home/user/Doubao/chats/38462875178598402/official-spine-kernel/build/rv64-gcc112/_deps/google_benchmark-src/include/benchmark/benchmark.h:519:5: note: declared here
+  519 |     DoNotOptimize(Tp const& value) {
+      |     ^~~~~~~~~~~~~
+/home/user/Doubao/chats/38462875178598402/official-spine-kernel/benchmarks/kernels/bench_direct_conv2d_quantize_channel_x8x8.cc:29:29: warning: 'typename std::enable_if<(std::is_trivially_copyable<_Tp>::value && (sizeof (Tp) <= sizeof (Tp*)))>::type benchmark::DoNotOptimize(const Tp&) [with Tp = long int; typename std::enable_if<(std::is_trivially_copyable<_Tp>::value && (sizeof (Tp) <= sizeof (Tp*)))>::type = void]' is deprecated: The const-ref version of this method can permit undesired compiler optimizations in benchmarks [-Wdeprecated-declarations]
+   29 |     benchmark::DoNotOptimize(b);
+      |     ~~~~~~~~~~~~~~~~~~~~~~~~^~~
+/home/user/Doubao/chats/38462875178598402/official-spine-kernel/build/rv64-gcc112/_deps/google_benchmark-src/include/benchmark/benchmark.h:519:5: note: declared here
+  519 |     DoNotOptimize(Tp const& value) {
+      |     ^~~~~~~~~~~~~
+/home/user/Doubao/chats/38462875178598402/official-spine-kernel/benchmarks/kernels/bench_direct_conv2d_quantize_channel_x8x8.cc:30:29: warning: 'typename std::enable_if<(std::is_trivially_copyable<_Tp>::value && (sizeof (Tp) <= sizeof (Tp*)))>::type benchmark::DoNotOptimize(const Tp&) [with Tp = long int; typename std::enable_if<(std::is_trivially_copyable<_Tp>::value && (sizeof (Tp) <= sizeof (Tp*)))>::type = void]' is deprecated: The const-ref version of this method can permit undesired compiler optimizations in benchmarks [-Wdeprecated-declarations]
+   30 |     benchmark::DoNotOptimize(h);
+      |     ~~~~~~~~~~~~~~~~~~~~~~~~^~~
+/home/user/Doubao/chats/38462875178598402/official-spine-kernel/build/rv64-gcc112/_deps/google_benchmark-src/include/benchmark/benchmark.h:519:5: note: declared here
+  519 |     DoNotOptimize(Tp const& value) {
+      |     ^~~~~~~~~~~~~
+/home/user/Doubao/chats/38462875178598402/official-spine-kernel/benchmarks/kernels/bench_direct_conv2d_quantize_channel_x8x8.cc:30:29: warning: 'typename std::enable_if<(std::is_trivially_copyable<_Tp>::value && (sizeof (Tp) <= sizeof (Tp*)))>::type benchmark::DoNotOptimize(const Tp&) [with Tp = long int; typename std::enable_if<(std::is_trivially_copyable<_Tp>::value && (sizeof (Tp) <= sizeof (Tp*)))>::type = void]' is deprecated: The const-ref version of this method can permit undesired compiler optimizations in benchmarks [-Wdeprecated-declarations]
+   30 |     benchmark::DoNotOptimize(h);
+      |     ~~~~~~~~~~~~~~~~~~~~~~~~^~~
+/home/user/Doubao/chats/38462875178598402/official-spine-kernel/build/rv64-gcc112/_deps/google_benchmark-src/include/benchmark/benchmark.h:519:5: note: declared here
+  519 |     DoNotOptimize(Tp const& value) {
+      |     ^~~~~~~~~~~~~
+/home/user/Doubao/chats/38462875178598402/official-spine-kernel/benchmarks/kernels/bench_direct_conv2d_quantize_channel_x8x8.cc:30:29: warning: 'typename std::enable_if<(std::is_trivially_copyable<_Tp>::value && (sizeof (Tp) <= sizeof (Tp*)))>::type benchmark::DoNotOptimize(const Tp&) [with Tp = long int; typename std::enable_if<(std::is_trivially_copyable<_Tp>::value && (sizeof (Tp) <= sizeof (Tp*)))>::type = void]' is deprecated: The const-ref version of this method can permit undesired compiler optimizations in benchmarks [-Wdeprecated-declarations]
+   30 |     benchmark::DoNotOptimize(h);
+      |     ~~~~~~~~~~~~~~~~~~~~~~~~^~~
+/home/user/Doubao/chats/38462875178598402/official-spine-kernel/build/rv64-gcc112/_deps/google_benchmark-src/include/benchmark/benchmark.h:519:5: note: declared here
+  519 |     DoNotOptimize(Tp const& value) {
+      |     ^~~~~~~~~~~~~
+/home/user/Doubao/chats/38462875178598402/official-spine-kernel/benchmarks/kernels/bench_direct_conv2d_quantize_channel_x8x8.cc:31:29: warning: 'typename std::enable_if<(std::is_trivially_copyable<_Tp>::value && (sizeof (Tp) <= sizeof (Tp*)))>::type benchmark::DoNotOptimize(const Tp&) [with Tp = long int; typename std::enable_if<(std::is_trivially_copyable<_Tp>::value && (sizeof (Tp) <= sizeof (Tp*)))>::type = void]' is deprecated: The const-ref version of this method can permit undesired compiler optimizations in benchmarks [-Wdeprecated-declarations]
+   31 |     benchmark::DoNotOptimize(m);
+      |     ~~~~~~~~~~~~~~~~~~~~~~~~^~~
+/home/user/Doubao/chats/38462875178598402/official-spine-kernel/build/rv64-gcc112/_deps/google_benchmark-src/include/benchmark/benchmark.h:519:5: note: declared here
+  519 |     DoNotOptimize(Tp const& value) {
+      |     ^~~~~~~~~~~~~
+/home/user/Doubao/chats/38462875178598402/official-spine-kernel/benchmarks/kernels/bench_direct_conv2d_quantize_channel_x8x8.cc:31:29: warning: 'typename std::enable_if<(std::is_trivially_copyable<_Tp>::value && (sizeof (Tp) <= sizeof (Tp*)))>::type benchmark::DoNotOptimize(const Tp&) [with Tp = long int; typename std::enable_if<(std::is_trivially_copyable<_Tp>::value && (sizeof (Tp) <= sizeof (Tp*)))>::type = void]' is deprecated: The const-ref version of this method can permit undesired compiler optimizations in benchmarks [-Wdeprecated-declarations]
+   31 |     benchmark::DoNotOptimize(m);
+      |     ~~~~~~~~~~~~~~~~~~~~~~~~^~~
+/home/user/Doubao/chats/38462875178598402/official-spine-kernel/build/rv64-gcc112/_deps/google_benchmark-src/include/benchmark/benchmark.h:519:5: note: declared here
+  519 |     DoNotOptimize(Tp const& value) {
+      |     ^~~~~~~~~~~~~
+/home/user/Doubao/chats/38462875178598402/official-spine-kernel/benchmarks/kernels/bench_direct_conv2d_quantize_channel_x8x8.cc:31:29: warning: 'typename std::enable_if<(std::is_trivially_copyable<_Tp>::value && (sizeof (Tp) <= sizeof (Tp*)))>::type benchmark::DoNotOptimize(const Tp&) [with Tp = long int; typename std::enable_if<(std::is_trivially_copyable<_Tp>::value && (sizeof (Tp) <= sizeof (Tp*)))>::type = void]' is deprecated: The const-ref version of this method can permit undesired compiler optimizations in benchmarks [-Wdeprecated-declarations]
+   31 |     benchmark::DoNotOptimize(m);
+      |     ~~~~~~~~~~~~~~~~~~~~~~~~^~~
+/home/user/Doubao/chats/38462875178598402/official-spine-kernel/build/rv64-gcc112/_deps/google_benchmark-src/include/benchmark/benchmark.h:519:5: note: declared here
+  519 |     DoNotOptimize(Tp const& value) {
+      |     ^~~~~~~~~~~~~
+/home/user/Doubao/chats/38462875178598402/official-spine-kernel/benchmarks/kernels/bench_direct_conv2d_quantize_channel_x8x8.cc:32:29: warning: 'typename std::enable_if<(std::is_trivially_copyable<_Tp>::value && (sizeof (Tp) <= sizeof (Tp*)))>::type benchmark::DoNotOptimize(const Tp&) [with Tp = long int; typename std::enable_if<(std::is_trivially_copyable<_Tp>::value && (sizeof (Tp) <= sizeof (Tp*)))>::type = void]' is deprecated: The const-ref version of this method can permit undesired compiler optimizations in benchmarks [-Wdeprecated-declarations]
+   32 |     benchmark::DoNotOptimize(n);
+      |     ~~~~~~~~~~~~~~~~~~~~~~~~^~~
+/home/user/Doubao/chats/38462875178598402/official-spine-kernel/build/rv64-gcc112/_deps/google_benchmark-src/include/benchmark/benchmark.h:519:5: note: declared here
+  519 |     DoNotOptimize(Tp const& value) {
+      |     ^~~~~~~~~~~~~
+/home/user/Doubao/chats/38462875178598402/official-spine-kernel/benchmarks/kernels/bench_direct_conv2d_quantize_channel_x8x8.cc:32:29: warning: 'typename std::enable_if<(std::is_trivially_copyable<_Tp>::value && (sizeof (Tp) <= sizeof (Tp*)))>::type benchmark::DoNotOptimize(const Tp&) [with Tp = long int; typename std::enable_if<(std::is_trivially_copyable<_Tp>::value && (sizeof (Tp) <= sizeof (Tp*)))>::type = void]' is deprecated: The const-ref version of this method can permit undesired compiler optimizations in benchmarks [-Wdeprecated-declarations]
+   32 |     benchmark::DoNotOptimize(n);
+      |     ~~~~~~~~~~~~~~~~~~~~~~~~^~~
+/home/user/Doubao/chats/38462875178598402/official-spine-kernel/build/rv64-gcc112/_deps/google_benchmark-src/include/benchmark/benchmark.h:519:5: note: declared here
+  519 |     DoNotOptimize(Tp const& value) {
+      |     ^~~~~~~~~~~~~
+/home/user/Doubao/chats/38462875178598402/official-spine-kernel/benchmarks/kernels/bench_direct_conv2d_quantize_channel_x8x8.cc:32:29: warning: 'typename std::enable_if<(std::is_trivially_copyable<_Tp>::value && (sizeof (Tp) <= sizeof (Tp*)))>::type benchmark::DoNotOptimize(const Tp&) [with Tp = long int; typename std::enable_if<(std::is_trivially_copyable<_Tp>::value && (sizeof (Tp) <= sizeof (Tp*)))>::type = void]' is deprecated: The const-ref version of this method can permit undesired compiler optimizations in benchmarks [-Wdeprecated-declarations]
+   32 |     benchmark::DoNotOptimize(n);
+      |     ~~~~~~~~~~~~~~~~~~~~~~~~^~~
+/home/user/Doubao/chats/38462875178598402/official-spine-kernel/build/rv64-gcc112/_deps/google_benchmark-src/include/benchmark/benchmark.h:519:5: note: declared here
+  519 |     DoNotOptimize(Tp const& value) {
+      |     ^~~~~~~~~~~~~
+/home/user/Doubao/chats/38462875178598402/official-spine-kernel/benchmarks/kernels/bench_direct_conv2d_quantize_channel_x8x8.cc:33:29: warning: 'typename std::enable_if<(std::is_trivially_copyable<_Tp>::value && (sizeof (Tp) <= sizeof (Tp*)))>::type benchmark::DoNotOptimize(const Tp&) [with Tp = long int; typename std::enable_if<(std::is_trivially_copyable<_Tp>::value && (sizeof (Tp) <= sizeof (Tp*)))>::type = void]' is deprecated: The const-ref version of this method can permit undesired compiler optimizations in benchmarks [-Wdeprecated-declarations]
+   33 |     benchmark::DoNotOptimize(k);
+      |     ~~~~~~~~~~~~~~~~~~~~~~~~^~~
+/home/user/Doubao/chats/38462875178598402/official-spine-kernel/build/rv64-gcc112/_deps/google_benchmark-src/include/benchmark/benchmark.h:519:5: note: declared here
+  519 |     DoNotOptimize(Tp const& value) {
+      |     ^~~~~~~~~~~~~
+/home/user/Doubao/chats/38462875178598402/official-spine-kernel/benchmarks/kernels/bench_direct_conv2d_quantize_channel_x8x8.cc:33:29: warning: 'typename std::enable_if<(std::is_trivially_copyable<_Tp>::value && (sizeof (Tp) <= sizeof (Tp*)))>::type benchmark::DoNotOptimize(const Tp&) [with Tp = long int; typename std::enable_if<(std::is_trivially_copyable<_Tp>::value && (sizeof (Tp) <= sizeof (Tp*)))>::type = void]' is deprecated: The const-ref version of this method can permit undesired compiler optimizations in benchmarks [-Wdeprecated-declarations]
+   33 |     benchmark::DoNotOptimize(k);
+      |     ~~~~~~~~~~~~~~~~~~~~~~~~^~~
+/home/user/Doubao/chats/38462875178598402/official-spine-kernel/build/rv64-gcc112/_deps/google_benchmark-src/include/benchmark/benchmark.h:519:5: note: declared here
+  519 |     DoNotOptimize(Tp const& value) {
+      |     ^~~~~~~~~~~~~
+/home/user/Doubao/chats/38462875178598402/official-spine-kernel/benchmarks/kernels/bench_direct_conv2d_quantize_channel_x8x8.cc:33:29: warning: 'typename std::enable_if<(std::is_trivially_copyable<_Tp>::value && (sizeof (Tp) <= sizeof (Tp*)))>::type benchmark::DoNotOptimize(const Tp&) [with Tp = long int; typename std::enable_if<(std::is_trivially_copyable<_Tp>::value && (sizeof (Tp) <= sizeof (Tp*)))>::type = void]' is deprecated: The const-ref version of this method can permit undesired compiler optimizations in benchmarks [-Wdeprecated-declarations]
+   33 |     benchmark::DoNotOptimize(k);
+      |     ~~~~~~~~~~~~~~~~~~~~~~~~^~~
+/home/user/Doubao/chats/38462875178598402/official-spine-kernel/build/rv64-gcc112/_deps/google_benchmark-src/include/benchmark/benchmark.h:519:5: note: declared here
+  519 |     DoNotOptimize(Tp const& value) {
+      |     ^~~~~~~~~~~~~
+/home/user/Doubao/chats/38462875178598402/official-spine-kernel/benchmarks/kernels/bench_direct_conv2d_quantize_channel_x8x8.cc:34:29: warning: 'typename std::enable_if<(std::is_trivially_copyable<_Tp>::value && (sizeof (Tp) <= sizeof (Tp*)))>::type benchmark::DoNotOptimize(const Tp&) [with Tp = long int; typename std::enable_if<(std::is_trivially_copyable<_Tp>::value && (sizeof (Tp) <= sizeof (Tp*)))>::type = void]' is deprecated: The const-ref version of this method can permit undesired compiler optimizations in benchmarks [-Wdeprecated-declarations]
+   34 |     benchmark::DoNotOptimize(mb);
+      |     ~~~~~~~~~~~~~~~~~~~~~~~~^~~~
+/home/user/Doubao/chats/38462875178598402/official-spine-kernel/build/rv64-gcc112/_deps/google_benchmark-src/include/benchmark/benchmark.h:519:5: note: declared here
+  519 |     DoNotOptimize(Tp const& value) {
+      |     ^~~~~~~~~~~~~
+/home/user/Doubao/chats/38462875178598402/official-spine-kernel/benchmarks/kernels/bench_direct_conv2d_quantize_channel_x8x8.cc:34:29: warning: 'typename std::enable_if<(std::is_trivially_copyable<_Tp>::value && (sizeof (Tp) <= sizeof (Tp*)))>::type benchmark::DoNotOptimize(const Tp&) [with Tp = long int; typename std::enable_if<(std::is_trivially_copyable<_Tp>::value && (sizeof (Tp) <= sizeof (Tp*)))>::type = void]' is deprecated: The const-ref version of this method can permit undesired compiler optimizations in benchmarks [-Wdeprecated-declarations]
+   34 |     benchmark::DoNotOptimize(mb);
+      |     ~~~~~~~~~~~~~~~~~~~~~~~~^~~~
+/home/user/Doubao/chats/38462875178598402/official-spine-kernel/build/rv64-gcc112/_deps/google_benchmark-src/include/benchmark/benchmark.h:519:5: note: declared here
+  519 |     DoNotOptimize(Tp const& value) {
+      |     ^~~~~~~~~~~~~
+/home/user/Doubao/chats/38462875178598402/official-spine-kernel/benchmarks/kernels/bench_direct_conv2d_quantize_channel_x8x8.cc:34:29: warning: 'typename std::enable_if<(std::is_trivially_copyable<_Tp>::value && (sizeof (Tp) <= sizeof (Tp*)))>::type benchmark::DoNotOptimize(const Tp&) [with Tp = long int; typename std::enable_if<(std::is_trivially_copyable<_Tp>::value && (sizeof (Tp) <= sizeof (Tp*)))>::type = void]' is deprecated: The const-ref version of this method can permit undesired compiler optimizations in benchmarks [-Wdeprecated-declarations]
+   34 |     benchmark::DoNotOptimize(mb);
+      |     ~~~~~~~~~~~~~~~~~~~~~~~~^~~~
+/home/user/Doubao/chats/38462875178598402/official-spine-kernel/build/rv64-gcc112/_deps/google_benchmark-src/include/benchmark/benchmark.h:519:5: note: declared here
+  519 |     DoNotOptimize(Tp const& value) {
+      |     ^~~~~~~~~~~~~
+/home/user/Doubao/chats/38462875178598402/official-spine-kernel/benchmarks/kernels/bench_direct_conv2d_quantize_channel_x8x8.cc:35:29: warning: 'typename std::enable_if<(std::is_trivially_copyable<_Tp>::value && (sizeof (Tp) <= sizeof (Tp*)))>::type benchmark::DoNotOptimize(const Tp&) [with Tp = long int; typename std::enable_if<(std::is_trivially_copyable<_Tp>::value && (sizeof (Tp) <= sizeof (Tp*)))>::type = void]' is deprecated: The const-ref version of this method can permit undesired compiler optimizations in benchmarks [-Wdeprecated-declarations]
+   35 |     benchmark::DoNotOptimize(nb);
+      |     ~~~~~~~~~~~~~~~~~~~~~~~~^~~~
+/home/user/Doubao/chats/38462875178598402/official-spine-kernel/build/rv64-gcc112/_deps/google_benchmark-src/include/benchmark/benchmark.h:519:5: note: declared here
+  519 |     DoNotOptimize(Tp const& value) {
+      |     ^~~~~~~~~~~~~
+/home/user/Doubao/chats/38462875178598402/official-spine-kernel/benchmarks/kernels/bench_direct_conv2d_quantize_channel_x8x8.cc:35:29: warning: 'typename std::enable_if<(std::is_trivially_copyable<_Tp>::value && (sizeof (Tp) <= sizeof (Tp*)))>::type benchmark::DoNotOptimize(const Tp&) [with Tp = long int; typename std::enable_if<(std::is_trivially_copyable<_Tp>::value && (sizeof (Tp) <= sizeof (Tp*)))>::type = void]' is deprecated: The const-ref version of this method can permit undesired compiler optimizations in benchmarks [-Wdeprecated-declarations]
+   35 |     benchmark::DoNotOptimize(nb);
+      |     ~~~~~~~~~~~~~~~~~~~~~~~~^~~~
+/home/user/Doubao/chats/38462875178598402/official-spine-kernel/build/rv64-gcc112/_deps/google_benchmark-src/include/benchmark/benchmark.h:519:5: note: declared here
+  519 |     DoNotOptimize(Tp const& value) {
+      |     ^~~~~~~~~~~~~
+/home/user/Doubao/chats/38462875178598402/official-spine-kernel/benchmarks/kernels/bench_direct_conv2d_quantize_channel_x8x8.cc:35:29: warning: 'typename std::enable_if<(std::is_trivially_copyable<_Tp>::value && (sizeof (Tp) <= sizeof (Tp*)))>::type benchmark::DoNotOptimize(const Tp&) [with Tp = long int; typename std::enable_if<(std::is_trivially_copyable<_Tp>::value && (sizeof (Tp) <= sizeof (Tp*)))>::type = void]' is deprecated: The const-ref version of this method can permit undesired compiler optimizations in benchmarks [-Wdeprecated-declarations]
+   35 |     benchmark::DoNotOptimize(nb);
+      |     ~~~~~~~~~~~~~~~~~~~~~~~~^~~~
+/home/user/Doubao/chats/38462875178598402/official-spine-kernel/build/rv64-gcc112/_deps/google_benchmark-src/include/benchmark/benchmark.h:519:5: note: declared here
+  519 |     DoNotOptimize(Tp const& value) {
+      |     ^~~~~~~~~~~~~
+/home/user/Doubao/chats/38462875178598402/official-spine-kernel/benchmarks/kernels/bench_direct_conv2d_quantize_channel_x8x8.cc:36:29: warning: 'typename std::enable_if<(std::is_trivially_copyable<_Tp>::value && (sizeof (Tp) <= sizeof (Tp*)))>::type benchmark::DoNotOptimize(const Tp&) [with Tp = long int; typename std::enable_if<(std::is_trivially_copyable<_Tp>::value && (sizeof (Tp) <= sizeof (Tp*)))>::type = void]' is deprecated: The const-ref version of this method can permit undesired compiler optimizations in benchmarks [-Wdeprecated-declarations]
+   36 |     benchmark::DoNotOptimize(kb);
+      |     ~~~~~~~~~~~~~~~~~~~~~~~~^~~~
+/home/user/Doubao/chats/38462875178598402/official-spine-kernel/build/rv64-gcc112/_deps/google_benchmark-src/include/benchmark/benchmark.h:519:5: note: declared here
+  519 |     DoNotOptimize(Tp const& value) {
+      |     ^~~~~~~~~~~~~
+/home/user/Doubao/chats/38462875178598402/official-spine-kernel/benchmarks/kernels/bench_direct_conv2d_quantize_channel_x8x8.cc:36:29: warning: 'typename std::enable_if<(std::is_trivially_copyable<_Tp>::value && (sizeof (Tp) <= sizeof (Tp*)))>::type benchmark::DoNotOptimize(const Tp&) [with Tp = long int; typename std::enable_if<(std::is_trivially_copyable<_Tp>::value && (sizeof (Tp) <= sizeof (Tp*)))>::type = void]' is deprecated: The const-ref version of this method can permit undesired compiler optimizations in benchmarks [-Wdeprecated-declarations]
+   36 |     benchmark::DoNotOptimize(kb);
+      |     ~~~~~~~~~~~~~~~~~~~~~~~~^~~~
+/home/user/Doubao/chats/38462875178598402/official-spine-kernel/build/rv64-gcc112/_deps/google_benchmark-src/include/benchmark/benchmark.h:519:5: note: declared here
+  519 |     DoNotOptimize(Tp const& value) {
+      |     ^~~~~~~~~~~~~
+/home/user/Doubao/chats/38462875178598402/official-spine-kernel/benchmarks/kernels/bench_direct_conv2d_quantize_channel_x8x8.cc:36:29: warning: 'typename std::enable_if<(std::is_trivially_copyable<_Tp>::value && (sizeof (Tp) <= sizeof (Tp*)))>::type benchmark::DoNotOptimize(const Tp&) [with Tp = long int; typename std::enable_if<(std::is_trivially_copyable<_Tp>::value && (sizeof (Tp) <= sizeof (Tp*)))>::type = void]' is deprecated: The const-ref version of this method can permit undesired compiler optimizations in benchmarks [-Wdeprecated-declarations]
+   36 |     benchmark::DoNotOptimize(kb);
+      |     ~~~~~~~~~~~~~~~~~~~~~~~~^~~~
+/home/user/Doubao/chats/38462875178598402/official-spine-kernel/build/rv64-gcc112/_deps/google_benchmark-src/include/benchmark/benchmark.h:519:5: note: declared here
+  519 |     DoNotOptimize(Tp const& value) {
+      |     ^~~~~~~~~~~~~
+/home/user/Doubao/chats/38462875178598402/official-spine-kernel/benchmarks/kernels/bench_direct_conv2d_quantize_channel_x8x8.cc:37:29: warning: 'typename std::enable_if<(std::is_trivially_copyable<_Tp>::value && (sizeof (Tp) <= sizeof (Tp*)))>::type benchmark::DoNotOptimize(const Tp&) [with Tp = long int; typename std::enable_if<(std::is_trivially_copyable<_Tp>::value && (sizeof (Tp) <= sizeof (Tp*)))>::type = void]' is deprecated: The const-ref version of this method can permit undesired compiler optimizations in benchmarks [-Wdeprecated-declarations]
+   37 |     benchmark::DoNotOptimize(kh);
+      |     ~~~~~~~~~~~~~~~~~~~~~~~~^~~~
+/home/user/Doubao/chats/38462875178598402/official-spine-kernel/build/rv64-gcc112/_deps/google_benchmark-src/include/benchmark/benchmark.h:519:5: note: declared here
+  519 |     DoNotOptimize(Tp const& value) {
+      |     ^~~~~~~~~~~~~
+/home/user/Doubao/chats/38462875178598402/official-spine-kernel/benchmarks/kernels/bench_direct_conv2d_quantize_channel_x8x8.cc:37:29: warning: 'typename std::enable_if<(std::is_trivially_copyable<_Tp>::value && (sizeof (Tp) <= sizeof (Tp*)))>::type benchmark::DoNotOptimize(const Tp&) [with Tp = long int; typename std::enable_if<(std::is_trivially_copyable<_Tp>::value && (sizeof (Tp) <= sizeof (Tp*)))>::type = void]' is deprecated: The const-ref version of this method can permit undesired compiler optimizations in benchmarks [-Wdeprecated-declarations]
+   37 |     benchmark::DoNotOptimize(kh);
+      |     ~~~~~~~~~~~~~~~~~~~~~~~~^~~~
+/home/user/Doubao/chats/38462875178598402/official-spine-kernel/build/rv64-gcc112/_deps/google_benchmark-src/include/benchmark/benchmark.h:519:5: note: declared here
+  519 |     DoNotOptimize(Tp const& value) {
+      |     ^~~~~~~~~~~~~
+/home/user/Doubao/chats/38462875178598402/official-spine-kernel/benchmarks/kernels/bench_direct_conv2d_quantize_channel_x8x8.cc:37:29: warning: 'typename std::enable_if<(std::is_trivially_copyable<_Tp>::value && (sizeof (Tp) <= sizeof (Tp*)))>::type benchmark::DoNotOptimize(const Tp&) [with Tp = long int; typename std::enable_if<(std::is_trivially_copyable<_Tp>::value && (sizeof (Tp) <= sizeof (Tp*)))>::type = void]' is deprecated: The const-ref version of this method can permit undesired compiler optimizations in benchmarks [-Wdeprecated-declarations]
+   37 |     benchmark::DoNotOptimize(kh);
+      |     ~~~~~~~~~~~~~~~~~~~~~~~~^~~~
+/home/user/Doubao/chats/38462875178598402/official-spine-kernel/build/rv64-gcc112/_deps/google_benchmark-src/include/benchmark/benchmark.h:519:5: note: declared here
+  519 |     DoNotOptimize(Tp const& value) {
+      |     ^~~~~~~~~~~~~
+/home/user/Doubao/chats/38462875178598402/official-spine-kernel/benchmarks/kernels/bench_direct_conv2d_quantize_channel_x8x8.cc:38:29: warning: 'typename std::enable_if<(std::is_trivially_copyable<_Tp>::value && (sizeof (Tp) <= sizeof (Tp*)))>::type benchmark::DoNotOptimize(const Tp&) [with Tp = long int; typename std::enable_if<(std::is_trivially_copyable<_Tp>::value && (sizeof (Tp) <= sizeof (Tp*)))>::type = void]' is deprecated: The const-ref version of this method can permit undesired compiler optimizations in benchmarks [-Wdeprecated-declarations]
+   38 |     benchmark::DoNotOptimize(kw);
+      |     ~~~~~~~~~~~~~~~~~~~~~~~~^~~~
+/home/user/Doubao/chats/38462875178598402/official-spine-kernel/build/rv64-gcc112/_deps/google_benchmark-src/include/benchmark/benchmark.h:519:5: note: declared here
+  519 |     DoNotOptimize(Tp const& value) {
+      |     ^~~~~~~~~~~~~
+/home/user/Doubao/chats/38462875178598402/official-spine-kernel/benchmarks/kernels/bench_direct_conv2d_quantize_channel_x8x8.cc:38:29: warning: 'typename std::enable_if<(std::is_trivially_copyable<_Tp>::value && (sizeof (Tp) <= sizeof (Tp*)))>::type benchmark::DoNotOptimize(const Tp&) [with Tp = long int; typename std::enable_if<(std::is_trivially_copyable<_Tp>::value && (sizeof (Tp) <= sizeof (Tp*)))>::type = void]' is deprecated: The const-ref version of this method can permit undesired compiler optimizations in benchmarks [-Wdeprecated-declarations]
+   38 |     benchmark::DoNotOptimize(kw);
+      |     ~~~~~~~~~~~~~~~~~~~~~~~~^~~~
+/home/user/Doubao/chats/38462875178598402/official-spine-kernel/build/rv64-gcc112/_deps/google_benchmark-src/include/benchmark/benchmark.h:519:5: note: declared here
+  519 |     DoNotOptimize(Tp const& value) {
+      |     ^~~~~~~~~~~~~
+/home/user/Doubao/chats/38462875178598402/official-spine-kernel/benchmarks/kernels/bench_direct_conv2d_quantize_channel_x8x8.cc:38:29: warning: 'typename std::enable_if<(std::is_trivially_copyable<_Tp>::value && (sizeof (Tp) <= sizeof (Tp*)))>::type benchmark::DoNotOptimize(const Tp&) [with Tp = long int; typename std::enable_if<(std::is_trivially_copyable<_Tp>::value && (sizeof (Tp) <= sizeof (Tp*)))>::type = void]' is deprecated: The const-ref version of this method can permit undesired compiler optimizations in benchmarks [-Wdeprecated-declarations]
+   38 |     benchmark::DoNotOptimize(kw);
+      |     ~~~~~~~~~~~~~~~~~~~~~~~~^~~~
+/home/user/Doubao/chats/38462875178598402/official-spine-kernel/build/rv64-gcc112/_deps/google_benchmark-src/include/benchmark/benchmark.h:519:5: note: declared here
+  519 |     DoNotOptimize(Tp const& value) {
+      |     ^~~~~~~~~~~~~
+/home/user/Doubao/chats/38462875178598402/official-spine-kernel/benchmarks/kernels/bench_direct_conv2d_quantize_channel_x8x8.cc:39:29: warning: 'typename std::enable_if<(std::is_trivially_copyable<_Tp>::value && (sizeof (Tp) <= sizeof (Tp*)))>::type benchmark::DoNotOptimize(const Tp&) [with Tp = long int; typename std::enable_if<(std::is_trivially_copyable<_Tp>::value && (sizeof (Tp) <= sizeof (Tp*)))>::type = void]' is deprecated: The const-ref version of this method can permit undesired compiler optimizations in benchmarks [-Wdeprecated-declarations]
+   39 |     benchmark::DoNotOptimize(stride);
+      |     ~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~
+/home/user/Doubao/chats/38462875178598402/official-spine-kernel/build/rv64-gcc112/_deps/google_benchmark-src/include/benchmark/benchmark.h:519:5: note: declared here
+  519 |     DoNotOptimize(Tp const& value) {
+      |     ^~~~~~~~~~~~~
+/home/user/Doubao/chats/38462875178598402/official-spine-kernel/benchmarks/kernels/bench_direct_conv2d_quantize_channel_x8x8.cc:39:29: warning: 'typename std::enable_if<(std::is_trivially_copyable<_Tp>::value && (sizeof (Tp) <= sizeof (Tp*)))>::type benchmark::DoNotOptimize(const Tp&) [with Tp = long int; typename std::enable_if<(std::is_trivially_copyable<_Tp>::value && (sizeof (Tp) <= sizeof (Tp*)))>::type = void]' is deprecated: The const-ref version of this method can permit undesired compiler optimizations in benchmarks [-Wdeprecated-declarations]
+   39 |     benchmark::DoNotOptimize(stride);
+      |     ~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~
+/home/user/Doubao/chats/38462875178598402/official-spine-kernel/build/rv64-gcc112/_deps/google_benchmark-src/include/benchmark/benchmark.h:519:5: note: declared here
+  519 |     DoNotOptimize(Tp const& value) {
+      |     ^~~~~~~~~~~~~
+/home/user/Doubao/chats/38462875178598402/official-spine-kernel/benchmarks/kernels/bench_direct_conv2d_quantize_channel_x8x8.cc:39:29: warning: 'typename std::enable_if<(std::is_trivially_copyable<_Tp>::value && (sizeof (Tp) <= sizeof (Tp*)))>::type benchmark::DoNotOptimize(const Tp&) [with Tp = long int; typename std::enable_if<(std::is_trivially_copyable<_Tp>::value && (sizeof (Tp) <= sizeof (Tp*)))>::type = void]' is deprecated: The const-ref version of this method can permit undesired compiler optimizations in benchmarks [-Wdeprecated-declarations]
+   39 |     benchmark::DoNotOptimize(stride);
+      |     ~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~
+/home/user/Doubao/chats/38462875178598402/official-spine-kernel/build/rv64-gcc112/_deps/google_benchmark-src/include/benchmark/benchmark.h:519:5: note: declared here
+  519 |     DoNotOptimize(Tp const& value) {
+      |     ^~~~~~~~~~~~~
+[8/30] Building CXX object benchmarks/CMakeFiles/spine_bench.dir/kernels/bench_direct_conv2d_quantize_channel.cc.o
+[9/30] Building CXX object benchmarks/CMakeFiles/spine_bench.dir/kernels/bench_im2col_pack_2d.cc.o
+[10/30] Building CXX object benchmarks/CMakeFiles/spine_bench.dir/kernels/bench_memcpy2d.cc.o
+[11/30] Building CXX object benchmarks/CMakeFiles/spine_bench.dir/kernels/bench_memory.cc.o
+[12/30] Building CXX object benchmarks/CMakeFiles/spine_bench.dir/kernels/bench_mmt4d_quantize_x4x4.cc.o
+[13/30] Building CXX object benchmarks/CMakeFiles/spine_bench.dir/kernels/bench_mmt4d_quantize_x4x4_hp.cc.o
+[14/30] Building CXX object benchmarks/CMakeFiles/spine_bench.dir/kernels/bench_mmt4d_quantize_x8x4.cc.o
+[15/30] Building CXX object benchmarks/CMakeFiles/spine_bench.dir/kernels/bench_mmt4d_quantize.cc.o
+[16/30] Building CXX object benchmarks/CMakeFiles/spine_bench.dir/kernels/bench_mmt4d_f16f16.cc.o
+[17/30] Building CXX object benchmarks/CMakeFiles/spine_bench.dir/kernels/bench_mmt4d_repack.cc.o
+[18/30] Building CXX object benchmarks/CMakeFiles/spine_bench.dir/kernels/bench_mmt4d_repack_quantize.cc.o
+[19/30] Building CXX object benchmarks/CMakeFiles/spine_bench.dir/kernels/bench_pack_dnn.cc.o
+[20/30] Building CXX object benchmarks/CMakeFiles/spine_bench.dir/kernels/bench_pack.cc.o
+[21/30] Building CXX object benchmarks/CMakeFiles/spine_bench.dir/kernels/bench_pad.cc.o
+[22/30] Building CXX object benchmarks/CMakeFiles/spine_bench.dir/kernels/bench_pack_slide.cc.o
+[23/30] Building CXX object benchmarks/CMakeFiles/spine_bench.dir/kernels/bench_permute.cc.o
+[24/30] Building CXX object benchmarks/CMakeFiles/spine_bench.dir/kernels/bench_patch_embedding_pack_3d_v2.cc.o
+[25/30] Building CXX object benchmarks/CMakeFiles/spine_bench.dir/kernels/bench_permute_3d.cc.o
+[26/30] Building CXX object benchmarks/CMakeFiles/spine_bench.dir/kernels/bench_repack.cc.o
+[27/30] Building CXX object benchmarks/CMakeFiles/spine_bench.dir/kernels/bench_shuffle_pack_x4.cc.o
+[28/30] Building CXX object benchmarks/CMakeFiles/spine_bench.dir/kernels/bench_split.cc.o
+[29/30] Building CXX object benchmarks/CMakeFiles/spine_bench.dir/kernels/bench_unpack.cc.o
+[30/30] Linking CXX executable benchmarks/spine_bench
