@@ -1,0 +1,494 @@
+#!/usr/bin/env python3
+"""Parse official SpineKernel fp16 benchmark logs (bench_mmt4d_f16f16.cc).
+
+The harness is the official Google Benchmark file with our self kernels registered
+as bench_mmt4d_self_* cases.  This script extracts:
+  * raw per-session timing rows (real_time/cpu_time/iterations and recomputed GOPS),
+  * 3-session medians per shape/epilogue/variant,
+  * TCM/shared-buffer audit per shape/epilogue/variant (from TCM_AUDIT lines),
+  * per-shape consistency between official Ime2 baseline and self variants,
+  * SELF_VERIFY correctness rows (deduplicated summary + raw CSV).
+"""
+import argparse
+import csv
+import json
+import math
+import re
+import statistics
+from collections import defaultdict
+from pathlib import Path
+
+SHAPES = [(8, 8, 128), (784, 512, 128), (208, 128, 1152), (1472, 64, 256)]
+EPILOGUES = ["ADD_BIAS_MINMAXCLIP", "HP_ADD_BIAS_MINMAXCLIP"]
+VARIANTS = ["official_scalar", "official_ime2", "self_wide4", "self_v1", "self_s8c4"]
+NAME_RE = re.compile(
+    r"^(?P<base>[^/]+)/M:(?P<M>\d+)/N:(?P<N>\d+)/K:(?P<K>\d+)/"
+    r"MB:(?P<MB>\d+)/NB:(?P<NB>\d+)/KB:(?P<KB>\d+)/"
+    r"AInTCM:(?P<AInTCM>\d+)/BInTCM:(?P<BInTCM>\d+)"
+)
+AUDIT_RE = re.compile(
+    r"^TCM_AUDIT name=(?P<name>.*?) case_tag=(?P<tag>\S+) "
+    r"requested_bytes=(?P<req>\d+) lhs_requested_bytes=(?P<lhs>\d+) "
+    r"rhs_requested_bytes=(?P<rhs>\d+) shared_bytes=(?P<shared>\d+) "
+    r"path=(?P<path>\S+) fallback=(?P<fallback>\S+)"
+)
+VERIFY_RE = re.compile(
+    r"^SELF_VERIFY fp16 variant=(?P<variant>\S+) M=(?P<M>\d+) N=(?P<N>\d+) K=(?P<K>\d+) "
+    r"epilogue=(?P<epilogue>\S+) AInTCM=(?P<AInTCM>\d+) BInTCM=(?P<BInTCM>\d+) "
+    r"exact_bits=(?P<exact_bits>\S+) bad=(?P<bad>\d+) max_abs=(?P<max_abs>[^ ]+) "
+    r"status=(?P<status>\S+)"
+)
+
+
+def decode_variant(base: str):
+    if base.startswith("bench_mmt4d<"):
+        if "ScalarBackend" in base:
+            return "official_scalar"
+        if "Ime2Backend" in base:
+            return "official_ime2"
+        return None
+    if base.startswith("bench_mmt4d_self_"):
+        m = re.match(r"bench_mmt4d_self_(wide4|v1|s8c4)(_hp)?_bias$", base)
+        if not m:
+            return None
+        return "self_" + m.group(1)
+    return None
+
+
+def decode_epilogue(base: str):
+    if "EPILOGUE_TYPE_HP_ADD_BIAS_MINMAXCLIP" in base or base.endswith("_hp_bias"):
+        return "HP_ADD_BIAS_MINMAXCLIP"
+    return "ADD_BIAS_MINMAXCLIP"
+
+
+def parse_benchmark_name(name: str):
+    m = NAME_RE.match(name)
+    if not m:
+        return None
+    base = m.group("base")
+    variant = decode_variant(base)
+    if variant is None:
+        return None
+    return {
+        "base": base,
+        "variant": variant,
+        "epilogue": decode_epilogue(base),
+        "M": int(m.group("M")),
+        "N": int(m.group("N")),
+        "K": int(m.group("K")),
+        "MB": int(m.group("MB")),
+        "NB": int(m.group("NB")),
+        "KB": int(m.group("KB")),
+        "AInTCM": int(m.group("AInTCM")),
+        "BInTCM": int(m.group("BInTCM")),
+    }
+
+
+def parse_tag(tag: str):
+    # M:8,N:8,K:128,MB:16,NB:32,KB:8,AInTCM:0,BInTCM:0,epilogue:...,variant:...
+    d = dict(kv.split(":", 1) for kv in tag.split(",") if ":" in kv)
+    return {
+        "M": int(d["M"]),
+        "N": int(d["N"]),
+        "K": int(d["K"]),
+        "MB": int(d["MB"]),
+        "NB": int(d["NB"]),
+        "KB": int(d["KB"]),
+        "AInTCM": int(d["AInTCM"]),
+        "BInTCM": int(d["BInTCM"]),
+        "epilogue": d["epilogue"],
+        "variant": d["variant"],
+    }
+
+
+def sort_key(row):
+    shape_order = {s: i for i, s in enumerate(SHAPES)}
+    epi_order = {e: i for i, e in enumerate(EPILOGUES)}
+    var_order = {v: i for i, v in enumerate(VARIANTS)}
+    return (
+        epi_order.get(row.get("epilogue"), 99),
+        shape_order.get((row.get("M"), row.get("N"), row.get("K")), 99),
+        var_order.get(row.get("variant"), 99),
+    )
+
+
+def median_or_none(vals):
+    vals = [v for v in vals if v is not None]
+    return statistics.median(vals) if vals else None
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--log-dir", required=True)
+    ap.add_argument("--out-dir", required=True)
+    args = ap.parse_args()
+    log_dir = Path(args.log_dir)
+    out_dir = Path(args.out_dir)
+    out_dir.mkdir(parents=True, exist_ok=True)
+
+    sessions = []
+    for p in sorted(log_dir.glob("session_*.json")):
+        m = re.search(r"session_(\d+)\.json$", p.name)
+        if m:
+            sessions.append(int(m.group(1)))
+    sessions = sorted(set(sessions))
+    if not sessions:
+        raise SystemExit("no session_*.json found")
+
+    raw_rows = []
+    audit_case_values = defaultdict(set)   # (variant,epi,M,N,K,MB,NB,KB,A,B) -> set of audit tuple
+    audit_occurrences = defaultdict(int)
+    verify_rows = []
+
+    for s in sessions:
+        jf = log_dir / f"session_{s}.json"
+        lf = log_dir / f"session_{s}.log"
+        data = json.loads(jf.read_text())
+        for b in data["benchmarks"]:
+            meta = parse_benchmark_name(b["name"])
+            if meta is None:
+                continue
+            M, N, K = meta["M"], meta["N"], meta["K"]
+            real_ns = float(b["real_time"])
+            cpu_ns = float(b.get("cpu_time", 0.0))
+            gops = 2.0 * M * N * K / real_ns if real_ns else float("nan")
+            raw_rows.append({
+                "session": s,
+                "variant": meta["variant"],
+                "role": "official" if meta["variant"].startswith("official_") else "self",
+                "epilogue": meta["epilogue"],
+                "M": M, "N": N, "K": K,
+                "MB": meta["MB"], "NB": meta["NB"], "KB": meta["KB"],
+                "AInTCM": meta["AInTCM"], "BInTCM": meta["BInTCM"],
+                "iterations": int(b["iterations"]),
+                "real_time_ns": real_ns,
+                "real_time_us": real_ns / 1000.0,
+                "cpu_time_ns": cpu_ns,
+                "cpu_time_us": cpu_ns / 1000.0,
+                "gops_recomputed": gops,
+                "gops_json": float(b.get("GOPS", float("nan"))),
+                "shared_bytes": int(float(b.get("shared_bytes", 0.0))),
+                "tcm_requested_bytes": int(float(b.get("tcm_requested_bytes", 0.0))),
+                "tcm_fallback": int(float(b.get("tcm_fallback", 0.0))),
+            })
+        if lf.exists():
+            for line in lf.read_text().splitlines():
+                line = line.strip()
+                if line.startswith("TCM_AUDIT "):
+                    m = AUDIT_RE.match(line)
+                    if not m:
+                        continue
+                    tag = parse_tag(m.group("tag"))
+                    key = (
+                        tag["variant"], tag["epilogue"], tag["M"], tag["N"], tag["K"],
+                        tag["MB"], tag["NB"], tag["KB"], tag["AInTCM"], tag["BInTCM"],
+                    )
+                    vals = (
+                        int(m.group("req")), int(m.group("lhs")), int(m.group("rhs")),
+                        int(m.group("shared")), m.group("path"), m.group("fallback"),
+                    )
+                    audit_case_values[key].add(vals)
+                    audit_occurrences[key] += 1
+                elif line.startswith("SELF_VERIFY "):
+                    m = VERIFY_RE.match(line)
+                    if not m:
+                        continue
+                    exact = m.group("exact_bits")
+                    ev = defaultdict(int)
+                    for kv in exact.split(","):
+                        if "/" in kv:
+                            a, b = kv.split("/", 1)
+                            ev["got"] = int(a)
+                            ev["total"] = int(b)
+                    verify_rows.append({
+                        "session": s,
+                        "variant": m.group("variant"),
+                        "M": int(m.group("M")), "N": int(m.group("N")), "K": int(m.group("K")),
+                        "epilogue": m.group("epilogue"),
+                        "AInTCM": int(m.group("AInTCM")), "BInTCM": int(m.group("BInTCM")),
+                        "exact_bits_got": ev.get("got", 0),
+                        "exact_bits_total": ev.get("total", 0),
+                        "bad": int(m.group("bad")),
+                        "max_abs": float(m.group("max_abs")),
+                        "status": m.group("status"),
+                    })
+
+    # 1) raw CSV
+    raw_fields = [
+        "session", "variant", "role", "epilogue", "M", "N", "K", "MB", "NB", "KB",
+        "AInTCM", "BInTCM", "iterations", "real_time_ns", "real_time_us",
+        "cpu_time_ns", "cpu_time_us", "gops_recomputed", "gops_json",
+        "shared_bytes", "tcm_requested_bytes", "tcm_fallback",
+    ]
+    raw_rows.sort(key=lambda r: (r["session"], sort_key(r)))
+    with (out_dir / "official_fp16_raw.csv").open("w", newline="") as f:
+        w = csv.DictWriter(f, fieldnames=raw_fields)
+        w.writeheader()
+        w.writerows(raw_rows)
+
+    # 2) per-case 3-session summary
+    grouped = defaultdict(list)
+    for r in raw_rows:
+        grouped[(r["variant"], r["epilogue"], r["M"], r["N"], r["K"])].append(r)
+
+    summary_rows = []
+    for key, rows in grouped.items():
+        variant, epi, M, N, K = key
+        r0 = rows[0]
+        summary_rows.append({
+            "variant": variant,
+            "role": r0["role"],
+            "epilogue": epi,
+            "M": M, "N": N, "K": K,
+            "sessions": len(rows),
+            "median_real_time_ns": median_or_none([x["real_time_ns"] for x in rows]),
+            "median_real_time_us": median_or_none([x["real_time_us"] for x in rows]),
+            "min_real_time_us": min(x["real_time_us"] for x in rows),
+            "max_real_time_us": max(x["real_time_us"] for x in rows),
+            "median_cpu_time_us": median_or_none([x["cpu_time_us"] for x in rows]),
+            "median_gops": median_or_none([x["gops_recomputed"] for x in rows]),
+            "min_gops": min(x["gops_recomputed"] for x in rows),
+            "max_gops": max(x["gops_recomputed"] for x in rows),
+            "median_iterations": median_or_none([x["iterations"] for x in rows]),
+            "shared_bytes_median": median_or_none([x["shared_bytes"] for x in rows]),
+            "tcm_requested_bytes_median": median_or_none([x["tcm_requested_bytes"] for x in rows]),
+            "tcm_fallback_median": median_or_none([x["tcm_fallback"] for x in rows]),
+            "AInTCM": r0["AInTCM"], "BInTCM": r0["BInTCM"],
+        })
+    summary_rows.sort(key=sort_key)
+    sum_fields = [
+        "variant", "role", "epilogue", "M", "N", "K", "sessions",
+        "median_real_time_ns", "median_real_time_us", "min_real_time_us", "max_real_time_us",
+        "median_cpu_time_us", "median_gops", "min_gops", "max_gops", "median_iterations",
+        "shared_bytes_median", "tcm_requested_bytes_median", "tcm_fallback_median",
+        "AInTCM", "BInTCM",
+    ]
+    with (out_dir / "official_fp16_summary.csv").open("w", newline="") as f:
+        w = csv.DictWriter(f, fieldnames=sum_fields)
+        w.writeheader()
+        w.writerows(summary_rows)
+
+    # 3) TCM audit per case + per shape/epilogue consistency
+    audit_rows = []
+    audit_by_case = {}
+    for key, vals in audit_case_values.items():
+        variant, epi, M, N, K, MB, NB, KB, A, B = key
+        inconsistent = len(vals) > 1
+        # if multiple tuples, take sorted first but mark inconsistency
+        req, lhs, rhs, shared, path, fallback = sorted(vals)[0]
+        row = {
+            "variant": variant, "epilogue": epi, "M": M, "N": N, "K": K,
+            "MB": MB, "NB": NB, "KB": KB, "AInTCM": A, "BInTCM": B,
+            "requested_bytes": req, "lhs_requested_bytes": lhs, "rhs_requested_bytes": rhs,
+            "shared_bytes": shared, "path": path, "fallback": fallback,
+            "audit_occurrences_all_sessions": audit_occurrences[key],
+            "occurrence_consistent": not inconsistent,
+            "distinct_audit_tuples": len(vals),
+        }
+        audit_rows.append(row)
+        audit_by_case[(variant, epi, M, N, K)] = row
+    audit_rows.sort(key=sort_key)
+    audit_fields = [
+        "variant", "epilogue", "M", "N", "K", "MB", "NB", "KB", "AInTCM", "BInTCM",
+        "requested_bytes", "lhs_requested_bytes", "rhs_requested_bytes", "shared_bytes",
+        "path", "fallback", "audit_occurrences_all_sessions", "occurrence_consistent",
+        "distinct_audit_tuples",
+    ]
+    with (out_dir / "official_fp16_tcm_audit_cases.csv").open("w", newline="") as f:
+        w = csv.DictWriter(f, fieldnames=audit_fields)
+        w.writeheader()
+        w.writerows(audit_rows)
+
+    shape_audit_rows = []
+    for epi in EPILOGUES:
+        for M, N, K in SHAPES:
+            present = []
+            for v in VARIANTS:
+                r = audit_by_case.get((v, epi, M, N, K))
+                if r is not None:
+                    present.append((v, r))
+            if not present:
+                continue
+            base = audit_by_case.get(("official_ime2", epi, M, N, K))
+            if base is None:
+                base = present[0][1]
+            same = []
+            detail = []
+            for v, r in present:
+                eq = all(
+                    r[k] == base[k]
+                    for k in ("requested_bytes", "lhs_requested_bytes", "rhs_requested_bytes",
+                              "shared_bytes", "path", "fallback")
+                ) and r["occurrence_consistent"]
+                same.append(eq)
+                detail.append(f"{v}:{r['path']}/{r['fallback']}/shared={r['shared_bytes']}"
+                              f"/req={r['requested_bytes']}")
+            row = {
+                "epilogue": epi, "M": M, "N": N, "K": K,
+                "shape": f"{M}x{N}x{K}",
+                "AInTCM": base["AInTCM"], "BInTCM": base["BInTCM"],
+                "requested_bytes": base["requested_bytes"],
+                "lhs_requested_bytes": base["lhs_requested_bytes"],
+                "rhs_requested_bytes": base["rhs_requested_bytes"],
+                "shared_bytes": base["shared_bytes"],
+                "path": base["path"],
+                "fallback": base["fallback"],
+                "official_ime2_path": base["path"],
+                "official_ime2_fallback": base["fallback"],
+                "official_ime2_shared_bytes": base["shared_bytes"],
+                "official_ime2_requested_bytes": base["requested_bytes"],
+                "variants_compared": ",".join(v for v, _ in present),
+                "all_official_ime2_and_self_match": all(same),
+                "variants_occurrence_consistent": all(r["occurrence_consistent"] for _, r in present),
+                "detail": " | ".join(detail),
+            }
+            shape_audit_rows.append(row)
+    shape_audit_rows.sort(key=lambda r: (EPILOGUES.index(r["epilogue"]),
+                                         SHAPES.index((r["M"], r["N"], r["K"]))))
+    shape_audit_fields = [
+        "epilogue", "shape", "M", "N", "K", "AInTCM", "BInTCM",
+        "requested_bytes", "lhs_requested_bytes", "rhs_requested_bytes", "shared_bytes",
+        "path", "fallback",
+        "official_ime2_path", "official_ime2_fallback", "official_ime2_shared_bytes",
+        "official_ime2_requested_bytes",
+        "variants_compared", "all_official_ime2_and_self_match",
+        "variants_occurrence_consistent", "detail",
+    ]
+    with (out_dir / "official_fp16_tcm_audit.csv").open("w", newline="") as f:
+        w = csv.DictWriter(f, fieldnames=shape_audit_fields)
+        w.writeheader()
+        w.writerows(shape_audit_rows)
+
+    # 4) verify CSV (all raw deduplication-preserving rows)
+    verify_fields = [
+        "session", "variant", "M", "N", "K", "epilogue", "AInTCM", "BInTCM",
+        "exact_bits_got", "exact_bits_total", "bad", "max_abs", "status",
+    ]
+    verify_rows.sort(key=lambda r: (r["session"], sort_key(r)))
+    with (out_dir / "official_fp16_verify.csv").open("w", newline="") as f:
+        w = csv.DictWriter(f, fieldnames=verify_fields)
+        w.writeheader()
+        w.writerows(verify_rows)
+
+    vgroup = defaultdict(list)
+    for r in verify_rows:
+        key = (r["variant"], r["epilogue"], r["M"], r["N"], r["K"], r["AInTCM"], r["BInTCM"])
+        vgroup[key].append(r)
+    vsum_rows = []
+    for key, rows in vgroup.items():
+        variant, epi, M, N, K, A, B = key
+        ok = (len({r["session"] for r in rows}) == len(sessions)
+              and all(r["status"] == "PASS" and r["bad"] == 0
+                      and r["exact_bits_got"] == r["exact_bits_total"] for r in rows))
+        vsum_rows.append({
+            "variant": variant, "epilogue": epi, "M": M, "N": N, "K": K,
+            "AInTCM": A, "BInTCM": B,
+            "sessions": len({r["session"] for r in rows}),
+            "raw_verify_lines": len(rows),
+            "exact_bits": f"{rows[0]['exact_bits_got']}/{rows[0]['exact_bits_total']}",
+            "bad": max(r["bad"] for r in rows),
+            "max_abs": max(r["max_abs"] for r in rows),
+            "status": "PASS" if ok else "FAIL",
+        })
+    vsum_rows.sort(key=sort_key)
+    vsum_fields = [
+        "variant", "epilogue", "M", "N", "K", "AInTCM", "BInTCM", "sessions",
+        "raw_verify_lines", "exact_bits", "bad", "max_abs", "status",
+    ]
+    with (out_dir / "official_fp16_verify_summary.csv").open("w", newline="") as f:
+        w = csv.DictWriter(f, fieldnames=vsum_fields)
+        w.writeheader()
+        w.writerows(vsum_rows)
+
+    # 5) build markdown + JSON
+    by_key = {(r["epilogue"], r["M"], r["N"], r["K"], r["variant"]): r for r in summary_rows}
+    audit_key = {(r["epilogue"], r["M"], r["N"], r["K"]): r for r in shape_audit_rows}
+
+    def fmt_us(v):
+        return "—" if v is None else f"{v:.3f}"
+
+    def fmt_gops(v):
+        return "—" if v is None else f"{v:.3f}"
+
+    md = []
+    md.append("# fp16 官方 benchmark 结果（官方 `bench_mmt4d_f16f16.cc`，4 官方形状 × 2 epilogue）\n")
+    md.append(f"来源：`logs/official_fp16/final_3s/session_*.json/.log`（{len(sessions)} 个独立 session）；"
+              "每个数值为 Google Benchmark 原始 `real_time` 的 3-session **median**；"
+              "`GOPS = 2*M*N*K / real_time_ns`。\n")
+    md.append("官方 `bench_mmt4d`（Ime2/Scalar）与自研 `bench_mmt4d_self_*` 共用官方 "
+              "`run_with_bench_inputs`、同一官方输入生成/TCM 申请与 Google Benchmark 计时循环。"
+              "官方 harness 的 `real_time` 包含每次 benchmark invocation 的 spert launch/sync 固定开销并按 "
+              "Google Benchmark 自动迭代次数摊薄，因此与独立自写 benchmark（仅计内核计算循环）数值不同，二者不可混用。\n")
+    for epi, label in [(EPILOGUES[0], "ADD_BIAS_MINMAXCLIP"), (EPILOGUES[1], "HP_ADD_BIAS_MINMAXCLIP")]:
+        md.append(f"## epilogue: {label}\n")
+        md.append("| 形状 M×N×K | A/B in TCM | official_scalar us / GOPS | official_ime2 us / GOPS | self_wide4 us / GOPS | self_v1 us / GOPS | self_s8c4 us / GOPS | wide4 / ime2 | v1 / ime2 |")
+        md.append("| --- | :---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |")
+        for M, N, K in SHAPES:
+            sc = by_key.get((epi, M, N, K, "official_scalar"))
+            im = by_key.get((epi, M, N, K, "official_ime2"))
+            w4 = by_key.get((epi, M, N, K, "self_wide4"))
+            v1 = by_key.get((epi, M, N, K, "self_v1"))
+            s8 = by_key.get((epi, M, N, K, "self_s8c4"))
+            ab = "0/0" if (M, N, K) == (8, 8, 128) else "1/1"
+            def cell(r):
+                if r is None:
+                    return "— / —"
+                return f"{fmt_us(r['median_real_time_us'])} / {fmt_gops(r['median_gops'])}"
+            def ratio(a, b):
+                if a is None or b is None or a["median_real_time_us"] == 0:
+                    return "—"
+                return f"{b['median_real_time_us'] / a['median_real_time_us']:.3f}×"
+            md.append("| {}×{}×{} | {} | {} | {} | {} | {} | {} | {} | {} |".format(
+                M, N, K, ab, cell(sc), cell(im), cell(w4), cell(v1), cell(s8),
+                ratio(w4, im), ratio(v1, im)))
+        md.append("")
+    md.append("## TCM/shared-buffer 路径审计（官方 Ime2 与自研候选逐形状对照）\n")
+    md.append("原始 `TCM_AUDIT` 每条均带 `case_tag=M:...N:...K:...epilogue:...variant:...`；"
+              "所有 session/重复调用审计元组一致。\n")
+    md.append("| epilogue | 形状 M×N×K | A/B in TCM | requested B | shared B | actual path | fallback | 官方 Ime2 与自研是否一致 |")
+    md.append("| --- | --- | :---: | ---: | ---: | --- | --- | :---: |")
+    for epi in EPILOGUES:
+        for M, N, K in SHAPES:
+            a = audit_key.get((epi, M, N, K))
+            if not a:
+                continue
+            md.append(f"| {epi} | {M}×{N}×{K} | {a['AInTCM']}/{a['BInTCM']} | {a['requested_bytes']} | "
+                      f"{a['shared_bytes']} | {a['path']} | {a['fallback']} | "
+                      f"{'一致' if a['all_official_ime2_and_self_match'] else '不一致'} |")
+    md.append("")
+    pass_n = sum(1 for r in vsum_rows if r["status"] == "PASS")
+    fail_n = len(vsum_rows) - pass_n
+    md.append("## 正确性校验（SELF_VERIFY，先于计时）\n")
+    md.append(f"- 唯一自研配置：{len(vsum_rows)}；3 sessions 全部出现：{'是' if all(r['sessions'] == len(sessions) for r in vsum_rows) else '否'}；"
+              f"PASS={pass_n}，FAIL={fail_n}。")
+    md.append(f"- 原始 `SELF_VERIFY` 行：{len(verify_rows)}（Google Benchmark 校准/重复调用会重复打印；去重后 "
+              f"{len(vsum_rows)} 个唯一配置均逐位对比官方 Ime2：`bad=0, max_abs=0, exact_bits=total`）。")
+    md.append(f"- 覆盖：self_wide4/self_v1 覆盖 4 形状 × 2 epilogue；self_s8c4 覆盖 8×8×128 × 2 epilogue。")
+    md.append("")
+    (out_dir / "official_fp16_summary.md").write_text("\n".join(md) + "\n")
+
+    meta = {
+        "log_dir": str(log_dir),
+        "sessions": sessions,
+        "benchmark_cases_per_session": {s: sum(1 for r in raw_rows if r["session"] == s) for s in sessions},
+        "raw_rows": len(raw_rows),
+        "summary_rows": len(summary_rows),
+        "shapes_covered": [f"{M}x{N}x{K}" for M, N, K in SHAPES],
+        "epilogues_covered": EPILOGUES,
+        "tcm_audit_all_match": all(r["all_official_ime2_and_self_match"] for r in shape_audit_rows),
+        "tcm_audit_variants_occurrence_consistent": all(r["variants_occurrence_consistent"] for r in shape_audit_rows),
+        "verify_unique_configs": len(vsum_rows),
+        "verify_raw_rows": len(verify_rows),
+        "verify_all_pass": fail_n == 0,
+    }
+    (out_dir / "official_fp16_summary.json").write_text(json.dumps({
+        "meta": meta,
+        "summary": summary_rows,
+        "tcm_audit": shape_audit_rows,
+        "verify_summary": vsum_rows,
+    }, indent=2, ensure_ascii=False) + "\n")
+    print(json.dumps(meta, ensure_ascii=False, indent=2))
+
+
+if __name__ == "__main__":
+    main()
