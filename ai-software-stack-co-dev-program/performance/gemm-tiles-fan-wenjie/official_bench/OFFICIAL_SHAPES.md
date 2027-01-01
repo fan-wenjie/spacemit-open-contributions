@@ -1,5 +1,8 @@
 # SpineKernel 官方 mmt4d benchmark 形状与配置审计
 
+> **归档说明（最新口径）**：本文件属于旧官方 benchmark 接入（含旧 fp32 official transb）归档，不是最终主路径/主结果。最终方案见根目录 `README.md`/`REPORT.md`：官方 benchmark 只用于 fp16（提交 `e43969c`），fp32 只使用独立自写 benchmark 结果；官方 fp32 benchmark 接入仅归档说明。
+
+
 基准源：官方上游仓库 `spacemit-com/spine-kernel`，提交 `ca3f8b07ed1764970353993b1ae415da3ed73c4d`（2026-12-31）。
 审计目录：`benchmarks/kernels/`。本轮只接入 fp16→fp16 与 fp32→fp32 两个 GEMM 目标 benchmark，未修改任何官方默认内核、
 官方 README 或原有 benchmark 形状清单。

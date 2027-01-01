@@ -1,6 +1,6 @@
 # 报告：SpineKernel 官方 benchmark 接入自研 GEMM 微内核（fp16 / fp32，归档参考）
 
-> **归档说明与口径纠正**：本报告是上一轮“直接修改官方 benchmark 文件”方案的参考/补充归档，主结果以仓库根目录 `README.md` / `REPORT.md`（独立自写 benchmark）为准。旧报告中 `official_rvv` 在 K3 上实际执行的是官方接口的 **scalar/fallback 路径**（K3 实测 `__riscv_vlenb()=128` 与官方 32B 向量注册不匹配，RVV factory 为空），旧文“相对 official_rvv 的加速”应理解为相对该 fallback 路径，不能写成相对官方优化 RVV 内核的百倍提升。
+> **归档说明与口径纠正**：本报告是上一轮“直接修改官方 benchmark 文件”方案（含旧 fp32 official transb 接入）的参考归档，**不是最终主路径/主结果**；最终方案以仓库根目录 `README.md` / `REPORT.md` 为准：官方 benchmark 只用于 fp16（当前官方提交 `e43969c`，patch `patches/official_fp16_self_mmt4d.patch`），fp32 只使用独立自写 benchmark 结果，官方 fp32 benchmark 接入仅在本归档中作历史说明。旧报告中 `official_rvv` 在 K3 上实际执行的是官方接口的 **scalar/fallback 路径**（K3 实测 `__riscv_vlenb()=128` 与官方 32B 向量注册不匹配，RVV factory 为空），旧文“相对 official_rvv 的加速”应理解为相对该 fallback 路径，不能写成相对官方优化 RVV 内核的百倍提升；本归档旧表与最终主表不可混用。
 
 ## 1. 范围与依据
 

@@ -1,5 +1,8 @@
 # 构建与 K3 板端运行记录
 
+> **归档说明（最新口径）**：本文件属于旧官方 benchmark 接入（含旧 fp32 official transb）归档，不是最终主路径/主结果。最终方案见根目录 `README.md`/`REPORT.md`：官方 benchmark 只用于 fp16（提交 `e43969c`），fp32 只使用独立自写 benchmark 结果；官方 fp32 benchmark 接入仅归档说明。
+
+
 ## 1. 源与工具链
 
 - 官方源仓库：`https://github.com/spacemit-com/spine-kernel.git`，基线提交 `ca3f8b07ed1764970353993b1ae415da3ed73c4d`（2026-12-31）。

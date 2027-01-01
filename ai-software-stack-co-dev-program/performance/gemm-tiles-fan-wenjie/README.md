@@ -1,33 +1,68 @@
-# K3 A100 自研 GEMM 微内核：独立自写 benchmark（官方 30 形状同轮对比）
+# K3 A100 自研 GEMM 微内核：官方 fp16 benchmark 主结果 + 独立 benchmark 补充
 
-> 官方依据：全新克隆的 `spacemit-com/spine-kernel`，基线提交 `ca3f8b07ed1764970353993b1ae415da3ed73c4d`（2026-12-31）。
-> 本目录主结果来自**独立自写 benchmark** `bench/self_bench.cc`：不修改官方 benchmark 源码即可独立构建运行，只链接未修改的官方 `libspekernel.a` 与公开头文件；精确覆盖官方 fp16 `bench_mmt4d_f16f16.cc` 的 **4 形状 × 2 epilogue** 与官方 fp32 `bench_mmt4d_transb.cc` 的 **26 形状**，官方与自研在同一进程、同一轮、同一 shape/config/输入下交替计时。
-> 上一轮“直接修改官方 benchmark 文件”的接入方案、Google Benchmark 原始数据和 patch 归档在 `official_bench/`，仅作为参考/补充；其 `official_rvv` 实测同样为官方接口在 K3 上的 scalar/fallback 路径（见下方口径说明），主表以本文件为准。
+> 官方依据：全新克隆的官方上游 `spacemit-com/spine-kernel`，基线提交 `ca3f8b07ed1764970353993b1ae415da3ed73c4d`（2026-12-31）。
+> **最终方案**：官方 benchmark 只用于 fp16——在官方 `benchmarks/kernels/bench_mmt4d_f16f16.cc` 内接入自研 `self_wide4`/`self_v1`/`self_s8c4`，保持官方全部 4 形状 × 2 epilogue、官方 16×32×8 宏块、`AInTCM/BInTCM`、官方输入/TCM/Google Benchmark 计时语义；官方 fork `fan-wenjie/spine-kernel` 分支 `gemm-tiles-fan-wenjie` 提交 `e43969c6f729f9c69a7fa4f487acff0e17fc34d5`，补丁见 `patches/official_fp16_self_mmt4d.patch`。
+> **官方 fp32 benchmark 不进入最终主路径/主表**：官方 `bench_mmt4d_transb.cc` 接入只保留在 `official_bench/` 归档中作说明，不作为卖点；fp32 结果全部来自独立自写 benchmark `bench/self_bench.cc`。
+> 独立自写 benchmark 作为补充证据：fp16 补充计时、fp32 唯一来源（26/26 形状），官方基线为官方接口在 K3 上实际执行的 **scalar/fallback 路径**（详见下文口径）。
+> 所有数值均来自 K3 板端原始日志，可用随附脚本复现解析。
 
 ## 性能汇总
 
-- 平台与规范：K3 A100，单核 `cpu8`（`/proc/set_ai_thread` 记录 `mask=8-15 ok=1`，`taskset -c 8`，CPU8 `scaling_cur_freq=1800000 kHz`，`OMP_NUM_THREADS=1`），全程持 `/home/bianbu/gemm-bench/board.lock`。
-- 运行方式：3 个独立 session（3 个独立进程，每个 session 覆盖全部形状）× 每个形状 3 rounds，正反轮序交替（`order=forward/reverse`）；每个变体 `3×3=9` 个原始样本，汇总为 **median**。
-- 计时：`CLOCK_MONOTONIC_RAW` 固定迭代循环；`warmup_iters=1`（每个变体每 session 一次）；`GOPS = 2*M*N*K / per_call_ns`；原始 `total_ns/per_call_ns/per_call_us` 全部保留在日志和 CSV。
-- 计时输入：`deterministic_nonzero_random`（[-1,1] 非零确定性随机），正确性校验与同轮计时使用同一份输入；官方与自研完全一致。
-- **pack / TCM 计时口径**：fp16 无 pack；fp32 自研 pack 在计时外完成（`pack_timed=0`，同轮同 shape 完成）；fp16 TCM shared-memory 拷贝在计时外（`tcm_copy_timed=0`）；正确性校验先于计时。
+- 平台与规范：K3 A100，单核 `cpu8`（`/proc/set_ai_thread` 记录 `mask=8-15 ok=1`，`taskset -c 8`，CPU8 `scaling_cur_freq=1800000 kHz`，`OMP_NUM_THREADS=1`），全程持 `/home/bianbu/gemm-bench/board.lock`（`flock`，退出清理 owner 文件）。
+- 官方 fp16 运行：3 个独立 session（3 个独立进程，每个 session 运行官方 harness 全部 34 个 fp16 用例：Scalar 8 + Ime2 8 + 自研 18），主表取 3-session **median**；原始 `session_1/2/3.log/.json` 均保留。
+- 自写 benchmark 运行：3 sessions × 3 rounds，正反轮序，9 个原始样本取 **median**；原始 `TIMING`/`VERIFY` 行全部保留。
+- 单位/公式：us 为单次调用耗时；`GOPS = 2*M*N*K / time_ns`。官方 harness 与自写 benchmark 计时口径不同，**不互相混用**（见 2.1/2.2 说明）。
 
-### fp16（官方 `bench_mmt4d_f16f16.cc`：4 官方形状 × ADD/HP 2 epilogue，全部覆盖）
+### 主结果：官方 fp16 benchmark（`bench_mmt4d_f16f16.cc`，4 官方形状 × 2 epilogue）
 
-- 8 个形状×epilogue 组合全部覆盖，无 skip；官方 16×32×8 宏块、官方 `AInTCM/BInTCM` 语义（8×8×128 为 0/0，其余 1/1）、官方 `official_scalar`/`official_ime2` 与自研 `self_wide4`/`self_v1` 同轮对比；8×8×128 另含 `self_s8c4`。
-- 自研 `self_v1` 相对官方 Ime2：**1.044×–2.377×**（8 个组合全 ≥1）；`self_wide4`：**0.997×–2.058×**（仅 784×512×128 HP 为 0.997×，基本持平）；`self_s8c4`（仅 8×8×128）：ADD **82.87 GOPS / 3.974×**、HP **83.96 GOPS / 6.063×**。
-- 784×512×128：A/B 成功进入 TCM（`requested_bytes=331776 shared_bytes=331776 fallback=none`）；ADD `self_wide4/self_v1` 190.96/191.30 GOPS 对官方 Ime2 183.27 GOPS（1.042×/1.044×）；HP `self_v1` 344.30 GOPS 对 179.12 GOPS（1.922×），`self_wide4` 178.53 GOPS（0.997×，如实保留）；**该形状没有 TCM 回退**。
-- 208×128×1152 与 1472×64×256：TCM 申请 774144/786432 B 失败，`shared_bytes=0 fallback=dram`，镜像官方 `bench_util.cc` 的 alloc 失败回退 DRAM 语义，官方与自研均在同一 DRAM 输入下对比；自研仍分别领先 1.53–1.54× / 1.10–1.51×。
-- 正确性：自研 18/18 唯一配置（3 session 共 54 条 VERIFY）全部**逐位一致** `exact_bits == total, bad=0, max_abs=0, status=PASS`。`official_scalar` 作为额外官方基线，在 3 个大形状上与非零随机输入下的 `official_ime2` 存在少量数值差异（353/92/96 个元素，`max_abs` 0.0078125–0.015625），如实标记 `WARN`，不参与候选门控也不跳过；8×8×128 的 `official_scalar` 逐位一致。
+- 覆盖：`8×8×128`、`784×512×128`、`208×128×1152`、`1472×64×256` × `ADD_BIAS_MINMAXCLIP`/`HP_ADD_BIAS_MINMAXCLIP`；8/8 组合全部覆盖，无 skip。
+- 官方 Ime2 基线与自研候选走同一官方 `run_with_bench_inputs`、同一 `AInTCM/BInTCM` 与输入布局；每个 benchmark case 内实际申请同尺寸 shared buffer，申请失败两边均回退同一 DRAM 路径（逐形状审计见下表）。
+- 官方 harness 的 `real_time` 包含每次 benchmark invocation 的 spert launch/sync 固定开销并按 Google Benchmark 自动迭代次数摊薄；这是官方原计时语义，因此与独立自写 benchmark 的纯内核循环计时数值不同。
+- 784×512×128 的 TCM 申请成功（`path=tcm shared_bytes=331776`），无回退；但官方 harness 下自研 `self_wide4`/`self_v1` 慢于官方 Ime2（ADD 约 0.87×/0.86×，HP 约 0.81×/0.80×），如实保留并分析：该形状官方 Ime2 本身较强，且官方 harness 中官方 case 的迭代次数（约 734–796 次）高于自研（约 593–617 次），spert 固定开销摊薄不同放大了差异；独立自写 benchmark 的纯循环计时为 ADD 约 1.04×（HP wide4 0.997×、v1 1.92×），两套 harness 不可混用。
+- 其余 3 个形状官方 harness 下自研领先：8×8×128 `self_wide4`/`self_v1` 2.24×/2.51×（ADD）、2.21×/2.46×（HP），`self_s8c4` 42.566/42.804 GOPS（约 4.96×/4.91×）；208×128×1152 1.35×/1.26×（ADD）、1.33×/1.26×（HP）；1472×64×256 1.26×/1.21×（ADD）、1.20×/1.20×（HP）。
 
-### fp32（官方 `bench_mmt4d_transb.cc`：26 官方形状全部覆盖，26/26 不 skip）
+#### 表 1：官方 fp16 benchmark 官方 Ime2 vs 自研（3-session median，官方 harness 原始 `real_time`）
 
-- 固定官方 8×16×8 宏块、A `Tile2D<8,8>` / B `Tile2D_T<16,8>` / 输出 blocked `Tile2D<8,16>` 布局语义；4 个小形状（8×16×128/256/384/512）走 `f32s_small`，其余 22 个走 `lm2c_blocked`，全部命中官方 26 个形状。
-- **官方基线口径（重要）**：官方接口在 K3 上实际执行的是 **scalar/fallback 路径**。原始日志 `DISPATCH`：`backend=official_rvv_interface vector_info=128 registered_vector_bytes=32 rvv_factory_empty=1 scalar_factory_nonempty=1 chosen_nonempty=1 actual_path=scalar_fallback`。即 K3 实测 `__riscv_vlenb()=128` 与官方 32B 向量注册不匹配，RVV factory 返回空，由官方接口回退到 scalar 实现。下表相对官方接口的加速比为**相对该 scalar/fallback 基线**，不能表述为相对官方优化 RVV 内核的百倍提升。
-- 官方 scalar/fallback 基线：median **0.2154–0.2688 GOPS**（原始单样本 0.2126–0.2698 GOPS）；自研 `self_fp32`（median）：**17.56–37.38 GOPS**（原始单样本 17.27–37.71 GOPS），相对该官方 fallback 路径为 **65.32×–173.51×**。
-- 正确性：26/26 唯一配置（3 session 共 78 条 VERIFY）全部 `bad=0, status=PASS`，`max_abs` 最大 **2.098e-05 ≤ 1e-4**；22 个 `lm2c_blocked` 形状全部逐位一致（`exact_bits=total, max_abs=0`），4 个 `f32s_small` 形状在 1e-4 容差内通过并保留 `exact_bits`/`bad`/`max_abs`。
+epilogue: `ADD_BIAS_MINMAXCLIP`
 
-### 表 1：fp16 官方 4 形状 × 2 epilogue（median per-call us / GOPS）
+| 形状 M×N×K | A/B in TCM | official_scalar us / GOPS | official_ime2 us / GOPS | self_wide4 us / GOPS | self_v1 us / GOPS | self_s8c4 us / GOPS | wide4 / ime2 | v1 / ime2 |
+| --- | :---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 8×8×128 | 0/0 | 48.069 / 0.341 | 1.909 / 8.581 | 0.854 / 19.188 | 0.760 / 21.565 | 0.385 / 42.566 | 2.236× | 2.513× |
+| 784×512×128 | 1/1 | 585179.259 / 0.176 | 998.099 / 102.956 | 1151.714 / 89.224 | 1160.945 / 88.514 | — / — | 0.867× | 0.860× |
+| 208×128×1152 | 1/1 | 190156.741 / 0.323 | 386.847 / 158.569 | 287.679 / 213.230 | 306.568 / 200.091 | — / — | 1.345× | 1.262× |
+| 1472×64×256 | 1/1 | 140224.322 / 0.344 | 386.284 / 124.868 | 307.733 / 156.741 | 320.446 / 150.523 | — / — | 1.255× | 1.205× |
+
+epilogue: `HP_ADD_BIAS_MINMAXCLIP`
+
+| 形状 M×N×K | A/B in TCM | official_scalar us / GOPS | official_ime2 us / GOPS | self_wide4 us / GOPS | self_v1 us / GOPS | self_s8c4 us / GOPS | wide4 / ime2 | v1 / ime2 |
+| --- | :---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 8×8×128 | 0/0 | 48.504 / 0.338 | 1.880 / 8.713 | 0.852 / 19.227 | 0.764 / 21.453 | 0.383 / 42.804 | 2.207× | 2.462× |
+| 784×512×128 | 1/1 | 585396.539 / 0.176 | 928.342 / 110.692 | 1145.514 / 89.707 | 1161.766 / 88.452 | — / — | 0.810× | 0.799× |
+| 208×128×1152 | 1/1 | 190166.668 / 0.323 | 386.555 / 158.688 | 290.272 / 211.325 | 307.311 / 199.608 | — / — | 1.332× | 1.258× |
+| 1472×64×256 | 1/1 | 140295.527 / 0.344 | 385.227 / 125.211 | 320.883 / 150.318 | 320.470 / 150.512 | — / — | 1.201× | 1.202× |
+
+#### 表 2：官方 fp16 TCM/shared-buffer 路径审计（逐形状、官方 Ime2 与全部自研候选一致）
+
+原始日志每条 `TCM_AUDIT` 带 `case_tag=M:...N:...K:...epilogue:...variant:...`；3 sessions/重复调用元组完全一致（`results/official_fp16_tcm_audit.csv`、`official_fp16_tcm_audit_cases.csv`）。
+
+| epilogue | 形状 M×N×K | A/B in TCM | requested B | lhs / rhs requested B | shared B | actual path | fallback | 官方 Ime2 与自研是否一致 |
+| --- | --- | :---: | ---: | ---: | ---: | --- | --- | :---: |
+| ADD_BIAS_MINMAXCLIP | 8×8×128 | 0/0 | 0 | 0 / 0 | 0 | none | none | 一致 |
+| ADD_BIAS_MINMAXCLIP | 784×512×128 | 1/1 | 331776 | 200704 / 131072 | 331776 | tcm | none | 一致 |
+| ADD_BIAS_MINMAXCLIP | 208×128×1152 | 1/1 | 774144 | 479232 / 294912 | 0 | dram_fallback | alloc_shared_failed | 一致 |
+| ADD_BIAS_MINMAXCLIP | 1472×64×256 | 1/1 | 786432 | 753664 / 32768 | 0 | dram_fallback | alloc_shared_failed | 一致 |
+| HP_ADD_BIAS_MINMAXCLIP | 8×8×128 | 0/0 | 0 | 0 / 0 | 0 | none | none | 一致 |
+| HP_ADD_BIAS_MINMAXCLIP | 784×512×128 | 1/1 | 331776 | 200704 / 131072 | 331776 | tcm | none | 一致 |
+| HP_ADD_BIAS_MINMAXCLIP | 208×128×1152 | 1/1 | 774144 | 479232 / 294912 | 0 | dram_fallback | alloc_shared_failed | 一致 |
+| HP_ADD_BIAS_MINMAXCLIP | 1472×64×256 | 1/1 | 786432 | 753664 / 32768 | 0 | dram_fallback | alloc_shared_failed | 一致 |
+
+> 说明：Google Benchmark 将官方 Ime2 与自研作为同进程内独立 case 依次执行，每个 case 内调用官方 `run_with_bench_inputs` 并在其 spert tile 生命周期内申请 shared buffer；两边经过完全相同的申请/拷贝/回退代码路径、相同 requested bytes、相同输入布局与相同实际 `path/fallback` 结果。TCM buffer 生命周期绑定 spert tile，不能跨 benchmark case 持久复用，因此不是跨 case 共享同一物理地址。
+> 正确性：官方 fp16 自研 18/18 唯一配置在 3 sessions 全部出现并 `SELF_VERIFY` PASS，`exact_bits=total, bad=0, max_abs=0`（共 300 条原始验证行，去重后 18 配置全 PASS，无 FAIL/skip）。
+
+### 补充：独立自写 benchmark 的 fp16 结果（仅补充，不替代官方 fp16 主表）
+
+- 独立 benchmark `bench/self_bench.cc` 使用 `CLOCK_MONOTONIC_RAW` 固定循环计时（仅内核计算循环，不含官方 Google Benchmark 的 fixed spert invocation 开销），对同一 shape 官方 Ime2/自研交替同轮测量；9 样本 median。
+- 下表为自写 benchmark 的 fp16 补充数据（与表 1 的官方 harness 数值不同，**不可混用**；官方 fp16 主结论以表 1 为准）。
 
 | 形状 M×N×K | epilogue | official_scalar us / GOPS | official_ime2 us / GOPS | self_wide4 us / GOPS | self_v1 us / GOPS | self_s8c4 us / GOPS | wide4 / ime2 | v1 / ime2 |
 | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -40,10 +75,21 @@
 | 1472×64×256 | ADD | 141730.708 / 0.34 | 213.875 / 225.53 | 141.458 / 340.98 | 193.916 / 248.74 | — / — | 1.512× | 1.103× |
 | 1472×64×256 | HP ADD | 141815.916 / 0.34 | 188.542 / 255.83 | 188.708 / 255.60 | 151.125 / 319.17 | — / — | 0.999× | 1.248× |
 
-- 单位：us 为单次调用的 median；GOPS = `2*M*N*K / per_call_ns`。
 - 自研覆盖：`self_wide4`、`self_v1` 覆盖全部 4 形状 × 2 epilogue；`self_s8c4` 仅官方 8×8×128 × 2 epilogue。
+- 自写 benchmark TCM_ALLOC：8×8 0/0/`none`；784 331776/331776/`none`（TCM）；208 774144/0/`dram`；1472 786432/0/`dram`，与官方语义一致。
+- pack/TCM 计时口径：fp16 无 pack；TCM shared-memory 拷贝在计时外（`tcm_copy_timed=0`）；正确性校验先于计时。
 
-### 表 2：fp32 官方 26 形状（median per-call us / GOPS；官方基线 = 官方接口实际执行的 scalar/fallback 路径）
+### fp32：独立自写 benchmark 全部 26 形状（唯一来源；官方基线 = 官方接口在 K3 上实际执行的 scalar/fallback 路径）
+
+- 官方 `bench_mmt4d_transb.cc` 接入仅归档，不参与主路径；本表全部来自独立自写 benchmark `bench/self_bench.cc`，覆盖官方 26/26 形状，无 skip。
+- **口径（重要）**：官方 `RvvBackend` 在 K3 上因 `vector_info=128` 与官方 32B 向量注册不匹配，实际回退到 scalar 路径；原始 `DISPATCH` 日志：
+  `backend=official_rvv_interface vector_info=128 registered_vector_bytes=32 rvv_factory_empty=1 scalar_factory_nonempty=1 chosen_nonempty=1 actual_path=scalar_fallback`。
+  下表“官方 fallback”均指该实际执行的 scalar/fallback 路径，**不能写成相对官方优化 RVV 内核的百倍提升**。
+- 官方 fallback 基线 median 0.2154–0.2688 GOPS；自研 median 17.56–37.38 GOPS（原始单样本 17.27–37.71 GOPS），相对该 fallback 路径 65.32×–173.51×；26/26 正确性 PASS（`bad=0`，最大 `max_abs=2.098e-05 ≤ 1e-4`）。
+- 固定官方 8×16×8 宏块、A `Tile2D<8,8>` / B `Tile2D_T<16,8>` / 输出 blocked `Tile2D<8,16>` 语义；4 个小形状（8×16×128/256/384/512）走 `f32s_small`，其余 22 个走 `lm2c_blocked`。
+- **pack 不参与计时**：fp32 自研 pack（`f32s_small` 的 A/B pack、`lm2c_blocked` 的 B 64 列重排）在计时外完成（`pack_timed=0`）；官方输入布局为官方 blocked packed 布局。TCM copy 不计时（`tcm_copy_timed=0`）。
+
+#### 表 3：fp32 官方 26 形状（自写 benchmark median；官方基线 = K3 上实际 scalar/fallback 路径）
 
 | # | M | N | K | 自研路径 | 官方 fallback us | 官方 GOPS | self us | self GOPS | self / 官方 fallback |
 | ---: | ---: | ---: | ---: | --- | ---: | ---: | ---: | ---: | ---: |
@@ -74,48 +120,64 @@
 | 25 | 512 | 2048 | 1024 | lm2c_blocked | 9001859.000 | 0.2386 | 58616.958 | 36.64 | 153.57× |
 | 26 | 256 | 2048 | 2048 | lm2c_blocked | 8508938.000 | 0.2524 | 57639.417 | 37.26 | 147.62× |
 
-### 表 3：正确性汇总（原始 `VERIFY` 行全部保留在日志与 `results/self_verify.csv`）
+### 正确性汇总
 
-| 精度 / 变体 | 唯一配置数 | 3 sessions 行数 | 判定 | 结果 |
-| --- | ---: | ---: | --- | --- |
-| fp16 self_wide4 / self_v1 / self_s8c4 | 18 | 54 | 与官方 Ime2 逐位对比 | 全部 PASS，`exact_bits=total, bad=0, max_abs=0` |
-| fp16 official_scalar | 8 | 24 | 额外官方基线，不参与候选门控 | 8×8×128 2 配置 PASS；3 大形状 6 配置 WARN（详见下方说明） |
-| fp32 self_fp32 | 26 | 78 | 与官方接口 fallback 参考对比，`bad` 计数 + `max_abs` 容差 1e-4 | 全部 PASS，`bad=0`，最大 `max_abs=2.098e-05` |
-
-> 说明：`official_scalar` 的 WARN 分布在 784×512×128（353/401408 元素，max_abs 0.0078125）、208×128×1152（92/26624，max_abs 0.015625）、1472×64×256（96/94208，max_abs 0.0078125），每个形状 ADD/HP 各一次，每个 session 重复同样结果；该变体仅作额外官方对照，不改变官方 `official_ime2` 基线，也不影响任何自研候选的 PASS 判定。
+| 来源 | 精度 / 变体 | 唯一配置 | 原始行数 | 判定 | 结果 |
+| --- | --- | ---: | ---: | --- | --- |
+| 官方 fp16 benchmark 接入 | self_wide4/self_v1/self_s8c4 | 18 | 300（3 sessions 重复调用） | 对官方 Ime2 逐位对拍 | 18/18 PASS；`exact_bits=total, bad=0, max_abs=0` |
+| 独立自写 benchmark | fp16 self_wide4/self_v1/self_s8c4 | 18 | 54 | 对官方 Ime2 逐位对拍 | 18/18 PASS；`bad=0, max_abs=0` |
+| 独立自写 benchmark | fp16 official_scalar（额外对照） | 8 | 24 | 额外官方基线，不参与门控 | 2 PASS + 6 WARN（详见 REPORT） |
+| 独立自写 benchmark | fp32 self_fp32 | 26 | 78 | 对官方 fallback 参考，`bad=0, tol=1e-4` | 26/26 PASS；最大 `max_abs=2.098e-05` |
+| 独立自写 benchmark | fp32 official_scalar / 官方接口 fallback | 26 | 78 | 官方额外对照 | 26/26 正常输出 |
 
 ## 接入与文件
 
-- 独立 benchmark 源码：`bench/self_bench.cc`（不修改官方 benchmark 文件；仅链接未修改官方库）。
-- 自研汇编微内核：`bench/asm/self_mmt4d_f16_wide4.s`、`self_mmt4d_f16_v1.s`、`self_mmt4d_f16_s8c4.s`、`self_mmt4d_f32_lm2c_blocked.s`、`self_mmt4d_f32_small.s`。
-- 构建与运行脚本：`scripts/build_self_bench.sh`（交叉编译）、`scripts/run_self_bench.sh`（K3 持锁/绑核/锁频/3 sessions 运行）、`scripts/summarize_self_bench.py`（解析原始日志生成 CSV/JSON/MD）。
-- 结果文件：`results/self_timing_raw.csv`（774 条原始 TIMING 行）、`results/self_timing_summary.csv`、`results/self_fp16_summary.csv`、`results/self_fp32_summary.csv`、`results/self_verify.csv`（156 条原始 VERIFY）、`results/self_verify_summary.csv`（52 条唯一配置）、`results/self_summary.json`、`results/self_summary.md`。
-- 原始日志：`logs/self_bench/final_3s3r/session_1.log`、`session_2.log`、`session_3.log`、`set_ai.log`、`progress.log`；校验和：`logs/self_bench/SHA256SUMS`。
-- 归档参考（上一轮直接修改官方 benchmark 文件方案）：`official_bench/`（含 `README.md`、`REPORT.md`、`OFFICIAL_SHAPES.md`、`BUILD_RUN.md`、`SOURCE.md`、`patches/`、`results/`、`logs/`；已加归档口径纠正说明）。
-- 完整分析与复现细节：`REPORT.md`、`BUILD_RUN.md`。
+- 官方 fp16 接入（主路径）：
+  - 官方 fork：`https://github.com/fan-wenjie/spine-kernel` 分支 `gemm-tiles-fan-wenjie`，基于上游 `ca3f8b07ed1764970353993b1ae415da3ed73c4d` 的干净 fp16-only 提交 `e43969c6f729f9c69a7fa4f487acff0e17fc34d5`；
+  - 改动文件：`benchmarks/bench_util.cc`、`benchmarks/include/bench_util.h`、`benchmarks/kernels/bench_mmt4d_f16f16.cc`、`benchmarks/CMakeLists.txt`、`benchmarks/kernels/self_mmt4d_f16_{wide4,v1,s8c4}.s`；
+  - patch：`patches/official_fp16_self_mmt4d.patch`。
+- 独立自写 benchmark（补充）：
+  - 源码：`bench/self_bench.cc`、`bench/asm/self_mmt4d_f16_wide4.s`、`self_mmt4d_f16_v1.s`、`self_mmt4d_f16_s8c4.s`、`self_mmt4d_f32_lm2c_blocked.s`、`self_mmt4d_f32_small.s`；
+  - 脚本：`scripts/build_self_bench.sh`、`scripts/run_self_bench.sh`、`scripts/summarize_self_bench.py`；
+  - 结果：`results/self_timing_raw.csv`、`self_timing_summary.csv`、`self_fp16_summary.csv`、`self_fp32_summary.csv`、`self_verify.csv`、`self_verify_summary.csv`、`self_summary.json`、`self_summary.md`；
+  - 日志：`logs/self_bench/final_3s3r/`、`logs/self_bench/SHA256SUMS`。
+- 官方 fp16 结果/日志/脚本：
+  - 脚本：`scripts/run_official_fp16.sh`、`scripts/summarize_official_fp16.py`；
+  - 结果：`results/official_fp16_raw.csv`、`official_fp16_summary.csv`、`official_fp16_summary.json`、`official_fp16_summary.md`、`official_fp16_tcm_audit.csv`、`official_fp16_tcm_audit_cases.csv`、`official_fp16_verify.csv`、`official_fp16_verify_summary.csv`；
+  - 日志：`logs/official_fp16/final_3s/`、`logs/official_fp16/build_spine_bench.log`、`logs/official_fp16/SHA256SUMS`。
+- 归档：`official_bench/` 为上一轮官方 benchmark（含旧 fp32 official transb）接入归档，仅作历史参考与口径说明，不是最终主路径/主表；其中旧 `official_rvv` 加速比已标注为相对 K3 实际 scalar/fallback 路径。
 
 ## 复现命令（摘要，完整见 `BUILD_RUN.md`）
 
 ```bash
-# VM 交叉编译（SPINE_KERNEL_ROOT 为未修改官方上游 clone；OFFICIAL_BUILD 为官方库构建目录）
+# 1) 官方 fp16 接入构建（VM 交叉编译；官方仓库切到提交 e43969c）
+export RISCV_ROOT_PATH=/home/user/Doubao/chats/38462875178598402/k3-toolchain/spacemit-toolchain-linux-glibc-x86_64-v1.1.2
+cd /home/user/Doubao/chats/38462875178598402/official-spine-kernel
+cmake -S . -B build/rv64-gcc112 -DCMAKE_TOOLCHAIN_FILE=... # 详见 BUILD_RUN.md
+cmake --build build/rv64-gcc112 --target spine_bench -j 8
+
+# 2) K3 板端官方 fp16 运行（持 board.lock / set_ai_thread / taskset -c 8 / OMP_NUM_THREADS=1）
+cd /home/bianbu/gemm-bench/exp/official_fp16_20270101
+LOGDIR=$PWD/logs/final_3s ./run_official_fp16.sh 3
+
+# 3) VM 解析官方 fp16 原始日志
+python3 scripts/summarize_official_fp16.py --log-dir logs/official_fp16/final_3s --out-dir results
+
+# 4) 独立自写 benchmark 构建/K3 运行/解析
 SPINE_KERNEL_ROOT=/home/user/Doubao/chats/38462875178598402/official-spine-kernel \
 OFFICIAL_BUILD=/home/user/Doubao/chats/38462875178598402/official-spine-kernel/build/rv64-gcc112 \
 BUILD_ROOT=/home/user/Doubao/chats/38462875178598402/gemm-tiles-work/self_bench_20270101/build_final \
 bash scripts/build_self_bench.sh
-
-# K3 板端（已部署 self_bench + libspert.so.1 + scripts/run_self_bench.sh 到 EXP 目录）
-cd /home/bianbu/gemm-bench/exp/self_bench_20270101
-LOGDIR=$PWD/logs/final_3s3r ./run_self_bench.sh 3 3 all
-
-# VM 解析原始日志
+# K3: cd /home/bianbu/gemm-bench/exp/self_bench_20270101 && LOGDIR=$PWD/logs/final_3s3r ./run_self_bench.sh 3 3 all
 python3 scripts/summarize_self_bench.py --log-dir logs/self_bench/final_3s3r --out-dir results
 ```
 
 ## 结果证据校验
 
-- 最终二进制 `self_bench` SHA256：`b13b98474a56490cac15f631d0f9562c01297cea502bde93737da5053d2a4330`；`libspert.so.1` SHA256：`6bcfe4b576065790a91a5e501431041200c5709d3aaa9ee805dd8f0da3533738`。
-- 原始日志：3 个 session 均 `SESSION_DONE rc=0`，`SELF_BENCH_ALL_DONE rc=0`；每 session 258 条 TIMING（fp16 4 形状×2 epilogue × 变体 × 3 rounds + fp32 26 形状 × 2 变体 × 3 rounds = 258），合计 774 条；52 条唯一 VERIFY 配置（46 PASS + 6 WARN，无 FAIL）。`logs/self_bench/SHA256SUMS` 保存所有日志、源码与脚本校验和。
+- 官方 fp16 二进制 `spine_bench` SHA256：`e197b2326a6f4f6f1b8bbacf7874d0940de6d10663f27ef140ce2c0e68c8be0c`；`libspert.so.1` SHA256：`6bcfe4b576065790a91a5e501431041200c5709d3aaa9ee805dd8f0da3533738`；官方提交 `e43969c6f729f9c69a7fa4f487acff0e17fc34d5`；patch SHA256 `2f206a09e3f1991904fa4122ffaaec4fd5ccc28aa8fa6e0e38f9182e40ed53a9`。
+- 官方 fp16 日志：3 sessions 均 `OFFICIAL_FP16_SESSION rc=0`，`OFFICIAL_FP16_ALL_DONE rc=0 end=2027-01-01T22:04:48`；每次 34 个用例全部齐全（Scalar 8 + Ime2 8 + self 18），原始 JSON/日志哈希见 `logs/official_fp16/SHA256SUMS`。
+- 自写 benchmark：3 sessions 均 `SESSION rc=0`，`SELF_BENCH_ALL_DONE rc=0`；每 session 258 条 TIMING（fp16 102 + fp32 156），共 774 条；原始日志哈希见 `logs/self_bench/SHA256SUMS`。
 
 ## LLM 辅助披露与合规
 
-本目录的独立 benchmark 源码/脚本、结果解析和中文文档整理使用了 LLM 辅助；全部数值与判定均来自 K3 板端原始日志，并由 `scripts/summarize_self_bench.py` 从日志生成核对（774 TIMING、156 VERIFY 行、fp16 8/8 组合、fp32 26/26 形状）。提交不含任何令牌或凭证。
+本目录的官方 benchmark 接入代码/补丁、独立 benchmark 源码/脚本、结果解析和中文文档整理使用了 LLM 辅助；全部数值与判定均来自 K3 板端原始日志，并由 `scripts/summarize_official_fp16.py` 与 `scripts/summarize_self_bench.py` 从原始日志生成核对。提交不含任何令牌或凭证。

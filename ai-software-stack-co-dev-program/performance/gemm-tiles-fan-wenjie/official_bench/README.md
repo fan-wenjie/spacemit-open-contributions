@@ -1,7 +1,7 @@
 # K3 A100 自研 GEMM 微内核：SpineKernel 官方 benchmark 接入结果（归档参考）
 
-> **归档说明与口径纠正**：本文件是上一轮“直接修改官方 benchmark 文件”方案的参考/补充归档，不是本轮主结果；主结果见仓库根目录 `README.md` / `REPORT.md`（独立自写 benchmark）。
-> 本目录旧表中的 `official_rvv` 在 K3 上实际执行的是官方接口的 **scalar/fallback 路径**（K3 实测 `__riscv_vlenb()=128` 与官方 32B 向量注册不匹配，RVV factory 为空），因此旧文中“相对 official_rvv 的 60.70×–169.39× 提升”应理解为相对**官方接口在 K3 上实际执行的 scalar/fallback 路径**，不能表述为相对官方优化 RVV 内核的提升。
+> **归档说明与口径纠正**：本文件是上一轮“直接修改官方 benchmark 文件”方案（旧 fp16 + fp32 official transb）的参考归档，**不是最终主结果/主路径**。最终方案以仓库根目录 `README.md` / `REPORT.md` 为准：**官方 benchmark 只用于 fp16**（当前官方分支 `gemm-tiles-fan-wenjie` 提交 `e43969c`，见 `patches/official_fp16_self_mmt4d.patch`）；fp32 结果只来自独立自写 benchmark，官方 `bench_mmt4d_transb.cc` 接入不在最终主表/卖点中，仅在本归档说明。
+> 本目录旧表中的 `official_rvv` 在 K3 上实际执行的是官方接口的 **scalar/fallback 路径**（K3 实测 `__riscv_vlenb()=128` 与官方 32B 向量注册不匹配，RVV factory 为空），因此旧文中“相对 official_rvv 的 60.70×–169.39× 提升”应理解为相对**官方接口在 K3 上实际执行的 scalar/fallback 路径**，不能表述为相对官方优化 RVV 内核的提升；也请勿将本归档旧表与最终主表混用。
 
 > 基准仓库：SpineKernel 官方上游 `spacemit-com/spine-kernel`，基线提交 `ca3f8b07ed1764970353993b1ae415da3ed73c4d`（2026-12-31）。
 > 本提交在官方 benchmark 代码内接入自研汇编微内核，**不改自选形状、不另写计时框架**：所有形状/配置、输入生成、TCM/打包、warmup、Google Benchmark 计时与 GOPS 计数均沿用官方 harness；官方默认内核与根 `README.md` 未修改。
