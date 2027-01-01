@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: MIT
-# p2b_ime2_wide4.s — 自研 IME2 fp16 16x32x8 宽 load 微内核（整寄存器宽 load + 4-kc 展开）。
+# p2b_m16n32_b_prefetch.s — 自研 IME2 fp16 16x32x8 宽 load 微内核（整寄存器宽 load + 4-kc 展开）。
 #
 # 与官方 spe_mmt4d_asm.h 的差异（仅 load/指针/展开方式，计算与收尾语义不变）：
 #   * 每个 k-slice：A=256B（两半行各 128B，连续），B=512B（4 个 8 列组各 128B，连续）。
@@ -13,7 +13,7 @@
 #     均与官方 M1..M4/UNPACK/CONVERT/STORE 完全一致，相同输入下累加顺序相同。
 #
 # 调用约定（与 _spe_hpgemm_impl_m16n32k8_none 相同）：
-#   void p2b_ime2_wide4(size_t m, size_t n, size_t kc,
+#   void p2b_m16n32_b_prefetch(size_t m, size_t n, size_t kc,
 #                       const void* a, const void* b, void* c, size_t cs)
 #   a0=m  a1=n  a2=kc  a3=a  a4=b  a5=c  a6=cs
 # 布局：A [kc][16][8] fp16（每 slice 256B），B [kc][32][8] fp16（每 slice 512B），
@@ -23,8 +23,8 @@
 .option push
 .option arch, +v
 
-.globl p2b_ime2_wide4
-p2b_ime2_wide4:
+.globl p2b_m16n32_b_prefetch
+p2b_m16n32_b_prefetch:
     # ---- 初始化：清零 16 个 fp32 累加器 v16..v31（e32,m8）----
     vsetvli t0, zero, e32, m8, tu, mu
     vxor.vv v16, v16, v16

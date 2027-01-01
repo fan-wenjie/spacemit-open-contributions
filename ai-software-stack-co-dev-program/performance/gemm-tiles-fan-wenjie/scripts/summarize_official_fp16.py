@@ -24,7 +24,7 @@ from pathlib import Path
 
 SHAPES = [(8, 8, 128), (784, 512, 128), (208, 128, 1152), (1472, 64, 256)]
 EPILOGUES = ["ADD_BIAS_MINMAXCLIP", "HP_ADD_BIAS_MINMAXCLIP"]
-VARIANTS = ["official_scalar", "official_ime2", "self_wide4", "self_v1", "self_s8c4"]
+VARIANTS = ["official_scalar", "official_ime2", "self_m16n32_b_prefetch", "self_m16n32_b_pair", "self_m8n8_atom", "self_m16n32_shortk_tcm"]
 NAME_RE = re.compile(
     r"^(?P<base>[^/]+)/M:(?P<M>\d+)/N:(?P<N>\d+)/K:(?P<K>\d+)/"
     r"MB:(?P<MB>\d+)/NB:(?P<NB>\d+)/KB:(?P<KB>\d+)/"
@@ -59,7 +59,7 @@ def decode_variant(base: str):
             return "official_ime2"
         return None
     if base.startswith("bench_mmt4d_self_"):
-        m = re.match(r"bench_mmt4d_self_(wide4|v1|s8c4)(_hp)?_bias$", base)
+        m = re.match(r"bench_mmt4d_self_(m16n32_b_prefetch|m16n32_b_pair|m8n8_atom|m16n32_shortk_tcm)(_hp)?_bias$", base)
         if not m:
             return None
         return "self_" + m.group(1)
@@ -427,16 +427,17 @@ def main():
               "的 spert launch/sync 固定开销并按 Google Benchmark 自动迭代次数摊薄，与独立自写 benchmark 的计时口径不同，二者不可混用。\n")
     for epi in EPILOGUES:
         md.append(f"## epilogue: {epi}\n")
-        md.append("| 形状 M×N×K | A/B in TCM | official_scalar Time / GOPS (/s) | official_ime2 Time / GOPS (/s) | self_wide4 Time / GOPS (/s) | self_v1 Time / GOPS (/s) | self_s8c4 Time / GOPS (/s) |")
-        md.append("| --- | :---: | ---: | ---: | ---: | ---: | ---: |")
+        md.append("| 形状 M×N×K | A/B in TCM | official_scalar Time / GOPS (/s) | official_ime2 Time / GOPS (/s) | self_m16n32_b_prefetch Time / GOPS (/s) | self_m16n32_b_pair Time / GOPS (/s) | self_m8n8_atom Time / GOPS (/s) | self_m16n32_shortk_tcm Time / GOPS (/s) |")
+        md.append("| --- | :---: | ---: | ---: | ---: | ---: | ---: | ---: |")
         for M, N, K in SHAPES:
             sc = by_key.get((epi, M, N, K, "official_scalar"))
             im = by_key.get((epi, M, N, K, "official_ime2"))
-            w4 = by_key.get((epi, M, N, K, "self_wide4"))
-            v1 = by_key.get((epi, M, N, K, "self_v1"))
-            s8 = by_key.get((epi, M, N, K, "self_s8c4"))
+            w4 = by_key.get((epi, M, N, K, "self_m16n32_b_prefetch"))
+            v1 = by_key.get((epi, M, N, K, "self_m16n32_b_pair"))
+            s8 = by_key.get((epi, M, N, K, "self_m8n8_atom"))
+            sk = by_key.get((epi, M, N, K, "self_m16n32_shortk_tcm"))
             ab = "0/0" if (M, N, K) == (8, 8, 128) else "1/1"
-            md.append(f"| {M}×{N}×{K} | {ab} | {cell(sc)} | {cell(im)} | {cell(w4)} | {cell(v1)} | {cell(s8)} |")
+            md.append(f"| {M}×{N}×{K} | {ab} | {cell(sc)} | {cell(im)} | {cell(w4)} | {cell(v1)} | {cell(s8)} | {cell(sk)} |")
         md.append("")
     md.append("## TCM/shared-buffer 路径审计（官方 Ime2 与自研候选逐形状对照）\n")
     md.append("原始 `TCM_AUDIT` 每条均带 `case_tag=M:...N:...K:...epilogue:...variant:...`；"
@@ -459,7 +460,7 @@ def main():
               f"PASS={pass_n}，FAIL={fail_n}。")
     md.append(f"- 原始 `SELF_VERIFY` 行：{len(verify_rows)}（Google Benchmark 校准/重复调用会重复打印；去重后 "
               f"{len(vsum_rows)} 个唯一配置均逐位对比官方 Ime2：`bad=0, max_abs=0, exact_bits=total`）。")
-    md.append("- 覆盖：self_wide4/self_v1 覆盖 4 形状 × 2 epilogue；self_s8c4 覆盖 8×8×128 × 2 epilogue。")
+    md.append("- 覆盖：self_m16n32_b_prefetch/self_m16n32_b_pair/self_m16n32_shortk_tcm 覆盖 4 形状 × 2 epilogue；self_m8n8_atom 覆盖 8×8×128 × 2 epilogue。")
     md.append("")
     (out_dir / "official_fp16_summary.md").write_text("\n".join(md) + "\n")
 

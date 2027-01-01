@@ -7,21 +7,21 @@
 
 ## epilogue: ADD_BIAS_MINMAXCLIP
 
-| 形状 M×N×K | A/B in TCM | official_scalar Time / GOPS (/s) | official_ime2 Time / GOPS (/s) | self_wide4 Time / GOPS (/s) | self_v1 Time / GOPS (/s) | self_s8c4 Time / GOPS (/s) |
-| --- | :---: | ---: | ---: | ---: | ---: | ---: |
-| 8×8×128 | 0/0 | 48069 ns / 0.340845 | 1909 ns / 8.58118 | 854 ns / 19.1883 | 760 ns / 21.565 | 385 ns / 42.5661 |
-| 784×512×128 | 1/1 | 585179259 ns / 0.175605 | 998099 ns / 102.956 | 1151714 ns / 89.224 | 1160945 ns / 88.5145 | — |
-| 208×128×1152 | 1/1 | 190156741 ns / 0.322585 | 386847 ns / 158.569 | 287679 ns / 213.23 | 306568 ns / 200.091 | — |
-| 1472×64×256 | 1/1 | 140224322 ns / 0.343981 | 386284 ns / 124.868 | 307733 ns / 156.741 | 320446 ns / 150.523 | — |
+| 形状 M×N×K | A/B in TCM | official_scalar Time / GOPS (/s) | official_ime2 Time / GOPS (/s) | self_m16n32_b_prefetch Time / GOPS (/s) | self_m16n32_b_pair Time / GOPS (/s) | self_m8n8_atom Time / GOPS (/s) | self_m16n32_shortk_tcm Time / GOPS (/s) |
+| --- | :---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 8×8×128 | 0/0 | 48343 ns / 0.338914 | 1938 ns / 8.45492 | 878 ns / 18.6674 | 761 ns / 21.5307 | 382 ns / 42.8628 | 872 ns / 18.7866 |
+| 784×512×128 | 1/1 | 585231797 ns / 0.175589 | 774394 ns / 132.698 | 1177715 ns / 87.2541 | 1185965 ns / 86.6471 | — | 858513 ns / 119.696 |
+| 208×128×1152 | 1/1 | 193525205 ns / 0.31697 | 437993 ns / 140.052 | 323784 ns / 189.453 | 297794 ns / 205.987 | — | 341205 ns / 179.779 |
+| 1472×64×256 | 1/1 | 139394779 ns / 0.346028 | 487541 ns / 98.9342 | 459461 ns / 104.981 | 341755 ns / 141.138 | — | 474690 ns / 101.613 |
 
 ## epilogue: HP_ADD_BIAS_MINMAXCLIP
 
-| 形状 M×N×K | A/B in TCM | official_scalar Time / GOPS (/s) | official_ime2 Time / GOPS (/s) | self_wide4 Time / GOPS (/s) | self_v1 Time / GOPS (/s) | self_s8c4 Time / GOPS (/s) |
-| --- | :---: | ---: | ---: | ---: | ---: | ---: |
-| 8×8×128 | 0/0 | 48504 ns / 0.337783 | 1880 ns / 8.71327 | 852 ns / 19.227 | 764 ns / 21.4535 | 383 ns / 42.8044 |
-| 784×512×128 | 1/1 | 585396539 ns / 0.17554 | 928342 ns / 110.692 | 1145514 ns / 89.7068 | 1161766 ns / 88.4519 | — |
-| 208×128×1152 | 1/1 | 190166668 ns / 0.322568 | 386555 ns / 158.688 | 290272 ns / 211.325 | 307311 ns / 199.608 | — |
-| 1472×64×256 | 1/1 | 140295527 ns / 0.343806 | 385227 ns / 125.211 | 320883 ns / 150.318 | 320470 ns / 150.512 | — |
+| 形状 M×N×K | A/B in TCM | official_scalar Time / GOPS (/s) | official_ime2 Time / GOPS (/s) | self_m16n32_b_prefetch Time / GOPS (/s) | self_m16n32_b_pair Time / GOPS (/s) | self_m8n8_atom Time / GOPS (/s) | self_m16n32_shortk_tcm Time / GOPS (/s) |
+| --- | :---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 8×8×128 | 0/0 | 48446 ns / 0.338189 | 1931 ns / 8.48406 | 872 ns / 18.7853 | 758 ns / 21.6123 | 383 ns / 42.8112 | 877 ns / 18.6762 |
+| 784×512×128 | 1/1 | 585974220 ns / 0.175367 | 884549 ns / 116.173 | 1176234 ns / 87.3639 | 1185170 ns / 86.7053 | — | 1188688 ns / 86.4486 |
+| 208×128×1152 | 1/1 | 193512404 ns / 0.316991 | 434103 ns / 141.307 | 335284 ns / 182.954 | 297987 ns / 205.853 | — | 339609 ns / 180.625 |
+| 1472×64×256 | 1/1 | 140305452 ns / 0.343782 | 490312 ns / 98.3752 | 461959 ns / 104.413 | 344730 ns / 139.92 | — | 472678 ns / 102.045 |
 
 ## TCM/shared-buffer 路径审计（官方 Ime2 与自研候选逐形状对照）
 
@@ -40,7 +40,7 @@
 
 ## 正确性校验（SELF_VERIFY，先于计时）
 
-- 唯一自研配置：18；3 sessions 全部出现：是；PASS=18，FAIL=0。
-- 原始 `SELF_VERIFY` 行：300（Google Benchmark 校准/重复调用会重复打印；去重后 18 个唯一配置均逐位对比官方 Ime2：`bad=0, max_abs=0, exact_bits=total`）。
-- 覆盖：self_wide4/self_v1 覆盖 4 形状 × 2 epilogue；self_s8c4 覆盖 8×8×128 × 2 epilogue。
+- 唯一自研配置：26；3 sessions 全部出现：是；PASS=26，FAIL=0。
+- 原始 `SELF_VERIFY` 行：426（Google Benchmark 校准/重复调用会重复打印；去重后 26 个唯一配置均逐位对比官方 Ime2：`bad=0, max_abs=0, exact_bits=total`）。
+- 覆盖：self_m16n32_b_prefetch/self_m16n32_b_pair/self_m16n32_shortk_tcm 覆盖 4 形状 × 2 epilogue；self_m8n8_atom 覆盖 8×8×128 × 2 epilogue。
 

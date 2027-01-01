@@ -43,9 +43,13 @@
 #include <typeindex>
 #include <vector>
 
-extern "C" void p2b_ime2_wide4(size_t m, size_t n, size_t kc, const void * a, const void * b, void * c, size_t cs);
-extern "C" void p2b_ime2_v1(size_t m, size_t n, size_t kc, const void * a, const void * b, void * c, size_t cs);
-extern "C" void p2b_s8c4(size_t m, size_t n, size_t kc, const void * a, const void * b, void * c, size_t cs);
+extern "C" void p2b_m16n32_b_prefetch(size_t m, size_t n, size_t kc, const void * a, const void * b, void * c, size_t cs);
+extern "C" void p2b_m16n32_b_pair(size_t m, size_t n, size_t kc, const void * a, const void * b, void * c, size_t cs);
+extern "C" void p2b_m8n8_atom(size_t m, size_t n, size_t kc, const void * a, const void * b, void * c, size_t cs);
+extern "C" void p2b_m16n32_shortk_tcm_add(const void * a, const void * b, const void * bias, void * c,
+                                          size_t cs, _spe_fp16_ lo, _spe_fp16_ hi);
+extern "C" void p2b_m16n32_shortk_tcm_hp(const void * a, const void * b, const void * bias, void * c,
+                                         size_t cs, _spe_fp16_ lo, _spe_fp16_ hi);
 extern "C" void k_fp32_m8n64_lm2c_blocked(size_t m, size_t kc, const float * a, const float * b64,
                                          float * c_block, int64_t unused_block_stride, const float * bias,
                                          float lo, float hi);
@@ -287,8 +291,8 @@ void runF16Shape(const F16Shape & sh, int session, int rounds, std::vector<std::
         std::exit(4);
     }
 
-    std::vector<_spe_fp16_> s8_a(static_cast<size_t>(kc) * 64, _spe_fp16_(0));
-    std::vector<_spe_fp16_> s8_b(static_cast<size_t>(kc) * 64, _spe_fp16_(0));
+    std::vector<_spe_fp16_> atom_a(static_cast<size_t>(kc) * 64, _spe_fp16_(0));
+    std::vector<_spe_fp16_> atom_b(static_cast<size_t>(kc) * 64, _spe_fp16_(0));
 
     auto invokeScalar = [&](void * a, void * b, _spe_fp16_ * out) {
         official_scalar(a, 0, lhs_stride, b, 0, rhs_stride, out, 0, out_stride, M, N, K, 0, 0, &epilogue);
@@ -296,7 +300,7 @@ void runF16Shape(const F16Shape & sh, int session, int rounds, std::vector<std::
     auto invokeIme2 = [&](void * a, void * b, _spe_fp16_ * out) {
         official_ime2(a, 0, lhs_stride, b, 0, rhs_stride, out, 0, out_stride, M, N, K, 0, 0, &epilogue);
     };
-    auto invokeWide4 = [&](const _spe_fp16_ * a, const _spe_fp16_ * b, _spe_fp16_ * out) {
+    auto invokePrefetch = [&](const _spe_fp16_ * a, const _spe_fp16_ * b, _spe_fp16_ * out) {
         for (int64_t mi = 0; mi < M; mi += mb) {
             const int64_t mr = std::min<int64_t>(mb, M - mi);
             const _spe_fp16_ * ap = a + static_cast<size_t>(mi / mb) * kc * mb * kb;
@@ -304,13 +308,13 @@ void runF16Shape(const F16Shape & sh, int session, int rounds, std::vector<std::
                 const int64_t nr = std::min<int64_t>(nb, N - ni);
                 const _spe_fp16_ * bp = b + static_cast<size_t>(ni / nb) * kc * nb * kb;
                 _spe_fp16_ * cp = out + static_cast<size_t>(mi / mb) * mb * nc * nb + ni;
-                p2b_ime2_wide4(static_cast<size_t>(mr), static_cast<size_t>(nr),
+                p2b_m16n32_b_prefetch(static_cast<size_t>(mr), static_cast<size_t>(nr),
                                static_cast<size_t>(kc), ap, bp,
                                reinterpret_cast<int8_t *>(cp), cs_bytes);
             }
         }
     };
-    auto invokeV1 = [&](const _spe_fp16_ * a, const _spe_fp16_ * b, _spe_fp16_ * out) {
+    auto invokePair = [&](const _spe_fp16_ * a, const _spe_fp16_ * b, _spe_fp16_ * out) {
         for (int64_t mi = 0; mi < M; mi += mb) {
             const int64_t mr = std::min<int64_t>(mb, M - mi);
             const _spe_fp16_ * ap = a + static_cast<size_t>(mi / mb) * kc * mb * kb;
@@ -318,27 +322,41 @@ void runF16Shape(const F16Shape & sh, int session, int rounds, std::vector<std::
                 const int64_t nr = std::min<int64_t>(nb, N - ni);
                 const _spe_fp16_ * bp = b + static_cast<size_t>(ni / nb) * kc * nb * kb;
                 _spe_fp16_ * cp = out + static_cast<size_t>(mi / mb) * mb * nc * nb + ni;
-                p2b_ime2_v1(static_cast<size_t>(mr), static_cast<size_t>(nr),
+                p2b_m16n32_b_pair(static_cast<size_t>(mr), static_cast<size_t>(nr),
                             static_cast<size_t>(kc), ap, bp,
                             reinterpret_cast<int8_t *>(cp), cs_bytes);
             }
         }
     };
-    const bool has_s8c4 = (M == 8 && N == 8 && K == 128);
-    auto packS8C4 = [&](const _spe_fp16_ * a, const _spe_fp16_ * b) {
+    const _spe_fp16_ clip_lo = static_cast<_spe_fp16_>(epilogue.parameters.MinMaxClip.f_min_value);
+    const _spe_fp16_ clip_hi = static_cast<_spe_fp16_>(epilogue.parameters.MinMaxClip.f_max_value);
+    const bool use_shortk_tcm = (M == 784 && N == 512 && K == 128 && mb == 16 && nb == 32 && kb == 8);
+    auto invokeShortK = [&](const _spe_fp16_ * a, const _spe_fp16_ * b, _spe_fp16_ * out) {
+        if (use_shortk_tcm) {
+            if constexpr (EPI == EPILOGUE_TYPE_ADD_BIAS_MINMAXCLIP) {
+                p2b_m16n32_shortk_tcm_add(a, b, bias.data(), out, cs_bytes, clip_lo, clip_hi);
+            } else {
+                p2b_m16n32_shortk_tcm_hp(a, b, bias.data(), out, cs_bytes, clip_lo, clip_hi);
+            }
+        } else {
+            invokePrefetch(a, b, out);
+        }
+    };
+    const bool has_atom = (M == 8 && N == 8 && K == 128);
+    auto packAtom = [&](const _spe_fp16_ * a, const _spe_fp16_ * b) {
         for (int64_t k = 0; k < kc; ++k) {
             for (int64_t m = 0; m < 8; ++m) {
-                std::memcpy(&s8_a[static_cast<size_t>(k) * 64 + m * 8],
+                std::memcpy(&atom_a[static_cast<size_t>(k) * 64 + m * 8],
                             &a[static_cast<size_t>(k) * mb * kb + m * kb], 8 * sizeof(_spe_fp16_));
             }
             for (int64_t n = 0; n < 8; ++n) {
-                std::memcpy(&s8_b[static_cast<size_t>(k) * 64 + n * 8],
+                std::memcpy(&atom_b[static_cast<size_t>(k) * 64 + n * 8],
                             &b[static_cast<size_t>(k) * nb * kb + n * kb], 8 * sizeof(_spe_fp16_));
             }
         }
     };
-    auto invokeS8C4 = [&](_spe_fp16_ * out) {
-        p2b_s8c4(8, 8, static_cast<size_t>(kc), s8_a.data(), s8_b.data(),
+    auto invokeAtom = [&](_spe_fp16_ * out) {
+        p2b_m8n8_atom(8, 8, static_cast<size_t>(kc), atom_a.data(), atom_b.data(),
                  reinterpret_cast<int8_t *>(out), cs_bytes);
     };
 
@@ -360,9 +378,10 @@ void runF16Shape(const F16Shape & sh, int session, int rounds, std::vector<std::
         _spe_fp16_ * prhs = static_cast<_spe_fp16_ *>(pb);
         std::vector<_spe_fp16_> out_ref_ime2(out_size, _spe_fp16_(0));
         std::vector<_spe_fp16_> out_ref_scalar(out_size, _spe_fp16_(0));
-        std::vector<_spe_fp16_> out_wide4(out_size, _spe_fp16_(0));
-        std::vector<_spe_fp16_> out_v1(out_size, _spe_fp16_(0));
-        std::vector<_spe_fp16_> out_s8c4(out_size, _spe_fp16_(0));
+        std::vector<_spe_fp16_> out_prefetch(out_size, _spe_fp16_(0));
+        std::vector<_spe_fp16_> out_pair(out_size, _spe_fp16_(0));
+        std::vector<_spe_fp16_> out_atom(out_size, _spe_fp16_(0));
+        std::vector<_spe_fp16_> out_shortk(out_size, _spe_fp16_(0));
 
         const size_t requested_tcm_bytes =
             (sh.AInTCM ? lhs.size() * sizeof(_spe_fp16_) : 0) +
@@ -379,11 +398,12 @@ void runF16Shape(const F16Shape & sh, int session, int rounds, std::vector<std::
         // 1) Correctness before timing: non-zero random input, bit-exact vs official Ime2.
         invokeIme2(plhs, prhs, out_ref_ime2.data());
         invokeScalar(plhs, prhs, out_ref_scalar.data());
-        invokeWide4(plhs, prhs, out_wide4.data());
-        invokeV1(plhs, prhs, out_v1.data());
-        if (has_s8c4) {
-            packS8C4(plhs, prhs);
-            invokeS8C4(out_s8c4.data());
+        invokePrefetch(plhs, prhs, out_prefetch.data());
+        invokePair(plhs, prhs, out_pair.data());
+        invokeShortK(plhs, prhs, out_shortk.data());
+        if (has_atom) {
+            packAtom(plhs, prhs);
+            invokeAtom(out_atom.data());
         }
 
         auto cmp = [&](const char * variant, const std::vector<_spe_fp16_> & got,
@@ -420,9 +440,10 @@ void runF16Shape(const F16Shape & sh, int session, int rounds, std::vector<std::
         // official_scalar is an extra official reference point, not a candidate:
         // report bit-exactness against official_ime2 but never fail the run on it.
         cmp("official_scalar", out_ref_scalar, out_ref_ime2, false);
-        ok &= cmp("self_wide4", out_wide4, out_ref_ime2, true);
-        ok &= cmp("self_v1", out_v1, out_ref_ime2, true);
-        if (has_s8c4) ok &= cmp("self_s8c4", out_s8c4, out_ref_ime2, true);
+        ok &= cmp("self_m16n32_b_prefetch", out_prefetch, out_ref_ime2, true);
+        ok &= cmp("self_m16n32_b_pair", out_pair, out_ref_ime2, true);
+        ok &= cmp("self_m16n32_shortk_tcm", out_shortk, out_ref_ime2, true);
+        if (has_atom) ok &= cmp("self_m8n8_atom", out_atom, out_ref_ime2, true);
         if (!ok) {
             correctness_failed = true;
             return;
@@ -431,19 +452,20 @@ void runF16Shape(const F16Shape & sh, int session, int rounds, std::vector<std::
         // 2) Warmup: one call per variant per session, identical for official/self.
         invokeScalar(plhs, prhs, out_ref_scalar.data());
         invokeIme2(plhs, prhs, out_ref_ime2.data());
-        invokeWide4(plhs, prhs, out_wide4.data());
-        invokeV1(plhs, prhs, out_v1.data());
-        if (has_s8c4) invokeS8C4(out_s8c4.data());
+        invokePrefetch(plhs, prhs, out_prefetch.data());
+        invokePair(plhs, prhs, out_pair.data());
+        invokeShortK(plhs, prhs, out_shortk.data());
+        if (has_atom) invokeAtom(out_atom.data());
         std::snprintf(buf, sizeof(buf),
                       "WARMUP session=%d group=fp16 M=%lld N=%lld K=%lld epilogue=%s "
-                      "variants=official_scalar,official_ime2,self_wide4,self_v1%s warmup_iters=1 warmup_scope=session",
+                      "variants=official_scalar,official_ime2,self_m16n32_b_prefetch,self_m16n32_b_pair,self_m16n32_shortk_tcm%s warmup_iters=1 warmup_scope=session",
                       session, static_cast<long long>(M), static_cast<long long>(N),
-                      static_cast<long long>(K), epilogueName(EPI), has_s8c4 ? ",self_s8c4" : "");
+                      static_cast<long long>(K), epilogueName(EPI), has_atom ? ",self_m8n8_atom" : "");
         local.push_back(buf);
 
         // 3) Timed rounds: alternating forward/reverse order across rounds/sessions.
-        std::vector<std::string> variants = { "official_scalar", "official_ime2", "self_wide4", "self_v1" };
-        if (has_s8c4) variants.push_back("self_s8c4");
+        std::vector<std::string> variants = { "official_scalar", "official_ime2", "self_m16n32_b_prefetch", "self_m16n32_b_pair", "self_m16n32_shortk_tcm" };
+        if (has_atom) variants.push_back("self_m8n8_atom");
         const double ops = 2.0 * static_cast<double>(M) * static_cast<double>(N) * static_cast<double>(K);
         for (int r = 0; r < rounds; ++r) {
             const bool forward = ((r + (session - 1)) % 2 == 0);
@@ -455,12 +477,14 @@ void runF16Shape(const F16Shape & sh, int session, int rounds, std::vector<std::
                     total_ns = timeIters(sh.iters, [&]() { invokeScalar(plhs, prhs, out_ref_scalar.data()); });
                 } else if (variant == "official_ime2") {
                     total_ns = timeIters(sh.iters, [&]() { invokeIme2(plhs, prhs, out_ref_ime2.data()); });
-                } else if (variant == "self_wide4") {
-                    total_ns = timeIters(sh.iters, [&]() { invokeWide4(plhs, prhs, out_wide4.data()); });
-                } else if (variant == "self_v1") {
-                    total_ns = timeIters(sh.iters, [&]() { invokeV1(plhs, prhs, out_v1.data()); });
+                } else if (variant == "self_m16n32_b_prefetch") {
+                    total_ns = timeIters(sh.iters, [&]() { invokePrefetch(plhs, prhs, out_prefetch.data()); });
+                } else if (variant == "self_m16n32_b_pair") {
+                    total_ns = timeIters(sh.iters, [&]() { invokePair(plhs, prhs, out_pair.data()); });
+                } else if (variant == "self_m16n32_shortk_tcm") {
+                    total_ns = timeIters(sh.iters, [&]() { invokeShortK(plhs, prhs, out_shortk.data()); });
                 } else {
-                    total_ns = timeIters(sh.iters, [&]() { invokeS8C4(out_s8c4.data()); });
+                    total_ns = timeIters(sh.iters, [&]() { invokeAtom(out_atom.data()); });
                 }
                 const double per_call_ns = static_cast<double>(total_ns) / static_cast<double>(sh.iters);
                 const double per_call_us = per_call_ns / 1000.0;

@@ -209,7 +209,7 @@ def main():
 
     shape_order_fp16 = [(8, 8, 128), (784, 512, 128), (208, 128, 1152), (1472, 64, 256)]
     fp16_epilogues = ["ADD_BIAS_MINMAXCLIP", "HP_ADD_BIAS_MINMAXCLIP"]
-    fp16_variants = ["official_scalar", "official_ime2", "self_wide4", "self_v1", "self_s8c4"]
+    fp16_variants = ["official_scalar", "official_ime2", "self_m16n32_b_prefetch", "self_m16n32_b_pair", "self_m8n8_atom", "self_m16n32_shortk_tcm"]
 
     fp16_rows = []
     for M, N, K in shape_order_fp16:
@@ -348,23 +348,24 @@ def main():
             md.append("`" + l + "`\n")
 
     md.append("## fp16 (official macro-tile 16x32x8)\n")
-    md.append("| M | N | K | epilogue | official_scalar ns | official_scalar GOPS | official_ime2 ns | official_ime2 GOPS | self_wide4 ns | self_wide4 GOPS | self_v1 ns | self_v1 GOPS | self_s8c4 ns | self_s8c4 GOPS | best self speedup vs ime2 |")
-    md.append("|---:|---:|---:|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|")
+    md.append("| M | N | K | epilogue | official_scalar ns | official_scalar GOPS | official_ime2 ns | official_ime2 GOPS | self_m16n32_b_prefetch ns | self_m16n32_b_prefetch GOPS | self_m16n32_b_pair ns | self_m16n32_b_pair GOPS | self_m8n8_atom ns | self_m8n8_atom GOPS | self_m16n32_shortk_tcm ns | self_m16n32_shortk_tcm GOPS | best self speedup vs ime2 |")
+    md.append("|---:|---:|---:|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|")
     for r in fp16_rows:
         best = 0.0
         best_name = ""
-        for v in ["self_wide4", "self_v1", "self_s8c4"]:
+        for v in ["self_m16n32_b_prefetch", "self_m16n32_b_pair", "self_m8n8_atom", "self_m16n32_shortk_tcm"]:
             sp = r.get(v + "_speedup_vs_ime2", "")
             if sp != "" and float(sp) > best:
                 best = float(sp)
                 best_name = v
-        md.append("| {} | {} | {} | {} | {} | {} | {} | {} | {} | {} | {} | {} | {} | {} | {} {} |".format(
+        md.append("| {} | {} | {} | {} | {} | {} | {} | {} | {} | {} | {} | {} | {} | {} | {} | {} | {} {} |".format(
             r["M"], r["N"], r["K"], r["epilogue"],
             r["official_scalar_ns"], fmt(float(r["official_scalar_gops"]) if r["official_scalar_gops"] else float("nan"), 2) if r["official_scalar_gops"] else "",
             r["official_ime2_ns"], fmt(float(r["official_ime2_gops"]), 2) if r["official_ime2_gops"] else "",
-            r["self_wide4_ns"], fmt(float(r["self_wide4_gops"]), 2) if r["self_wide4_gops"] else "",
-            r["self_v1_ns"], fmt(float(r["self_v1_gops"]), 2) if r["self_v1_gops"] else "",
-            r["self_s8c4_ns"], fmt(float(r["self_s8c4_gops"]), 2) if r["self_s8c4_gops"] else "",
+            r["self_m16n32_b_prefetch_ns"], fmt(float(r["self_m16n32_b_prefetch_gops"]), 2) if r["self_m16n32_b_prefetch_gops"] else "",
+            r["self_m16n32_b_pair_ns"], fmt(float(r["self_m16n32_b_pair_gops"]), 2) if r["self_m16n32_b_pair_gops"] else "",
+            r["self_m8n8_atom_ns"], fmt(float(r["self_m8n8_atom_gops"]), 2) if r["self_m8n8_atom_gops"] else "",
+            r["self_m16n32_shortk_tcm_ns"], fmt(float(r["self_m16n32_shortk_tcm_gops"]), 2) if r["self_m16n32_shortk_tcm_gops"] else "",
             fmt(best, 3), best_name))
     md.append("")
     md.append("## fp32 (official macro-tile 8x16x8, official interface executes scalar/fallback path on K3)\n")

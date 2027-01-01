@@ -1,24 +1,24 @@
 # SPDX-License-Identifier: MIT
-# p2b_ime2_v1.s — fp16 IME2 16x32x8，B 每 2 个 kc 合并为一条 m8 load。
+# p2b_m16n32_b_pair.s — fp16 IME2 16x32x8，B 每 2 个 kc 合并为一条 m8 load。
 #
-# 变体 p2b_ime2_v1（单缓冲 B m8）：
+# 变体 p2b_m16n32_b_pair（单缓冲 B m8）：
 #   * A 仍按 4 个 kc 连续 1024B 用一条 vl8re16.v 装入 v0..v7；
 #   * 同一 packed B tile 中相邻 kc 连续，每 2 个 kc 共 1024B，用一条
 #     vl8re16.v 装入 v8..v15（vd=8，满足 m8 目标对齐）；
-#   * 取消 wide4 的 B 双缓冲预取：先载入 k0/k1，计算 k0/k1，再载入 k2/k3；
+#   * 取消 m16n32_b_prefetch 的 B 双缓冲预取：先载入 k0/k1，计算 k0/k1，再载入 k2/k3；
 #   * 16 个 fp32 累加器 v16..v31、A/B 寄存器映射、smt 顺序、vpack、
-#     窄化和存储语义均与 wide4/官方一致。
+#     窄化和存储语义均与 m16n32_b_prefetch/官方一致。
 #
 # 调用约定：
-#   void p2b_ime2_v1(size_t m, size_t n, size_t kc,
+#   void p2b_m16n32_b_pair(size_t m, size_t n, size_t kc,
 #                    const void* a, const void* b, void* c, size_t cs)
 
 .text
 .option push
 .option arch, +v
 
-.globl p2b_ime2_v1
-p2b_ime2_v1:
+.globl p2b_m16n32_b_pair
+p2b_m16n32_b_pair:
     vsetvli t0, zero, e32, m8, tu, mu
     vxor.vv v16, v16, v16
     vxor.vv v24, v24, v24
