@@ -1,13 +1,13 @@
 # 构建、部署、板端运行与结果解析记录
 
-本文件按最终主次组织：**1) 官方 fp16 benchmark 接入（主结果）**；**2) 独立自写 benchmark 补充（fp16 补充 + fp32 唯一来源）**。官方 fp32 `bench_mmt4d_transb.cc` 接入仅归档在 `official_bench/`，不属于主路径。
+本文件按最终主次组织：**1) 官方 fp16 benchmark 接入（主结果）**；**2) 独立自写 benchmark 补充（fp16 补充 + fp32 唯一来源）**。官方 benchmark 仅用于 fp16；fp32 只使用独立自写 benchmark，官方基线为官方接口在 K3 上实际执行的 scalar/fallback 路径。
 
 ## 1. 官方 fp16 benchmark 接入（主结果）
 
 ### 1.1 源与提交
 
 - 全新官方上游 clone：`/home/user/Doubao/chats/38462875178598402/official-spine-kernel`，`origin=https://github.com/spacemit-com/spine-kernel.git`，基线 `ca3f8b07ed1764970353993b1ae415da3ed73c4d`（2026-12-31）。
-- 当前官方分支：`gemm-tiles-fan-wenjie`，HEAD `e43969c6f729f9c69a7fa4f487acff0e17fc34d5`（`feat(fp16): 在官方 bench_mmt4d_f16f16 接入自研 RVV/IME2 微内核并审计 TCM 路径`）。
+- 当前官方分支：`gemm-tiles-fan-wenjie`，HEAD `e43969c6f729f9c69a7fa4f487acff0e17fc34d5`（`feat(fp16): 在官方 bench_mmt4d_f16f16 接入自研 RVV/IME2 微内核并审计 TCM 路径`），为基于上游的 fp16-only 提交。
 - 官方 fork：`https://github.com/fan-wenjie/spine-kernel` 分支 `gemm-tiles-fan-wenjie`。
 - 贡献目录 patch：`patches/official_fp16_self_mmt4d.patch`（由 `git format-patch -1 --stdout HEAD` 导出）。
 - 修改文件：`benchmarks/bench_util.cc`、`benchmarks/include/bench_util.h`、`benchmarks/kernels/bench_mmt4d_f16f16.cc`、`benchmarks/CMakeLists.txt`，新增 `benchmarks/kernels/self_mmt4d_f16_{wide4,v1,s8c4}.s`；未改官方默认内核、官方根 README 和官方 4 形状/16×32×8/`AInTCM/BInTCM`/epilogue 配置。
@@ -80,7 +80,7 @@ a8b82af18ab33eee463817e22509b14450ea985569048157b4880f1a877605a3  set_ai.log
 
 完整校验和见 `logs/official_fp16/SHA256SUMS`。
 
-### 1.4 结果解析
+### 1.4 结果解析（官方打印值直取，不换算/不重算）
 
 ```bash
 cd /home/user/Doubao/chats/38462875178598402/ref-contrib/ai-software-stack-co-dev-program/performance/gemm-tiles-fan-wenjie
@@ -88,16 +88,17 @@ python3 scripts/summarize_official_fp16.py --log-dir logs/official_fp16/final_3s
 ```
 
 输出：
-- `results/official_fp16_raw.csv`：102 条原始结果行（3 sessions × 34 cases，`real_time_ns/us`、`cpu_time_ns/us`、`iterations`、重算 `gops_recomputed`、JSON counters）；
-- `results/official_fp16_summary.csv` / `official_fp16_summary.json` / `official_fp16_summary.md`：3-session median、speedup、markdown 主表；
+- `results/official_fp16_raw.csv`：102 条原始结果行（3 sessions × 34 cases）；直接保存官方 Google Benchmark 控制台打印的 `time_printed`、`time_unit`、`gops_printed`、`iterations`、`raw_result_line` 及 JSON 对照字段；
+- `results/official_fp16_summary.csv` / `official_fp16_summary.json` / `official_fp16_summary.md`：3-session 官方打印值中位数（`median_time_printed`、`median_gops_printed`）与每 session 原始打印字符串，主表列 `Time / GOPS (/s)`，无 speedup 列；
 - `results/official_fp16_tcm_audit_cases.csv`：34 条 case 级 TCM 审计（带 shape/epilogue/variant、requested/lhs/rhs/shared/path/fallback、occurrence 一致性）；
 - `results/official_fp16_tcm_audit.csv`：8 条 shape×epilogue 级官方 Ime2 与自研一致性审计（全部 `all_official_ime2_and_self_match=true`）；
 - `results/official_fp16_verify.csv`（300 条原始 `SELF_VERIFY`）、`official_fp16_verify_summary.csv`（18 条唯一配置，全部 PASS）。
 
 ### 1.5 官方 fp16 解析口径
 
-- `GOPS = 2*M*N*K / real_time_ns`（与 JSON `GOPS` counter 核对一致）。
-- 原始 `real_time` 是 Google Benchmark 的 ns 级单次迭代耗时；官方 harness 计时包含每次 benchmark invocation 的 spert launch/sync 开销并按自动迭代数摊薄，不修改官方计时语义。
+- **主结果直接取官方打印值**：Time 保持官方 Google Benchmark 打印单位（本批均为 `ns`）与数值；GOPS 直接取官方打印的 `GOPS=<...>/s` counter；脚本不做 `2*M*N*K / time_ns` 重算、不做 ns→us 换算。
+- **3-session 汇总**：仅取“官方打印 Time / GOPS 各自的中位数”（3 个打印值排序后的中间原始打印值）；3 个 session 的逐条原始打印记录（含完整 `raw_result_line`）保留在 `results/official_fp16_raw.csv` 与 `logs/official_fp16/final_3s/session_*.log`。
+- 官方 harness 计时包含每次 benchmark invocation 的 spert launch/sync 开销并按 Google Benchmark 自动迭代次数摊薄，不修改官方计时语义；不与独立自写 benchmark 的纯循环计时混用。
 - `TCM_AUDIT` 的 `case_tag` 由官方 `bench_mmt4d` 与自研 `bench_mmt4d_self` 都通过 `BenchInput.case_tag` 传入 `run_with_bench_inputs` 后打印，因此可按 `M,N,K,epilogue,variant` 精确核对实际 `shared_bytes/path/fallback` 一致。
 
 ## 2. 独立自写 benchmark 补充（fp16 补充 + fp32 唯一来源）
@@ -143,7 +144,3 @@ python3 scripts/summarize_self_bench.py --log-dir logs/self_bench/final_3s3r --o
 - 3 sessions × 3 rounds，正反轮序；非零随机 packed 输入；先正确性对拍再计时；`CLOCK_MONOTONIC_RAW` 固定迭代；`warmup_iters=1`；`GOPS=2MNK/per_call_ns`；median 汇总。
 - fp16 无 pack；fp32 自研 pack 计时外完成（`pack_timed=0`）；fp16 TCM copy 不计时（`tcm_copy_timed=0`）。
 - fp32 官方基线为官方接口在 K3 上实际执行的 `scalar_fallback` 路径（日志 `vector_info=128 registered_vector_bytes=32` 不匹配）；不写成相对官方优化 RVV 内核的提升。
-
-## 3. 归档说明
-
-- `official_bench/` 为上一轮“修改官方 benchmark 文件（fp16 + fp32 transb）”方案的归档，仅保留作历史参考与口径纠正，不是最终主路径或主表；本轮最终主路径仅为官方 fp16 接入 + 独立自写 benchmark 补充。
