@@ -34,6 +34,9 @@ VARIANTS = [
     "self_m16n32_shortk_official_grid",
     "self_m16n32_shortk_official_grid_kc16",
     "self_m16n32_shortk_official_grid_kc16_ep",
+    "self_m16n32_shortk_official_tile_loop",
+    "self_m16n32_shortk_official_tile_loop_aligned64",
+    "self_m16n32_shortk_official_tile_loop_nouter",
 ]
 NAME_RE = re.compile(
     r"^(?P<base>[^/]+)/M:(?P<M>\d+)/N:(?P<N>\d+)/K:(?P<K>\d+)/"
@@ -69,7 +72,7 @@ def decode_variant(base: str):
             return "official_ime2"
         return None
     if base.startswith("bench_mmt4d_self_"):
-        m = re.match(r"bench_mmt4d_self_(m16n32_b_prefetch|m16n32_b_pair|m8n8_atom|m16n32_shortk_tcm|m16n32_shortk_official_grid_kc16_ep|m16n32_shortk_official_grid_kc16|m16n32_shortk_official_grid)(_hp)?_bias$", base)
+        m = re.match(r"bench_mmt4d_self_(m16n32_b_prefetch|m16n32_b_pair|m8n8_atom|m16n32_shortk_tcm|m16n32_shortk_official_grid_kc16_ep|m16n32_shortk_official_grid_kc16|m16n32_shortk_official_grid|m16n32_shortk_official_tile_loop_aligned64|m16n32_shortk_official_tile_loop_nouter|m16n32_shortk_official_tile_loop)(_hp)?_bias$", base)
         if not m:
             return None
         return "self_" + m.group(1)

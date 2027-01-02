@@ -97,6 +97,13 @@ python3 scripts/summarize_official_fp16.py --log-dir logs/official_fp16/final_3s
 - 解析：`python3 scripts/summarize_official_fp16.py --log-dir logs/official_fp16/experiment_official_macro_grid/final_3s --out-dir results/official_fp16_grid_experiment`；输出 174 条原始打印行、58 条汇总行、50 个唯一自研配置全 PASS、TCM 审计全部一致（784 官方与 6 自研变体均 `path=tcm shared_bytes=331776 fallback=none`）。
 - 结论：3 个官方宏派生候选在 784 ADD/HP 均未稳定优于官方 Ime2（ADD 942593–952265 ns vs 官方 778901 ns；HP 1164381–1169662 ns vs 官方 905706 ns），负结果不替换主表；主表仍来自 `logs/official_fp16/final_3s/`（原最终二进制 `eff8eee2...`）。
 
+### 1.7 官方实际指令流 fork 实验（负结果，已回退）
+
+- 官方仓库新增实验源 `self_mmt4d_f16_m16n32_shortk_official_tile.cc`（直接调用官方 `_spe_hpgemm_impl_m16n32k8_bias_minmax` / `_hp_bias_minmax` 原样内联体，固定 49×16 外层循环），bench 注册 `self_m16n32_shortk_official_tile_loop` / `_aligned64` / `_nouter`；实验构建二进制 SHA256 `f28fffd66ce2304a31d0254df9c3c8ebb38883faf3668dff61da0a40b8eb9931`。
+- K3 目录 `/home/bianbu/gemm-bench/exp/official_fp16_tile_20270102`，runner `run_tile_final.sh`，3 sessions 全 `rc=0`（每 session 82 个打印用例）；日志 `logs/official_fp16/experiment_official_tile_loop/final_3s/`，解析输出 `results/official_fp16_tile_loop_experiment/`（246 条原始打印行、82 条汇总、74/74 正确性 PASS、TCM 审计一致）。
+- 784 结果：官方 Ime2 ADD 1016337 ns / HP 924644 ns；`..._tile_loop` ADD 1234607 ns / HP 1216680 ns；`..._aligned64` ADD 1237911 ns / HP 1223480 ns；`..._nouter` ADD 1179095 ns / HP 1156811 ns——均慢于官方 Ime2，负结果。
+- 三项改动无收益，已从官方 fork 回退（HEAD 保持 `5398fea41156dfd9ea5f40f2b3493881cea0fa88`，正式 patch 不变）；实验源码与注册 diff 归档 `experiments/official_tile_loop/`、`patches/experiment_official_tile_loop.patch`。
+
 ## 2. 独立自写 benchmark 补充（fp16 补充 + fp32 唯一来源）
 
 ### 2.1 构建（VM）
