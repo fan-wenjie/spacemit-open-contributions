@@ -1,46 +1,35 @@
-# K3 A100 自研 GEMM 微内核：官方 fp16 benchmark 主结果 + 独立 benchmark 补充
+# K3 A100 fp16 GEMM 微内核（官方 benchmark 主结果）
 
-官方上游 `spacemit-com/spine-kernel` 基线 `ca3f8b07ed1764970353993b1ae415da3ed73c4d`；方案一（主方案/关键结果）是官方 fp16 benchmark 接入（`bench_mmt4d_f16f16.cc`，4 形状 × 2 epilogue，官方 harness/TCM/官方打印 Time 与 GOPS），方案二（补充）是独立自写 `bench/self_bench.cc`（fp32 26/26 唯一来源与统一复现，细节见 `REPORT.md`；两套 benchmark 计时语义不同，数值不混用）。fp32 官方 benchmark 因 K3 上实际回退 scalar/fallback 无参考性，已从最终提交剔除。
+官方上游 `spacemit-com/spine-kernel` 基线 `ca3f8b07ed1764970353993b1ae415da3ed73c4d`；官方 fp16 benchmark 接入 `bench_mmt4d_f16f16.cc`（4 形状 × 2 epilogue，官方输入/TCM/计时，直接使用官方打印 `Time`/`GOPS`）。详细设计、复现、TCM 审计、正确性明细与实验记录见 `REPORT.md`、`BUILD_RUN.md` 与 `experiments/official_shortk_biaspre/records/`。
 
 ## 性能结果
 
 ### fp16：官方 benchmark 接入（`bench_mmt4d_f16f16.cc`，官方打印值，4 形状 × 2 epilogue）
 
-直接取官方 Google Benchmark 原始打印的 `Time`（保持打印单位 `ns` 与数值）和 `GOPS=.../s`；仅对 3 个独立 session 的官方打印值取**中位数**，不做 ns/us 换算、不按 `2MNK/time` 重算。原始逐条打印记录见 `results/official_fp16_raw.csv`，日志见 `logs/official_fp16/final_3s/`。
+直接取官方 Google Benchmark 原始打印的 `Time`（保持官方单位 `ns` 与数值）与 `GOPS=.../s`；仅对 3 个独立 session 的官方打印值取中位数，不做单位换算、不按 `2MNK/time` 重算。原始逐条打印记录见 `results/official_fp16_raw.csv`，日志见 `logs/official_fp16/final_3s/`。表列使用语义化短名（benchmark 注册名为 `self_<列名>`）。
 
-**epilogue `ADD`**
+**epilogue `ADD_BIAS_MINMAXCLIP`**
 
-| 形状 M×N×K | official_ime2 Time / GOPS (/s) | self_m16n32_b_prefetch Time / GOPS (/s) | self_m16n32_b_pair Time / GOPS (/s) | self_m8n8_atom Time / GOPS (/s) | self_m16n32_shortk_tcm Time / GOPS (/s) |
-| --- | ---: | ---: | ---: | ---: | ---: |
-| 8×8×128 | 1938 ns / 8.45492 | 878 ns / 18.6674 | 761 ns / 21.5307 | 382 ns / 42.8628 | 872 ns / 18.7866 |
-| 784×512×128 | 774394 ns / 132.698 | 1177715 ns / 87.2541 | 1185965 ns / 86.6471 | — | 858513 ns / 119.696 |
-| 208×128×1152 | 437993 ns / 140.052 | 323784 ns / 189.453 | 297794 ns / 205.987 | — | 341205 ns / 179.779 |
-| 1472×64×256 | 487541 ns / 98.9342 | 459461 ns / 104.981 | 341755 ns / 141.138 | — | 474690 ns / 101.613 |
+| 形状 M×N×K | A/B in TCM | official_ime2 Time / GOPS (/s) | m16n32_b_prefetch Time / GOPS (/s) | m16n32_b_pair Time / GOPS (/s) | m8n8_atom Time / GOPS (/s) | m16n32_shortk_biaspre Time / GOPS (/s) |
+| --- | :---: | ---: | ---: | ---: | ---: | ---: |
+| 8×8×128 | 0/0 | 945 ns / 17.3385 | 439 ns / 37.3375 | 395 ns / 41.4337 | 204 ns / 80.1382 | 440 ns / 37.2479 |
+| 784×512×128 | 1/1 | 268078 ns / 383.322 | 266886 ns / 385.035 | 272349 ns / 377.311 | — | 252756 ns / 406.56 |
+| 208×128×1152 | 1/1 | 186923 ns / 328.166 | 117950 ns / 520.066 | 119735 ns / 512.313 | — | 115908 ns / 529.226 |
+| 1472×64×256 | 1/1 | 209427 ns / 230.317 | 140206 ns / 344.026 | 142904 ns / 337.53 | — | 137546 ns / 350.68 |
 
-**epilogue `HP ADD`**
+**epilogue `HP_ADD_BIAS_MINMAXCLIP`**
 
-| 形状 M×N×K | official_ime2 Time / GOPS (/s) | self_m16n32_b_prefetch Time / GOPS (/s) | self_m16n32_b_pair Time / GOPS (/s) | self_m8n8_atom Time / GOPS (/s) | self_m16n32_shortk_tcm Time / GOPS (/s) |
-| --- | ---: | ---: | ---: | ---: | ---: |
-| 8×8×128 | 1931 ns / 8.48406 | 872 ns / 18.7853 | 758 ns / 21.6123 | 383 ns / 42.8112 | 877 ns / 18.6762 |
-| 784×512×128 | 884549 ns / 116.173 | 1176234 ns / 87.3639 | 1185170 ns / 86.7053 | — | 1188688 ns / 86.4486 |
-| 208×128×1152 | 434103 ns / 141.307 | 335284 ns / 182.954 | 297987 ns / 205.853 | — | 339609 ns / 180.625 |
-| 1472×64×256 | 490312 ns / 98.3752 | 461959 ns / 104.413 | 344730 ns / 139.92 | — | 472678 ns / 102.045 |
+| 形状 M×N×K | A/B in TCM | official_ime2 Time / GOPS (/s) | m16n32_b_prefetch Time / GOPS (/s) | m16n32_b_pair Time / GOPS (/s) | m8n8_atom Time / GOPS (/s) | m16n32_shortk_biaspre Time / GOPS (/s) |
+| --- | :---: | ---: | ---: | ---: | ---: | ---: |
+| 8×8×128 | 0/0 | 936 ns / 17.4966 | 438 ns / 37.4314 | 396 ns / 41.3821 | 205 ns / 79.8473 | 440 ns / 37.2442 |
+| 784×512×128 | 1/1 | 247148 ns / 415.786 | 267244 ns / 384.52 | 271992 ns / 377.806 | — | 234754 ns / 437.737 |
+| 208×128×1152 | 1/1 | 186024 ns / 329.752 | 115282 ns / 532.101 | 120615 ns / 508.575 | — | 114994 ns / 533.436 |
+| 1472×64×256 | 1/1 | 204342 ns / 236.048 | 132613 ns / 363.724 | 146241 ns / 329.829 | — | 137246 ns / 351.445 |
 
-- **结论**：8×8×128 用 `self_m8n8_atom`（ADD 382 ns / 42.8628、HP 383 ns / 42.8112），208×128×1152 与 1472×64×256 用 `self_m16n32_b_pair`（208：297794 ns / 205.987、297987 ns / 205.853；1472：341755 ns / 141.138、344730 ns / 139.92），均优于官方 Ime2。784×512×128 官方 Ime2 仍最优（ADD 774394 ns / 132.698、HP 884549 ns / 116.173）；`self_m16n32_shortk_tcm` 在 ADD 改善到 858513 ns / 119.696，但 HP 为 1188688 ns / 86.4486 慢于官方 Ime2 与旧最优 `self_m16n32_b_prefetch`（1176234 ns / 87.3639），未稳定胜出，**作为负结果如实保留、不替换主表最优**。后续基于官方宏派生的 3 个 784 候选（`..._official_grid` / `..._kc16` / `..._kc16_ep`）在同一官方 harness 另 3 sessions 中 ADD 中位 942593 / 951974 / 952265 ns、HP 中位 1164381 / 1169662 / 1164468 ns，均慢于同批官方 Ime2（ADD 778901 ns / 131.93、HP 905706 ns / 113.459），同样为**负结果**，不进入主表；详见 `REPORT.md`。进一步按官方编译指令流原样调用官方微内核的实验候选（`..._tile_loop` 系列，含对齐与 N-outer 消融）同样负结果（ADD 慢约 16–22%、HP 慢约 25–32%），已回退，不进入主表；详见 `REPORT.md` §3.5。
-- TCM 控制变量：官方 Ime2 与所有自研候选走同一官方 `run_with_bench_inputs` 申请路径；784 两边均 `path=tcm shared_bytes=331776`，208/1472 两边均 `dram_fallback alloc_shared_failed`、shared=0，8×8 两边均 `path=none`（逐形状审计见 `REPORT.md` 与 `results/official_fp16_tcm_audit.csv`）。
-- 正确性：非零随机输入先于计时逐位对比官方 Ime2；官方 fp16 26/26 唯一自研配置（`self_m16n32_b_prefetch`/`self_m16n32_b_pair`/`self_m16n32_shortk_tcm` 覆盖 4 形状 × 2 epilogue，`self_m8n8_atom` 覆盖 8×8×128 × 2 epilogue）全部 PASS，`exact_bits=total, bad=0, max_abs=0`。
-
-**候选内核命名说明**（完整策略见 `REPORT.md`）：
-
-| 候选名 | tile / 宏块 | 关键策略 |
-| --- | --- | --- |
-| `self_m16n32_b_prefetch` | 16×32×8 | A 4-kc 宽载入 + B 双缓冲预取 |
-| `self_m16n32_b_pair` | 16×32×8 | A 4-kc 宽载入 + B 两 kc 合并载入 |
-| `self_m8n8_atom` | 8×8×8（单原子 IME2） | 4-kc 交替预取 |
-| `self_m16n32_shortk_tcm` | 16×32×8（短 K/大输出 TCM 持久专用） | 固定 kc=16 软件流水、A 3-kc 提前 + B 1-kc 双缓冲、持久 M/N 循环、专用 ADD/HP epilogue；仅 784 走专用 kernel，其余形状回落 `self_m16n32_b_prefetch` |
-| `self_m16n32_shortk_official_grid` | 16×32×8（官方宏原样复用 + 融合网格） | 直用官方 `MMT4D_FP16_M16N32K8_INIT/COMPUTE_LOOP/POSTPROCESS/STORE` 宏，融合 49×16 tile 网格循环；仅 784 走该 kernel（负结果实验候选） |
-| `self_m16n32_shortk_official_grid_kc16` | 16×32×8（前者 + 固定 kc=16 展开） | 用官方 PRELOAD/M1..M4/E2..E4 宏手工展开 16 个 k，无 K-tail 分支（负结果实验候选） |
-| `self_m16n32_shortk_official_grid_kc16_ep` | 16×32×8（前者 + 精简 epilogue） | 删去 epilogue 冗余 vsetvli、直接走官方 M=16 完整写回（负结果实验候选） |
+- **结论**：784×512×128 使用 `m16n32_shortk_biaspre`，ADD 252756 ns / 406.56 GOPS/s、HP 234754 ns / 437.737 GOPS/s，均稳定快于官方 Ime2（ADD 268078 ns / 383.322、HP 247148 ns / 415.786；3 sessions 稳定，约 −5.7% / −5.0% Time），且 784 ADD/HP 均逐位正确（`exact_bits=401408/401408, bad=0, max_abs=0`）。其基于官方 784 最终编译指令流派生（固定满 tile、外层融合、bias load 提前隐藏延迟，bias==NULL 回退 E6 fallback）；非 784 形状回落既有 `m16n32_b_prefetch` 路径。
+- 其他形状：8×8×128 使用 `m8n8_atom`（ADD 204 ns / HP 205 ns，最优）；208×128×1152 与 1472×64×256 由 `m16n32_b_prefetch` 路径胜出（`m16n32_shortk_biaspre` 非 784 回退到同一内核），明显优于官方 Ime2；`m16n32_b_pair` 作为保留候选列于表中对照。
+- TCM 路径审计：官方 Ime2 与所有候选走同一官方 `run_with_bench_inputs` 申请路径；784 两边均 `path=tcm shared_bytes=331776`，208/1472 两边均 `dram_fallback alloc_shared_failed`、shared=0，8×8 两边均 `path=none`（逐形状审计见 `REPORT.md`）。
+- 正确性：最终 3 sessions 每 session 154 条 `SELF_VERIFY`（共 462 条），去重 26 个唯一自研配置全部 PASS（对官方 Ime2 逐位对比，`bad=0, max_abs=0`；784 `m16n32_shortk_biaspre` 以非零 bias 对拍 `exact_bits=401408/401408`）。
 
 ### fp32：独立自写 benchmark（26/26 官方 `bench_mmt4d_transb` 形状，自写 benchmark median）
 
@@ -81,7 +70,7 @@
 
 ## 文件与复现
 
-- 官方 fp16 主方案：官方 fork `fan-wenjie/spine-kernel` 分支 `gemm-tiles-fan-wenjie`（fp16-only 单提交 `5398fea`，基于上游 `ca3f8b0`），patch `patches/official_fp16_self_mmt4d.patch`；主表日志 `logs/official_fp16/final_3s/`，官方宏派生 784 实验日志 `logs/official_fp16/experiment_official_macro_grid/final_3s/`；解析脚本 `scripts/run_official_fp16.sh`、`scripts/summarize_official_fp16.py`；结果 `results/official_fp16_*`、`results/official_fp16_grid_experiment/*`。
-- 独立自写 benchmark（fp32 唯一来源与统一复现；完整说明见 `REPORT.md`）：`bench/self_bench.cc`、`bench/asm/self_mmt4d_f32_lm2c_blocked.s`、`bench/asm/self_mmt4d_f32_small.s`、`scripts/build_self_bench.sh`、`scripts/run_self_bench.sh`、`scripts/summarize_self_bench.py`；结果 `results/self_fp32_summary.csv` 等；日志 `logs/self_bench/final_3s3r/`。
-- 完整构建/运行命令、板端规范（`flock board.lock`、`taskset -c 8`、`/proc/set_ai_thread` mask 8-15、`OMP_NUM_THREADS=1`、CPU8 1.8GHz）、TCM 审计、正确性明细、计时语义与负结果分析见 `REPORT.md` 与 `BUILD_RUN.md`。
-- LLM 辅助披露：接入代码/补丁、独立 benchmark 源码/脚本、解析与文档整理使用了 LLM 辅助；所有数值与判定均来自 K3 板端原始日志并由随附脚本提取；提交不含任何令牌或凭证。
+- 官方 fp16 主方案：官方 fork `fan-wenjie/spine-kernel` 分支 `gemm-tiles-fan-wenjie`（基于上游 `ca3f8b0` 的 fp16-only 提交 `e5a51dc632cf52556a1d379efa5fc85191065527`），patch `patches/official_fp16_self_mmt4d.patch`；主表日志 `logs/official_fp16/final_3s/`，结果 `results/official_fp16_*`；解析脚本 `scripts/summarize_official_fp16.py`，板端运行脚本 `scripts/run_official_fp16.sh`。
+- 独立自写 benchmark（fp32 唯一来源，完整说明见 `REPORT.md`）：`bench/self_bench.cc`、`bench/asm/self_mmt4d_f32_*.s`、`scripts/build_self_bench.sh`、`scripts/run_self_bench.sh`、`scripts/summarize_self_bench.py`；结果 `results/self_fp32_summary.csv` 等；日志 `logs/self_bench/`。
+- 784 官方指令流派生实验记录、单因素实验（E0–E8）与二进制一致性硬审计见 `experiments/official_shortk_biaspre/records/`。
+- 完整构建/运行命令、板端规范（`flock /home/bianbu/gemm-bench/board.lock`、`/proc/set_ai_thread` 后主线程 `taskset -c 9-15`、spert worker CPU8、`OMP_NUM_THREADS=1`、CPU8 1.8GHz）、TCM 审计、正确性明细、计时语义与阶段结论见 `REPORT.md` 与 `BUILD_RUN.md`。

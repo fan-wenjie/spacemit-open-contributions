@@ -25,18 +25,11 @@ from pathlib import Path
 SHAPES = [(8, 8, 128), (784, 512, 128), (208, 128, 1152), (1472, 64, 256)]
 EPILOGUES = ["ADD_BIAS_MINMAXCLIP", "HP_ADD_BIAS_MINMAXCLIP"]
 VARIANTS = [
-    "official_scalar",
     "official_ime2",
     "self_m16n32_b_prefetch",
     "self_m16n32_b_pair",
     "self_m8n8_atom",
-    "self_m16n32_shortk_tcm",
-    "self_m16n32_shortk_official_grid",
-    "self_m16n32_shortk_official_grid_kc16",
-    "self_m16n32_shortk_official_grid_kc16_ep",
-    "self_m16n32_shortk_official_tile_loop",
-    "self_m16n32_shortk_official_tile_loop_aligned64",
-    "self_m16n32_shortk_official_tile_loop_nouter",
+    "self_m16n32_shortk_biaspre",
 ]
 NAME_RE = re.compile(
     r"^(?P<base>[^/]+)/M:(?P<M>\d+)/N:(?P<N>\d+)/K:(?P<K>\d+)/"
@@ -72,7 +65,7 @@ def decode_variant(base: str):
             return "official_ime2"
         return None
     if base.startswith("bench_mmt4d_self_"):
-        m = re.match(r"bench_mmt4d_self_(m16n32_b_prefetch|m16n32_b_pair|m8n8_atom|m16n32_shortk_tcm|m16n32_shortk_official_grid_kc16_ep|m16n32_shortk_official_grid_kc16|m16n32_shortk_official_grid|m16n32_shortk_official_tile_loop_aligned64|m16n32_shortk_official_tile_loop_nouter|m16n32_shortk_official_tile_loop)(_hp)?_bias$", base)
+        m = re.match(r"bench_mmt4d_self_(m16n32_b_prefetch|m16n32_b_pair|m8n8_atom|m16n32_shortk_biaspre)(_hp)?_bias$", base)
         if not m:
             return None
         return "self_" + m.group(1)
@@ -435,22 +428,21 @@ def main():
               "GOPS 直接取官方打印的 `GOPS=<...>/s` counter（表头单位 `/s`）。"
               "3-session 汇总仅取“官方打印 Time / GOPS 各自的中位数”（3 个打印值排序后的中间原始打印值），"
               "**不做 ns/us 换算、不按 2MNK/time 重算**；3 个 session 的逐条原始打印记录保留在 `results/official_fp16_raw.csv` 与 `logs/official_fp16/final_3s/session_*.log`。\n")
-    md.append("官方 `bench_mmt4d`（Ime2/Scalar）与自研 `bench_mmt4d_self_*` 共用官方 `run_with_bench_inputs`、"
+    md.append("官方 `bench_mmt4d`（Ime2）与自研 `bench_mmt4d_self_*` 共用官方 `run_with_bench_inputs`、"
               "同一官方输入生成/TCM 申请与 Google Benchmark 计时循环。官方 harness 的打印 Time 包含每次 benchmark invocation "
               "的 spert launch/sync 固定开销并按 Google Benchmark 自动迭代次数摊薄，与独立自写 benchmark 的计时口径不同，二者不可混用。\n")
     for epi in EPILOGUES:
         md.append(f"## epilogue: {epi}\n")
-        md.append("| 形状 M×N×K | A/B in TCM | official_scalar Time / GOPS (/s) | official_ime2 Time / GOPS (/s) | self_m16n32_b_prefetch Time / GOPS (/s) | self_m16n32_b_pair Time / GOPS (/s) | self_m8n8_atom Time / GOPS (/s) | self_m16n32_shortk_tcm Time / GOPS (/s) |")
-        md.append("| --- | :---: | ---: | ---: | ---: | ---: | ---: | ---: |")
+        md.append("| 形状 M×N×K | A/B in TCM | official_ime2 Time / GOPS (/s) | self_m16n32_b_prefetch Time / GOPS (/s) | self_m16n32_b_pair Time / GOPS (/s) | self_m8n8_atom Time / GOPS (/s) | self_m16n32_shortk_biaspre Time / GOPS (/s) |")
+        md.append("| --- | :---: | ---: | ---: | ---: | ---: | ---: |")
         for M, N, K in SHAPES:
-            sc = by_key.get((epi, M, N, K, "official_scalar"))
             im = by_key.get((epi, M, N, K, "official_ime2"))
             w4 = by_key.get((epi, M, N, K, "self_m16n32_b_prefetch"))
             v1 = by_key.get((epi, M, N, K, "self_m16n32_b_pair"))
             s8 = by_key.get((epi, M, N, K, "self_m8n8_atom"))
-            sk = by_key.get((epi, M, N, K, "self_m16n32_shortk_tcm"))
+            sk = by_key.get((epi, M, N, K, "self_m16n32_shortk_biaspre"))
             ab = "0/0" if (M, N, K) == (8, 8, 128) else "1/1"
-            md.append(f"| {M}×{N}×{K} | {ab} | {cell(sc)} | {cell(im)} | {cell(w4)} | {cell(v1)} | {cell(s8)} | {cell(sk)} |")
+            md.append(f"| {M}×{N}×{K} | {ab} | {cell(im)} | {cell(w4)} | {cell(v1)} | {cell(s8)} | {cell(sk)} |")
         md.append("")
     md.append("## TCM/shared-buffer 路径审计（官方 Ime2 与自研候选逐形状对照）\n")
     md.append("原始 `TCM_AUDIT` 每条均带 `case_tag=M:...N:...K:...epilogue:...variant:...`；"
@@ -473,7 +465,7 @@ def main():
               f"PASS={pass_n}，FAIL={fail_n}。")
     md.append(f"- 原始 `SELF_VERIFY` 行：{len(verify_rows)}（Google Benchmark 校准/重复调用会重复打印；去重后 "
               f"{len(vsum_rows)} 个唯一配置均逐位对比官方 Ime2：`bad=0, max_abs=0, exact_bits=total`）。")
-    md.append("- 覆盖：self_m16n32_b_prefetch/self_m16n32_b_pair/self_m16n32_shortk_tcm 覆盖 4 形状 × 2 epilogue；self_m8n8_atom 覆盖 8×8×128 × 2 epilogue。")
+    md.append("- 覆盖：self_m16n32_b_prefetch/self_m16n32_b_pair/self_m16n32_shortk_biaspre 覆盖 4 形状 × 2 epilogue；self_m8n8_atom 覆盖 8×8×128 × 2 epilogue；784×512×128 的 self_m16n32_shortk_biaspre 以非零 bias 对拍，其余沿用官方零 bias 基准口径。")
     md.append("")
     (out_dir / "official_fp16_summary.md").write_text("\n".join(md) + "\n")
 
