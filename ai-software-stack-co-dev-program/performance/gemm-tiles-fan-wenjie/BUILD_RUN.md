@@ -43,8 +43,10 @@ python3 scripts/summarize_official_fp16.py --log-dir logs/official_fp16/final_3s
 - 最终 fork 汇编：`self_mmt4d_f16_m16n32_b_prefetch.s`、`self_mmt4d_f16_m16n32_b_pair.s`、`self_mmt4d_f16_m8n8_atom.s`、`self_mmt4d_f16_official_micro_fused_ep_unroll_ptrs_{add,hp}.s`（E6 fallback）、`self_mmt4d_f16_official_shortk_biaspre_{add,hp}.s`（E8 最终候选）。
 - 单因素实验记录与二进制一致性硬审计：`experiments/official_shortk_biaspre/records/00..10_*.md`、`records/audit/`、`records/raw_probe_logs/`；生成脚本 `experiments/official_shortk_biaspre/gen_official_fused.py`；阶段 1 审计 `experiments/official_shortk_biaspre/stage1_audit.md`。
 - 历史负结果归档：`experiments/official_tile_loop/`、`results/official_fp16_grid_experiment/`、`results/official_fp16_tile_loop_experiment/`、`experiments/official_shortk_biaspre/superseded_logs/`；不进入最终 fork/主表。
+- 汇报口径：`README.md` 每个形状只列官方 Ime2 与采用的最优方案；`m16n32_b_pair` 等完整候选对照保留在 REPORT/冻结日志，冻结二进制与结果未改动。
 
 ## 5. 独立自写 benchmark（fp32 唯一来源；fp16 仅 REPORT 补充）
 
 - 脚本：`scripts/build_self_bench.sh`、`scripts/run_self_bench.sh`、`scripts/summarize_self_bench.py`；日志 `logs/self_bench/final_3s3r/`，结果 `results/self_*`，详见 `REPORT.md` §6。
+- 源码一致性整理（不新增编译/计时/板端运行）：`bench/self_bench.cc` 旧 `shortk_tcm` 引用改为当前 `p2b_m16n32_official_shortk_biaspre_{add,hp}` / `self_m16n32_shortk_biaspre`；`scripts/run_self_bench.sh` 改为 `/proc/set_ai_thread` 后 `taskset -c 9-15`；`scripts/summarize_self_bench.py` 兼容旧日志列 `self_m16n32_shortk_tcm` 与新列 `self_m16n32_shortk_biaspre`；旧源归档 `experiments/official_shortk_biaspre/legacy_src/self_bench_20270101.cc` 与 `summarize_self_bench_20270101.py`；`logs/self_bench/final_3s3r/` 与 `results/self_*` 保持冻结，未重跑。
 - fp32 使用 `CLOCK_MONOTONIC_RAW`、3 sessions × 3 rounds 正反轮序、median；fp32 pack 计时外；`GOPS=2MNK/per_call_ns`；官方基线为 K3 上实际执行的 `scalar_fallback`（`vector_info=128` vs `vector_bytes=32` 不匹配），不是官方优化 RVV 内核。

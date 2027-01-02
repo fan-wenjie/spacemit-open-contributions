@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
 # K3 board runner for the independent self-written benchmark.
 # Usage: run_self_bench.sh [sessions=3] [rounds=3] [filter=all]
-# Holds board.lock, binds cpu8 at 1.8GHz via /proc/set_ai_thread, OMP_NUM_THREADS=1.
+# Holds board.lock, requests AI-thread affinity via /proc/set_ai_thread, binds the
+# benchmark driver to CPU9-15 (spert worker on CPU8), OMP_NUM_THREADS=1.
 set -u
 SESSIONS="${1:-3}"
 ROUNDS="${2:-3}"
@@ -41,7 +42,7 @@ export OMP_NUM_THREADS=1
 for s in $(seq 1 "$SESSIONS"); do
   log="$LOGDIR/session_${s}.log"
   echo "SESSION_START session=$s start=$(date +%FT%T) filter=$FILTER rounds=$ROUNDS" > "$log"
-  taskset -c 8 ./self_bench --session "$s" --rounds "$ROUNDS" --filter "$FILTER" >> "$log" 2>&1
+  timeout 1800 sh -c 'echo $$ > /proc/set_ai_thread || exit 9; exec taskset -c 9-15 ./self_bench --session "$1" --rounds "$2" --filter "$3"' sh "$s" "$ROUNDS" "$FILTER" >> "$log" 2>&1
   rc=$?
   echo "SESSION_DONE session=$s rc=$rc end=$(date +%FT%T)" >> "$log"
   echo "SESSION $s rc=$rc log=$log" >> "$LOGDIR/progress.log"

@@ -1,35 +1,40 @@
 # K3 A100 fp16 GEMM 微内核（官方 benchmark 主结果）
 
-官方上游 `spacemit-com/spine-kernel` 基线 `ca3f8b07ed1764970353993b1ae415da3ed73c4d`；官方 fp16 benchmark 接入 `bench_mmt4d_f16f16.cc`（4 形状 × 2 epilogue，官方输入/TCM/计时，直接使用官方打印 `Time`/`GOPS`）。详细设计、复现、TCM 审计、正确性明细与实验记录见 `REPORT.md`、`BUILD_RUN.md` 与 `experiments/official_shortk_biaspre/records/`。
+官方上游 `spacemit-com/spine-kernel` 基线 `ca3f8b07ed1764970353993b1ae415da3ed73c4d`；官方 fp16 benchmark 接入 `bench_mmt4d_f16f16.cc`（4 形状 × 2 epilogue，官方输入/TCM/计时，直接使用官方打印 `Time`/`GOPS`）。下表每个形状只列官方 Ime2 与本项目采用的最优方案；完整候选对照、详细设计、复现、TCM 审计、正确性明细与实验记录见 `REPORT.md`、`BUILD_RUN.md` 与 `experiments/official_shortk_biaspre/records/`。
 
 ## 性能结果
 
 ### fp16：官方 benchmark 接入（`bench_mmt4d_f16f16.cc`，官方打印值，4 形状 × 2 epilogue）
 
-直接取官方 Google Benchmark 原始打印的 `Time`（保持官方单位 `ns` 与数值）与 `GOPS=.../s`；仅对 3 个独立 session 的官方打印值取中位数，不做单位换算、不按 `2MNK/time` 重算。原始逐条打印记录见 `results/official_fp16_raw.csv`，日志见 `logs/official_fp16/final_3s/`。表列使用语义化短名（benchmark 注册名为 `self_<列名>`）。
+直接取官方 Google Benchmark 原始打印的 `Time`（保持官方单位 `ns` 与数值）与 `GOPS=.../s`；仅对 3 个独立 session 的官方打印值取中位数，不做单位换算、不按 `2MNK/time` 重算。原始逐条打印记录见 `results/official_fp16_raw.csv`，日志见 `logs/official_fp16/final_3s/`。表中“我们的方案”为该形状最终采用的最优方案（benchmark 注册名为 `self_<方案名>`）。
 
 **epilogue `ADD_BIAS_MINMAXCLIP`**
 
-| 形状 M×N×K | A/B in TCM | official_ime2 Time / GOPS (/s) | m16n32_b_prefetch Time / GOPS (/s) | m16n32_b_pair Time / GOPS (/s) | m8n8_atom Time / GOPS (/s) | m16n32_shortk_biaspre Time / GOPS (/s) |
-| --- | :---: | ---: | ---: | ---: | ---: | ---: |
-| 8×8×128 | 0/0 | 945 ns / 17.3385 | 439 ns / 37.3375 | 395 ns / 41.4337 | 204 ns / 80.1382 | 440 ns / 37.2479 |
-| 784×512×128 | 1/1 | 268078 ns / 383.322 | 266886 ns / 385.035 | 272349 ns / 377.311 | — | 252756 ns / 406.56 |
-| 208×128×1152 | 1/1 | 186923 ns / 328.166 | 117950 ns / 520.066 | 119735 ns / 512.313 | — | 115908 ns / 529.226 |
-| 1472×64×256 | 1/1 | 209427 ns / 230.317 | 140206 ns / 344.026 | 142904 ns / 337.53 | — | 137546 ns / 350.68 |
+| 形状 M×N×K | A/B in TCM | official_ime2 Time / GOPS (/s) | 我们的方案 | 我们的方案 Time / GOPS (/s) |
+| --- | :---: | ---: | --- | ---: |
+| 8×8×128 | 0/0 | 945 ns / 17.3385 | `m8n8_atom` | 204 ns / 80.1382 |
+| 784×512×128 | 1/1 | 268078 ns / 383.322 | `m16n32_shortk_biaspre` | 252756 ns / 406.56 |
+| 208×128×1152 | 1/1 | 186923 ns / 328.166 | `m16n32_b_prefetch` | 117950 ns / 520.066 |
+| 1472×64×256 | 1/1 | 209427 ns / 230.317 | `m16n32_b_prefetch` | 140206 ns / 344.026 |
 
 **epilogue `HP_ADD_BIAS_MINMAXCLIP`**
 
-| 形状 M×N×K | A/B in TCM | official_ime2 Time / GOPS (/s) | m16n32_b_prefetch Time / GOPS (/s) | m16n32_b_pair Time / GOPS (/s) | m8n8_atom Time / GOPS (/s) | m16n32_shortk_biaspre Time / GOPS (/s) |
-| --- | :---: | ---: | ---: | ---: | ---: | ---: |
-| 8×8×128 | 0/0 | 936 ns / 17.4966 | 438 ns / 37.4314 | 396 ns / 41.3821 | 205 ns / 79.8473 | 440 ns / 37.2442 |
-| 784×512×128 | 1/1 | 247148 ns / 415.786 | 267244 ns / 384.52 | 271992 ns / 377.806 | — | 234754 ns / 437.737 |
-| 208×128×1152 | 1/1 | 186024 ns / 329.752 | 115282 ns / 532.101 | 120615 ns / 508.575 | — | 114994 ns / 533.436 |
-| 1472×64×256 | 1/1 | 204342 ns / 236.048 | 132613 ns / 363.724 | 146241 ns / 329.829 | — | 137246 ns / 351.445 |
+| 形状 M×N×K | A/B in TCM | official_ime2 Time / GOPS (/s) | 我们的方案 | 我们的方案 Time / GOPS (/s) |
+| --- | :---: | ---: | --- | ---: |
+| 8×8×128 | 0/0 | 936 ns / 17.4966 | `m8n8_atom` | 205 ns / 79.8473 |
+| 784×512×128 | 1/1 | 247148 ns / 415.786 | `m16n32_shortk_biaspre` | 234754 ns / 437.737 |
+| 208×128×1152 | 1/1 | 186024 ns / 329.752 | `m16n32_b_prefetch` | 115282 ns / 532.101 |
+| 1472×64×256 | 1/1 | 204342 ns / 236.048 | `m16n32_b_prefetch` | 132613 ns / 363.724 |
 
-- **结论**：784×512×128 使用 `m16n32_shortk_biaspre`，ADD 252756 ns / 406.56 GOPS/s、HP 234754 ns / 437.737 GOPS/s，均稳定快于官方 Ime2（ADD 268078 ns / 383.322、HP 247148 ns / 415.786；3 sessions 稳定，约 −5.7% / −5.0% Time），且 784 ADD/HP 均逐位正确（`exact_bits=401408/401408, bad=0, max_abs=0`）。其基于官方 784 最终编译指令流派生（固定满 tile、外层融合、bias load 提前隐藏延迟，bias==NULL 回退 E6 fallback）；非 784 形状回落既有 `m16n32_b_prefetch` 路径。
-- 其他形状：8×8×128 使用 `m8n8_atom`（ADD 204 ns / HP 205 ns，最优）；208×128×1152 与 1472×64×256 由 `m16n32_b_prefetch` 路径胜出（`m16n32_shortk_biaspre` 非 784 回退到同一内核），明显优于官方 Ime2；`m16n32_b_pair` 作为保留候选列于表中对照。
+- **结论**：784×512×128 使用 `m16n32_shortk_biaspre`，ADD 252756 ns / 406.56 GOPS/s、HP 234754 ns / 437.737 GOPS/s，均稳定快于官方 Ime2（ADD 268078 ns / 383.322、HP 247148 ns / 415.786；3 sessions 稳定，约 −5.7% / −5.0% Time），且 784 ADD/HP 均逐位正确（`exact_bits=401408/401408, bad=0, max_abs=0`）。其他形状：8×8×128 使用 `m8n8_atom`；208×128×1152 与 1472×64×256 使用 `m16n32_b_prefetch`（`m16n32_shortk_biaspre` 在这两个形状回退同一内核）。
 - TCM 路径审计：官方 Ime2 与所有候选走同一官方 `run_with_bench_inputs` 申请路径；784 两边均 `path=tcm shared_bytes=331776`，208/1472 两边均 `dram_fallback alloc_shared_failed`、shared=0，8×8 两边均 `path=none`（逐形状审计见 `REPORT.md`）。
 - 正确性：最终 3 sessions 每 session 154 条 `SELF_VERIFY`（共 462 条），去重 26 个唯一自研配置全部 PASS（对官方 Ime2 逐位对比，`bad=0, max_abs=0`；784 `m16n32_shortk_biaspre` 以非零 bias 对拍 `exact_bits=401408/401408`）。
+
+### 方案简介
+
+- **`m8n8_atom`**：单原子 `8×8×8` IME2 微内核，按 4-kc 交替预取 A/B；仅用于 `8×8×128` 原生小矩阵形状，无需 `16×32` 大 tile。
+- **`m16n32_shortk_biaspre`**：`16×32×8` 满 tile 专用（K=128 固定 `kc=16` 展开）；基于官方最终编译指令流派生，融合外层 tile 循环、清理每 tile 指针/常量、去掉 epilogue 冗余 `vsetvli`，并将 bias load 提前到 pack 释放 `v0` 后（HP 在 convert 前）以隐藏延迟；`bias==NULL` 入口跳转到融合 epilogue 指针清理版 fallback 内核。仅用于 `784×512×128`。
+- **`m16n32_b_prefetch`**：`16×32×8` 通用微内核，A 采用 4-kc 宽载入、B 采用双缓冲预取隐藏载入延迟；用于 `208×128×1152` 与 `1472×64×256`，也是 `m16n32_shortk_biaspre` 在非 784 形状的回落路径。
 
 ### fp32：独立自写 benchmark（26/26 官方 `bench_mmt4d_transb` 形状，自写 benchmark median）
 

@@ -17,6 +17,8 @@
 | `m8n8_atom` | 8×8×8（单原子 IME2） | 4-kc 交替预取；仅 8×8×128 注册/使用 |
 | `m16n32_shortk_biaspre` | 16×32×8（784 满 tile 专用） | 基于官方最终编译指令流派生：固定 M=16/K=16 满 tile、外层 tile 循环融合、指针/常量清理、epilogue 去冗余 vsetvli、bias load 提前隐藏延迟；bias==NULL 入口 tail-jump 到 E6 fallback；仅 784×512×128 走专用内核，其余形状回落 `m16n32_b_prefetch` |
 
+> 汇报口径：`README.md` 的 fp16 主表按形状只列官方 Ime2 与本项目采用的最优方案（`8×8×128=m8n8_atom`、`784×512×128=m16n32_shortk_biaspre`、`208×128×1152`/`1472×64×256=m16n32_b_prefetch`）；`m16n32_b_pair` 等完整候选对照仅保留在本报告与冻结日志中，不改变冻结数值口径。
+
 ## 2. 官方 fp16 benchmark 接入设计
 
 - 改动文件：`bench_mmt4d_f16f16.cc`（接入 4 个自研 Backend：`SelfM16N32BPrefetchBackend`、`SelfM16N32BPairBackend`、`SelfM8N8AtomBackend`、`SelfM16N32ShortkBiaspreBackend`，注册 `bench_mmt4d_self_*`）、`benchmarks/include/bench_util.h`/`bench_util.cc`（保留官方 `run_with_bench_inputs` 输入/TCM/计时语义，补充 `TCM_AUDIT` 路径实测与 counters）、`benchmarks/CMakeLists.txt`（自研 `.s` 编译 flags `-march=rv64gcv_zfh_zvfh_zba_zicbop_zihintpause -mabi=lp64d`）、新增汇编 `benchmarks/kernels/self_mmt4d_f16_m16n32_b_prefetch.s`、`self_mmt4d_f16_m16n32_b_pair.s`、`self_mmt4d_f16_m8n8_atom.s`、`self_mmt4d_f16_official_micro_fused_ep_unroll_ptrs_{add,hp}.s`（E6 fallback）、`self_mmt4d_f16_official_shortk_biaspre_{add,hp}.s`（E8 最终）；未改官方默认内核、官方 4 形状配置与官方计时框架。
@@ -138,9 +140,10 @@
 
 - 源码 `bench/self_bench.cc` 不修改官方 benchmark 文件，只链接未修改官方 `libspekernel.a`/公开头文件；覆盖 fp16 4 形状 × 2 epilogue 与 fp32 26 形状。
 - 同进程同轮交替、同 shape/config/输入/精度/线程；3 sessions × 3 rounds = 每配置 9 样本 median；先正确性校验再计时；fp16 对官方 Ime2 逐位对比，fp32 对官方接口实际 fallback 参考对比（容差 `1e-4`）；`CLOCK_MONOTONIC_RAW` 固定循环，`GOPS=2MNK/per_call_ns`；fp32 pack 在计时外（`pack_timed=0`）。
-- 以下 fp16 自写数据为补充记录（当时最终 784 候选尚未定型，包含旧 `self_m16n32_shortk_tcm` 字段），**与官方 benchmark 主表严格分离，不进入 README/主结论**；fp32 为唯一来源结果。
+- 以下 fp16 自写数据为历史补充记录（当时最终 784 候选尚未定型，包含旧 `self_m16n32_shortk_tcm` 字段），**与官方 benchmark 主表严格分离，不进入 README/主结论**；fp32 为唯一来源结果。
+- 仓库清理说明：`bench/self_bench.cc` 中旧 `shortk_tcm` 符号/名称已更新为当前 `p2b_m16n32_official_shortk_biaspre_{add,hp}` / `self_m16n32_shortk_biaspre`，`scripts/run_self_bench.sh` 同步为 `/proc/set_ai_thread` + `taskset -c 9-15`；本节旧 fp16 表来自 `logs/self_bench/final_3s3r/` 冻结历史日志，未重跑/未改数值。旧源与旧校验和归档在 `experiments/official_shortk_biaspre/legacy_src/self_bench_20270101.cc`、`.../summarize_self_bench_20270101.py`、`.../superseded_logs/self_bench_SHA256SUMS_20270101.txt`。
 
-### 4.2 fp16 补充结果（自写 benchmark；与官方主表严格分离）
+### 6.2 fp16 补充结果（自写 benchmark；与官方主表严格分离）
 
 | 形状 | official_scalar | official_ime2 | self_m16n32_b_prefetch | self_m16n32_b_pair | self_m8n8_atom | self_m16n32_shortk_tcm |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -160,7 +163,7 @@
 - 自研 fp16 26/26 唯一配置对官方 Ime2 逐位 PASS（`bad=0, max_abs=0`）；`official_scalar` 额外对照 8 个配置中 8×8 2 个 PASS、其余 6 个 WARN（`max_abs` 0.0078125–0.015625，非零随机输入下与 Ime2 有轻微数值差），不作为门控，原文保留在 `results/self_verify.csv`。
 - 注意：自写 fp16 纯循环数字与官方 harness 打印值不同，不可替代或混入主表；784 的 shortk ADD/HP 表现差异见 3.3。
 
-### 4.3 fp32 结果（唯一来源：自写 benchmark，26/26 形状）
+### 6.3 fp32 结果（唯一来源：自写 benchmark，26/26 形状）
 
 - 口径：官方接口在 K3 上实际回退 scalar：`backend=official_rvv_interface vector_info=128 registered_vector_bytes=32 rvv_factory_empty=1 scalar_factory_nonempty=1 chosen_nonempty=1 actual_path=scalar_fallback`。所有“相对官方”倍数均相对该实际执行的 scalar/fallback 路径，**不能写成相对官方优化 RVV 内核的百倍提升**。
 - 26/26 形状覆盖无 skip；官方 fallback median 0.220139–0.269206 GOPS；自研 median 17.860871–37.337796 GOPS；相对 fallback 66.346×–163.016×。
@@ -220,7 +223,7 @@
   - 单因素生成脚本 `experiments/official_shortk_biaspre/gen_official_fused.py`、全量实验 asm `src/official_fused_asm/`、旧源码归档 `src/`；
   - 独立实验记录 `experiments/official_shortk_biaspre/records/00..10_*.md`、原始 probe 日志 `records/raw_probe_logs/`、二进制审计 `records/audit/`、哈希 `records/*_SHA256SUMS.txt`；旧未对齐日志 `experiments/official_shortk_biaspre/superseded_logs/`。
   - 早期负结果实验目录 `results/official_fp16_grid_experiment/`、`results/official_fp16_tile_loop_experiment/` 与 `experiments/official_tile_loop/` 作为历史归档保留，不进入主表/最终 fork。
-- 独立自写 benchmark：`scripts/build_self_bench.sh`、`scripts/run_self_bench.sh`、`scripts/summarize_self_bench.py`；日志 `logs/self_bench/`；结果 `results/self_*`。
+- 独立自写 benchmark：`scripts/build_self_bench.sh`、`scripts/run_self_bench.sh`、`scripts/summarize_self_bench.py`；日志 `logs/self_bench/`；结果 `results/self_*`；旧版 self_bench 源码/旧校验和归档 `experiments/official_shortk_biaspre/legacy_src/self_bench_20270101.cc`、`experiments/official_shortk_biaspre/superseded_logs/self_bench_SHA256SUMS_20270101.txt`。
 - 完整构建/运行命令见 `BUILD_RUN.md`。
 
 ## 9. 限制与说明
